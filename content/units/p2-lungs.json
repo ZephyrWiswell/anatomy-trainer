@@ -1,0 +1,315 @@
+{
+  "id": "p2-lungs",
+  "title": "Practical 2 · Lungs & Airway",
+  "order": 11,
+  "model": "visceral",
+  "items": [
+    {
+      "id": "superior-lobe-of-right-lung",
+      "answer": "Superior lobe of right lung",
+      "aliases": [
+        "right superior lobe",
+        "right upper lobe"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior lobe of right lung"
+      }
+    },
+    {
+      "id": "middle-lobe-of-right-lung",
+      "answer": "Middle lobe of right lung",
+      "aliases": [
+        "right middle lobe"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle lobe of right lung"
+      }
+    },
+    {
+      "id": "inferior-lobe-of-right-lung",
+      "answer": "Inferior lobe of right lung",
+      "aliases": [
+        "right inferior lobe",
+        "right lower lobe"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior lobe of right lung"
+      }
+    },
+    {
+      "id": "superior-lobe-of-left-lung",
+      "answer": "Superior lobe of left lung",
+      "aliases": [
+        "left superior lobe",
+        "left upper lobe"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior lobe of left lung"
+      }
+    },
+    {
+      "id": "inferior-lobe-of-left-lung",
+      "answer": "Inferior lobe of left lung",
+      "aliases": [
+        "left inferior lobe",
+        "left lower lobe"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior lobe of left lung"
+      }
+    },
+    {
+      "id": "pleura",
+      "answer": "Pleura",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Pleura"
+      }
+    },
+    {
+      "id": "trachea",
+      "answer": "Trachea",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Trachea"
+      }
+    },
+    {
+      "id": "right-main-bronchus",
+      "answer": "Right main bronchus",
+      "aliases": [
+        "right primary bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right main bronchus"
+      }
+    },
+    {
+      "id": "left-main-bronchus",
+      "answer": "Left main bronchus",
+      "aliases": [
+        "left primary bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Left main bronchus"
+      }
+    },
+    {
+      "id": "right-superior-lobar-bronchus",
+      "answer": "Right superior lobar bronchus",
+      "aliases": [
+        "right upper lobe bronchus",
+        "right secondary bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right superior lobar bronchus"
+      }
+    },
+    {
+      "id": "middle-lobar-bronchus-r",
+      "answer": "Right middle lobar bronchus",
+      "side": "right",
+      "aliases": [
+        "right middle lobar bronchus",
+        "secondary bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle lobar bronchus.r"
+      }
+    },
+    {
+      "id": "right-inferior-lobar-bronchus",
+      "answer": "Right inferior lobar bronchus",
+      "aliases": [
+        "right lower lobe bronchus",
+        "right secondary bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right inferior lobar bronchus"
+      }
+    },
+    {
+      "id": "left-superior-lobar-bronchus",
+      "answer": "Left superior lobar bronchus",
+      "aliases": [
+        "left upper lobe bronchus",
+        "left secondary bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Left superior lobar bronchus"
+      }
+    },
+    {
+      "id": "left-inferior-lobar-bronchus",
+      "answer": "Left inferior lobar bronchus",
+      "aliases": [
+        "left lower lobe bronchus",
+        "left secondary bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Left inferior lobar bronchus"
+      }
+    },
+    {
+      "id": "apical-segmental-bronchus-of-right-lung",
+      "answer": "Apical segmental bronchus of right lung",
+      "aliases": [
+        "apical segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Apical segmental bronchus of right lung (BI)"
+      }
+    },
+    {
+      "id": "posterior-segmental-bronchus-of-right-lung",
+      "answer": "Posterior segmental bronchus of right lung",
+      "aliases": [
+        "posterior segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior segmental bronchus of right lung (BII)"
+      }
+    },
+    {
+      "id": "anterior-segmental-bronchus-of-right-lung",
+      "answer": "Anterior segmental bronchus of right lung",
+      "aliases": [
+        "anterior segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior segmental bronchus of right lung (BIII)"
+      }
+    },
+    {
+      "id": "lateral-segmental-bronchus-of-right-lung",
+      "answer": "Lateral segmental bronchus of right lung",
+      "aliases": [
+        "lateral segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral segmental bronchus of right lung (BIV)"
+      }
+    },
+    {
+      "id": "medial-segmental-bronchus-of-right-lung",
+      "answer": "Medial segmental bronchus of right lung",
+      "aliases": [
+        "medial segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial segmental bronchus of right lung (BV)"
+      }
+    },
+    {
+      "id": "superior-segmental-bronchus-of-right-lung",
+      "answer": "Superior segmental bronchus of right lung",
+      "aliases": [
+        "superior segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior segmental bronchus of right lung (BVI)"
+      }
+    },
+    {
+      "id": "basal-segmental-bronchi-of-right-lung",
+      "answer": "Basal segmental bronchi of right lung",
+      "aliases": [
+        "basal segmental bronchi"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior basal segmental bronchus of right lung (BVIII)",
+        "parts": [
+          "Medial basal segmental bronchus of right lung (BVII)",
+          "Lateral basal segmental bronchus of right lung (BIX)",
+          "Posterior basal segmental bronchus of right lung (BX)"
+        ]
+      }
+    },
+    {
+      "id": "apicoposterior-segmental-bronchus-of-left-lung",
+      "answer": "Apicoposterior segmental bronchus of left lung",
+      "aliases": [
+        "apicoposterior segmental bronchus",
+        "apical segmental bronchus of left lung"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Apicoposterior segmental bronchus of left lung (BI+BII)"
+      }
+    },
+    {
+      "id": "anterior-segmental-bronchus-of-left-lung",
+      "answer": "Anterior segmental bronchus of left lung",
+      "aliases": [
+        "anterior segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior segmental bronchus of left lung (BIII)"
+      }
+    },
+    {
+      "id": "lingular-bronchi",
+      "answer": "Lingular bronchi",
+      "aliases": [
+        "lingular segmental bronchi",
+        "superior and inferior segmental bronchi of left lung"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior lingular segmental bronchus of left lung (BIV)",
+        "parts": [
+          "Inferior lingular segmental bronchus of left lung (BV)"
+        ]
+      }
+    },
+    {
+      "id": "superior-segmental-bronchus-of-left-lung",
+      "answer": "Superior segmental bronchus of left lung",
+      "aliases": [
+        "superior segmental bronchus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior segmental bronchus of left lung (BVI)"
+      }
+    },
+    {
+      "id": "basal-segmental-bronchi-of-left-lung",
+      "answer": "Basal segmental bronchi of left lung",
+      "aliases": [
+        "basal segmental bronchi"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior basal segmental bronchus of left lung (BVIII)",
+        "parts": [
+          "Medial basal segmental bronchus of left lung (BVII)",
+          "Lateral basal segmental bronchus of left lung (BIX)",
+          "Posterior basal segmental bronchus of left lung (BX)"
+        ]
+      }
+    }
+  ]
+}

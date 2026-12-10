@@ -1,0 +1,316 @@
+{
+  "id": "p2-heart",
+  "title": "Practical 2 · Heart",
+  "order": 10,
+  "model": "cardiovascular",
+  "items": [
+    {
+      "id": "right-atrium",
+      "answer": "Right atrium",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right atrium"
+      }
+    },
+    {
+      "id": "left-atrium",
+      "answer": "Left atrium",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left atrium"
+      }
+    },
+    {
+      "id": "right-ventricle",
+      "answer": "Right ventricle",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right ventricle"
+      }
+    },
+    {
+      "id": "left-ventricle",
+      "answer": "Left ventricle",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left ventricle"
+      }
+    },
+    {
+      "id": "tricuspid-valve",
+      "answer": "Tricuspid valve",
+      "aliases": [
+        "right atrioventricular valve",
+        "right av valve",
+        "tricuspid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Septal leaflet of right atrioventricular valve",
+        "parts": [
+          "Inferior leaflet of right atrioventricular valve"
+        ]
+      }
+    },
+    {
+      "id": "mitral-valve",
+      "answer": "Mitral valve",
+      "aliases": [
+        "left atrioventricular valve",
+        "bicuspid valve",
+        "left av valve",
+        "mitral"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior leaflet of left atrioventricular valve"
+      }
+    },
+    {
+      "id": "aortic-valve",
+      "answer": "Aortic valve",
+      "aliases": [
+        "aortic semilunar valve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right coronary leaflet",
+        "parts": [
+          "Left coronary leaflet",
+          "Non-coronary leaflet"
+        ]
+      }
+    },
+    {
+      "id": "pulmonary-valve",
+      "answer": "Pulmonary valve",
+      "aliases": [
+        "pulmonary semilunar valve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior semilunar leaflet of pulmonary valve",
+        "parts": [
+          "Left semilunar leaflet of pulmonary valve",
+          "Right semilunar leaflet of pulmonary valve"
+        ]
+      }
+    },
+    {
+      "id": "papillary-muscles-of-right-ventricle",
+      "answer": "Papillary muscles of right ventricle",
+      "aliases": [
+        "papillary muscles",
+        "papillary muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior papillary muscle of right ventricle",
+        "parts": [
+          "Inferior papillary muscle of right ventricle",
+          "Septal papillary muscle of right ventricle"
+        ]
+      }
+    },
+    {
+      "id": "papillary-muscle-of-left-ventricle",
+      "answer": "Papillary muscle of left ventricle",
+      "aliases": [
+        "papillary muscle",
+        "papillary muscles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior papillary muscle of left ventricle"
+      }
+    },
+    {
+      "id": "ascending-aorta",
+      "answer": "Ascending aorta",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ascending aorta"
+      }
+    },
+    {
+      "id": "pulmonary-trunk",
+      "answer": "Pulmonary trunk",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Pulmonary trunk",
+        "parts": [
+          "Bifurcation of pulmonary trunk"
+        ]
+      }
+    },
+    {
+      "id": "right-pulmonary-artery",
+      "answer": "Right pulmonary artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right pulmonary artery"
+      }
+    },
+    {
+      "id": "left-pulmonary-artery",
+      "answer": "Left pulmonary artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left pulmonary artery"
+      }
+    },
+    {
+      "id": "right-pulmonary-veins",
+      "answer": "Right pulmonary veins",
+      "aliases": [
+        "right pulmonary vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right superior pulmonary vein",
+        "parts": [
+          "Right inferior pulmonary vein"
+        ]
+      }
+    },
+    {
+      "id": "left-pulmonary-veins",
+      "answer": "Left pulmonary veins",
+      "aliases": [
+        "left pulmonary vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Left superior pulmonary vein",
+        "parts": [
+          "Left inferior pulmonary vein"
+        ]
+      }
+    },
+    {
+      "id": "superior-vena-cava",
+      "answer": "Superior vena cava",
+      "aliases": [
+        "svc"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior vena cava"
+      }
+    },
+    {
+      "id": "inferior-vena-cava",
+      "answer": "Inferior vena cava",
+      "aliases": [
+        "ivc"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior vena cava (thoracic part)",
+        "parts": [
+          "Inferior vena cava (abdominal part)"
+        ]
+      }
+    },
+    {
+      "id": "right-coronary-artery",
+      "answer": "Right coronary artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right coronary artery"
+      }
+    },
+    {
+      "id": "left-coronary-artery",
+      "answer": "Left coronary artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left coronary artery"
+      }
+    },
+    {
+      "id": "anterior-interventricular-artery",
+      "answer": "Anterior interventricular artery",
+      "aliases": [
+        "left anterior descending artery",
+        "lad"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior interventricular artery"
+      }
+    },
+    {
+      "id": "circumflex-artery",
+      "answer": "Circumflex artery",
+      "aliases": [
+        "circumflex branch of left coronary artery",
+        "left circumflex artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Circumflex artery of heart"
+      }
+    },
+    {
+      "id": "marginal-artery",
+      "answer": "Marginal artery",
+      "aliases": [
+        "right marginal artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right inferolateral branch of right coronary artery"
+      }
+    },
+    {
+      "id": "great-cardiac-vein",
+      "answer": "Great cardiac vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Great cardiac vein"
+      }
+    },
+    {
+      "id": "middle-cardiac-vein",
+      "answer": "Middle cardiac vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle cardiac vein"
+      }
+    },
+    {
+      "id": "coronary-sinus",
+      "answer": "Coronary sinus",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Coronary sinus"
+      }
+    },
+    {
+      "id": "left-posterior-ventricular-vein",
+      "answer": "Left posterior ventricular vein",
+      "aliases": [
+        "posterior vein of left ventricle",
+        "inferior vein of left ventricle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior vein of left ventricle"
+      }
+    }
+  ]
+}

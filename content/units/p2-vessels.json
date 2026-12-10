@@ -1,0 +1,511 @@
+{
+  "id": "p2-vessels",
+  "title": "Practical 2 · Thoracic & Abdominal Vessels",
+  "order": 13,
+  "model": "cardiovascular",
+  "items": [
+    {
+      "id": "thoracic-aorta",
+      "answer": "Thoracic aorta",
+      "aliases": [
+        "descending aorta",
+        "descending thoracic aorta"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Thoracic aorta"
+      }
+    },
+    {
+      "id": "abdominal-aorta",
+      "answer": "Abdominal aorta",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Abdominal aorta"
+      }
+    },
+    {
+      "id": "celiac-trunk",
+      "answer": "Celiac trunk",
+      "aliases": [
+        "coeliac trunk",
+        "celiac artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Coeliac trunk"
+      }
+    },
+    {
+      "id": "common-hepatic-artery",
+      "answer": "Common hepatic artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Common hepatic artery"
+      }
+    },
+    {
+      "id": "proper-hepatic-artery",
+      "answer": "Proper hepatic artery",
+      "aliases": [
+        "hepatic artery proper"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proper hepatic artery"
+      }
+    },
+    {
+      "id": "left-gastric-artery",
+      "answer": "Left gastric artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left gastric artery"
+      }
+    },
+    {
+      "id": "splenic-artery",
+      "answer": "Splenic artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenic artery"
+      }
+    },
+    {
+      "id": "gastroduodenal-artery",
+      "answer": "Gastroduodenal artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Gastroduodenal artery"
+      }
+    },
+    {
+      "id": "inferior-pancreaticoduodenal-artery",
+      "answer": "Inferior pancreaticoduodenal artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior pancreaticoduodenal artery",
+        "parts": [
+          "Anterior inferior pancreaticoduodenal artery"
+        ]
+      }
+    },
+    {
+      "id": "superior-mesenteric-artery",
+      "answer": "Superior mesenteric artery",
+      "aliases": [
+        "sma"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior mesenteric artery"
+      }
+    },
+    {
+      "id": "inferior-mesenteric-artery",
+      "answer": "Inferior mesenteric artery",
+      "aliases": [
+        "ima"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior mesenteric artery"
+      }
+    },
+    {
+      "id": "inferior-phrenic-artery",
+      "answer": "Inferior phrenic artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior phrenic artery"
+      }
+    },
+    {
+      "id": "right-renal-artery",
+      "answer": "Right renal artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right renal artery"
+      }
+    },
+    {
+      "id": "left-renal-artery",
+      "answer": "Left renal artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left renal artery"
+      }
+    },
+    {
+      "id": "gonadal-artery-r",
+      "answer": "Right gonadal artery",
+      "side": "right",
+      "aliases": [
+        "testicular artery",
+        "ovarian artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right testicular artery.r"
+      }
+    },
+    {
+      "id": "left-gonadal-artery",
+      "answer": "Left gonadal artery",
+      "aliases": [
+        "left testicular artery",
+        "left ovarian artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Left testicular artery"
+      }
+    },
+    {
+      "id": "posterior-intercostal-arteries-r",
+      "answer": "Right posterior intercostal arteries",
+      "side": "right",
+      "aliases": [
+        "intercostal arteries",
+        "intercostal artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior intercostal arteries.r"
+      }
+    },
+    {
+      "id": "posterior-intercostal-arteries-l",
+      "answer": "Left posterior intercostal arteries",
+      "side": "left",
+      "aliases": [
+        "intercostal arteries",
+        "intercostal artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior intercostal arteries.l"
+      }
+    },
+    {
+      "id": "internal-thoracic-artery-r",
+      "answer": "Right internal thoracic artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal thoracic artery.r"
+      }
+    },
+    {
+      "id": "internal-thoracic-artery-l",
+      "answer": "Left internal thoracic artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal thoracic artery.l"
+      }
+    },
+    {
+      "id": "superior-epigastric-artery-r",
+      "answer": "Right superior epigastric artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior epigastric artery.r"
+      }
+    },
+    {
+      "id": "superior-epigastric-artery-l",
+      "answer": "Left superior epigastric artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior epigastric artery.l"
+      }
+    },
+    {
+      "id": "inferior-epigastric-artery-r",
+      "answer": "Right inferior epigastric artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior epigastric artery.r"
+      }
+    },
+    {
+      "id": "inferior-epigastric-artery-l",
+      "answer": "Left inferior epigastric artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior epigastric artery.l"
+      }
+    },
+    {
+      "id": "common-iliac-artery-r",
+      "answer": "Right common iliac artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Common iliac artery.r"
+      }
+    },
+    {
+      "id": "common-iliac-artery-l",
+      "answer": "Left common iliac artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Common iliac artery.l"
+      }
+    },
+    {
+      "id": "internal-iliac-artery-r",
+      "answer": "Right internal iliac artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal iliac artery.r"
+      }
+    },
+    {
+      "id": "internal-iliac-artery-l",
+      "answer": "Left internal iliac artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal iliac artery.l"
+      }
+    },
+    {
+      "id": "external-iliac-artery-r",
+      "answer": "Right external iliac artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External iliac artery.r"
+      }
+    },
+    {
+      "id": "external-iliac-artery-l",
+      "answer": "Left external iliac artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External iliac artery.l"
+      }
+    },
+    {
+      "id": "hepatic-portal-vein",
+      "answer": "Hepatic portal vein",
+      "aliases": [
+        "portal vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hepatic portal vein"
+      }
+    },
+    {
+      "id": "splenic-vein",
+      "answer": "Splenic vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenic vein"
+      }
+    },
+    {
+      "id": "superior-mesenteric-vein",
+      "answer": "Superior mesenteric vein",
+      "aliases": [
+        "smv"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior mesenteric vein"
+      }
+    },
+    {
+      "id": "inferior-mesenteric-vein",
+      "answer": "Inferior mesenteric vein",
+      "aliases": [
+        "imv"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior mesenteric vein"
+      }
+    },
+    {
+      "id": "hepatic-veins",
+      "answer": "Hepatic veins",
+      "aliases": [
+        "hepatic vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hepatic veins"
+      }
+    },
+    {
+      "id": "right-renal-vein",
+      "answer": "Right renal vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right renal vein"
+      }
+    },
+    {
+      "id": "left-renal-vein",
+      "answer": "Left renal vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left renal vein"
+      }
+    },
+    {
+      "id": "right-gonadal-vein",
+      "answer": "Right gonadal vein",
+      "aliases": [
+        "right testicular vein",
+        "right ovarian vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right testicular vein"
+      }
+    },
+    {
+      "id": "left-gonadal-vein",
+      "answer": "Left gonadal vein",
+      "aliases": [
+        "left testicular vein",
+        "left ovarian vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Left testicular vein"
+      }
+    },
+    {
+      "id": "right-gastro-omental-vein",
+      "answer": "Right gastro-omental vein",
+      "aliases": [
+        "right gastroepiploic vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Right gastro-omental vein"
+      }
+    },
+    {
+      "id": "azygos-vein",
+      "answer": "Azygos vein",
+      "aliases": [
+        "azygous vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Azygos vein"
+      }
+    },
+    {
+      "id": "hemiazygos-vein",
+      "answer": "Hemiazygos vein",
+      "aliases": [
+        "hemi-azygos vein",
+        "hemiazygous vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hemi-azygos vein"
+      }
+    },
+    {
+      "id": "right-brachiocephalic-vein",
+      "answer": "Right brachiocephalic vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right brachiocephalic vein"
+      }
+    },
+    {
+      "id": "left-brachiocephalic-vein",
+      "answer": "Left brachiocephalic vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left brachiocephalic vein"
+      }
+    },
+    {
+      "id": "internal-thoracic-veins-r",
+      "answer": "Right internal thoracic veins",
+      "side": "right",
+      "aliases": [
+        "internal thoracic vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal thoracic veins.r"
+      }
+    },
+    {
+      "id": "internal-thoracic-veins-l",
+      "answer": "Left internal thoracic veins",
+      "side": "left",
+      "aliases": [
+        "internal thoracic vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal thoracic veins.l"
+      }
+    },
+    {
+      "id": "common-iliac-vein-r",
+      "answer": "Right common iliac vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Common iliac vein.r"
+      }
+    },
+    {
+      "id": "common-iliac-vein-l",
+      "answer": "Left common iliac vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Common iliac vein.l"
+      }
+    }
+  ]
+}
