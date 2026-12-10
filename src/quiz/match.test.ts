@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { checkAnswer, editDistance, normalize } from './match.ts';
+
+const femur = { answer: 'Right femur', side: 'right' as const, aliases: ['thigh bone'] };
+const c3 = { answer: 'Vertebra C3', aliases: ['c3', 'third cervical vertebra'] };
+const metacarpal = { answer: 'Left fifth metacarpal bone', side: 'left' as const, aliases: ['fifth metacarpal'] };
+
+describe('normalize', () => {
+  it('lowercases, strips punctuation, and collapses spaces', () => {
+    expect(normalize('  Atlas  (C1)! ')).toBe('atlas c1');
+  });
+  it('turns ordinal words into numerals', () => {
+    expect(normalize('Fifth rib')).toBe('5th rib');
+    expect(normalize('5th rib')).toBe('5th rib');
+  });
+});
+
+describe('editDistance', () => {
+  it('counts a transposition as one edit', () => {
+    expect(editDistance('femur', 'fmeur')).toBe(1);
+  });
+  it('counts substitutions', () => {
+    expect(editDistance('humerus', 'humorus')).toBe(1);
+  });
+});
+
+describe('checkAnswer', () => {
+  it('accepts the exact answer in any case', () => {
+    expect(checkAnswer('right FEMUR', femur, 'strict')).toBe('correct');
+  });
+  it('accepts the side in any position and as a single letter', () => {
+    expect(checkAnswer('femur right', femur, 'strict')).toBe('correct');
+    expect(checkAnswer('r femur', femur, 'strict')).toBe('correct');
+  });
+  it('accepts aliases with the side', () => {
+    expect(checkAnswer('right thigh bone', femur, 'strict')).toBe('correct');
+  });
+  it('rejects a missing side even in lenient mode', () => {
+    expect(checkAnswer('femur', femur, 'lenient')).toBe('wrong');
+  });
+  it('rejects the wrong side even in lenient mode', () => {
+    expect(checkAnswer('left femur', femur, 'lenient')).toBe('wrong');
+  });
+  it('rejects both sides at once', () => {
+    expect(checkAnswer('left right femur', femur, 'lenient')).toBe('wrong');
+  });
+  it('marks small misspellings close in lenient mode', () => {
+    expect(checkAnswer('right femer', femur, 'lenient')).toBe('close');
+  });
+  it('marks small misspellings wrong in strict mode', () => {
+    expect(checkAnswer('right femer', femur, 'strict')).toBe('wrong');
+  });
+  it('rejects a different bone in lenient mode', () => {
+    expect(checkAnswer('right tibia', femur, 'lenient')).toBe('wrong');
+  });
+  it('treats ordinal words and numerals as equal', () => {
+    expect(checkAnswer('left 5th metacarpal bone', metacarpal, 'strict')).toBe('correct');
+    expect(checkAnswer('left fifth metacarpal', metacarpal, 'strict')).toBe('correct');
+  });
+  it('handles unsided items and their aliases', () => {
+    expect(checkAnswer('vertebra c3', c3, 'strict')).toBe('correct');
+    expect(checkAnswer('C3', c3, 'strict')).toBe('correct');
+    expect(checkAnswer('3rd cervical vertebra', c3, 'strict')).toBe('correct');
+  });
+  it('rejects empty input and a bare side word', () => {
+    expect(checkAnswer('   ', c3, 'lenient')).toBe('wrong');
+    expect(checkAnswer('right', femur, 'lenient')).toBe('wrong');
+  });
+});
