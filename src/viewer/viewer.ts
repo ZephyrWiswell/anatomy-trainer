@@ -111,10 +111,17 @@ export class Viewer {
     if (this.current?.name === name) return;
     let pending = this.models.get(name);
     if (!pending) {
-      pending = this.loader.loadAsync(`/models/${name}.glb`).then((gltf) => prepare(gltf.scene));
+      pending = this.loader
+        .loadAsync(`/models/${name}.glb`)
+        .then((gltf) => prepare(gltf.scene))
+        .catch((err) => {
+          this.models.delete(name);
+          throw err;
+        });
       this.models.set(name, pending);
     }
     const root = await pending;
+    this.applyGlow(null);
     if (this.current) this.scene.remove(this.current.root);
     this.scene.add(root);
     this.current = { name, root };
@@ -128,7 +135,7 @@ export class Viewer {
   }
 
   hasNode(name: string): boolean {
-    return this.nodes.has(name);
+    return (this.meshes.get(name)?.length ?? 0) > 0;
   }
 
   showInPlace(target: Target): void {
@@ -250,8 +257,9 @@ export class Viewer {
   private flyTo(center: THREE.Vector3, radius: number): Promise<void> {
     this.finishFlight();
     const direction = this.camera.position.clone().sub(this.controls.target).normalize();
+    if (direction.lengthSq() === 0) direction.copy(FRONT);
     const distance = this.distanceFor(radius);
-    this.setClipping(distance);
+    this.setClipping(Math.max(distance, this.camera.position.distanceTo(this.controls.target)));
     return new Promise((resolve) => {
       this.flight = {
         fromPos: this.camera.position.clone(),
@@ -280,6 +288,7 @@ export class Viewer {
       this.controls.target.lerpVectors(f.fromTarget, f.toTarget, eased);
       this.camera.lookAt(this.controls.target);
       if (t === 1) {
+        this.setClipping(f.distance);
         this.setZoomLimits(f.distance);
         this.finishFlight();
       }
