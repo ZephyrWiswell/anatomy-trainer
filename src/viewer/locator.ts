@@ -14,7 +14,7 @@ interface LocatorModel {
 }
 
 /**
- * A small, fixed front view of the whole model with one structure highlighted,
+ * A fixed front view of the whole model with one structure highlighted,
  * so the student can see where the isolated piece sits in the body.
  * It renders only when something changes, not every frame.
  */
@@ -64,8 +64,9 @@ export class Locator {
     this.container = null;
   }
 
+  /** Blanks the picture but keeps its pane, so the split layout doesn't jump between questions. */
   setVisible(visible: boolean): void {
-    if (this.container) this.container.hidden = !visible;
+    this.renderer.domElement.style.visibility = visible ? '' : 'hidden';
   }
 
   /** Uses a clone of the viewer's model so this view's materials never affect the main view. */

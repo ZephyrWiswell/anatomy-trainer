@@ -17,6 +17,55 @@ const COMPACT_HEIGHT_PX = 520; // below this visible height (e.g. phone keyboard
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'retype' | 'done';
 
+const SPLIT_KEY = 'anatomy-trainer.study-split';
+const SPLIT_DEFAULT = 0.5;
+const SPLIT_MIN = 0.2;
+const SPLIT_MAX = 0.8;
+const SPLIT_KEY_STEP = 0.05;
+
+/**
+ * Lets the divider set how much of the stage the bone pane takes (side by side on wide screens,
+ * stacked on tall ones). The choice is remembered on this device.
+ */
+function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
+  const clamp = (f: number) => Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, f));
+  let split = clamp(Number(localStorage.getItem(SPLIT_KEY)) || SPLIT_DEFAULT);
+  const apply = (f: number, save: boolean) => {
+    split = clamp(f);
+    stage.style.setProperty('--split', String(split));
+    divider.setAttribute('aria-valuenow', String(Math.round(split * 100)));
+    if (save) localStorage.setItem(SPLIT_KEY, String(split));
+  };
+  apply(split, false);
+  const stacked = () => getComputedStyle(stage).flexDirection === 'column';
+
+  divider.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    divider.setPointerCapture(e.pointerId);
+    divider.classList.add('dragging');
+  });
+  divider.addEventListener('pointermove', (e) => {
+    if (!divider.hasPointerCapture(e.pointerId)) return;
+    const rect = stage.getBoundingClientRect();
+    apply(stacked() ? (e.clientY - rect.top) / rect.height : (e.clientX - rect.left) / rect.width, false);
+  });
+  const endDrag = (e: PointerEvent) => {
+    if (!divider.hasPointerCapture(e.pointerId)) return;
+    divider.releasePointerCapture(e.pointerId);
+    divider.classList.remove('dragging');
+    apply(split, true);
+  };
+  divider.addEventListener('pointerup', endDrag);
+  divider.addEventListener('pointercancel', endDrag);
+  divider.addEventListener('dblclick', () => apply(SPLIT_DEFAULT, true));
+  divider.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (step === undefined) return;
+    e.preventDefault();
+    apply(split + step * SPLIT_KEY_STEP, true);
+  });
+}
+
 export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const maybeViewer = app.viewer;
   if (!maybeViewer) {
@@ -43,7 +92,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const counter = h('span', { className: 'muted' });
   const warning = h('div', { className: 'banner error', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
-  const locatorBox = h('div', { className: 'locator', hidden: true, title: 'Where this is in the body' });
+  const locatorBox = h('div', { className: 'locator', title: 'Where this is in the body' });
   // The visible line is drawn from `guide` (blanks and hint letters) with the typed text laid over it;
   // the real input sits invisibly on top of it so it keeps keyboard, paste and mobile-keyboard behavior.
   const line = h('div', { className: 'type-line' });
@@ -56,16 +105,22 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const moreHint = h('button', { textContent: 'More hint', disabled: true });
   const panel = h('div', { className: 'answer-panel' }, entry, feedback, h('div', { className: 'row' }, check, moreHint));
 
+  // Two panes: the isolated bone (with the answer line) and the whole body, split by a draggable divider.
+  const bonePane = h('div', { className: 'bone-pane' }, viewerBox, panel);
+  const divider = h('div', { className: 'divider', tabIndex: 0, title: 'Drag to resize (double-click to reset)' });
+  divider.setAttribute('role', 'separator');
+  divider.setAttribute('aria-label', 'Resize the bone and whole-body views');
+  const stage = h('div', { className: 'stage' }, bonePane, divider, h('div', { className: 'body-pane' }, locatorBox));
+  setupSplit(stage, divider);
+
   const studyEl = h('div', { className: 'study' },
-    viewerBox,
-    locatorBox,
+    stage,
     h('div', { className: 'study-top' },
       h('strong', { textContent: mode === 'strict' ? 'Strict spelling' : 'Lenient spelling' }),
       counter,
       h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) }),
     ),
     warning,
-    panel,
   );
   app.root.append(studyEl);
   viewer.mount(viewerBox, locatorBox);

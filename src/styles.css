@@ -94,14 +94,40 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   position: absolute; z-index: 3; top: 60px; left: 50%; transform: translateX(-50%);
   width: min(560px, calc(100% - 32px)); margin: 0;
 }
+/* Split view: the bone and the whole body side by side (stacked on tall screens), with a draggable divider. */
+.stage { position: absolute; inset: 0; display: flex; flex-direction: row; --split: 0.5; }
+.bone-pane {
+  position: relative; overflow: hidden; min-width: 0; min-height: 0;
+  flex: 0 0 calc(var(--split) * (100% - 12px));
+}
+.body-pane {
+  position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  flex: 1 1 0; padding: 64px 16px 16px 4px;
+}
+.divider { position: relative; z-index: 2; flex: 0 0 12px; cursor: col-resize; touch-action: none; outline: none; }
+.divider::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 4px; height: 48px;
+  transform: translate(-50%, -50%); border-radius: 2px; background: var(--glass-line);
+}
+.divider::after { content: ''; position: absolute; inset: 0 -10px; } /* bigger grab area for fingers */
+.divider:hover::before, .divider:focus-visible::before, .divider.dragging::before { background: var(--accent); }
+@media (orientation: portrait) {
+  .stage { flex-direction: column; }
+  .bone-pane { flex-basis: calc(var(--split) * (100% - 12px)); }
+  .body-pane { padding: 4px 16px 16px; }
+  /* The stacked bone pane is short, so keep the bone clear of the top bar and the answer line. */
+  .bone-pane .viewer { top: 52px; bottom: 118px; }
+  .bone-pane .answer-panel { bottom: 4px; }
+  .divider { cursor: row-resize; }
+  .divider::before { width: 48px; height: 4px; }
+  .divider::after { inset: -10px 0; }
+}
 .locator {
-  position: absolute; z-index: 2; top: 64px; right: 16px;
-  width: clamp(84px, 13vw, 160px); aspect-ratio: 9 / 16;
+  position: relative; flex: 1; min-height: 0;
   border-radius: 14px; overflow: hidden;
   background: var(--glass); border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.locator canvas { display: block; width: 100%; height: 100%; }
+.locator canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* No box: one line of blanks you type over, floating above the model. */
 .answer-panel {
   position: absolute; z-index: 2; left: 50%; bottom: max(28px, 7vh); transform: translateX(-50%);
@@ -128,7 +154,9 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .answer-panel .row { justify-content: center; gap: 4px; }
 /* Short visible area (phone keyboard open): give the bone the space. */
-.study.compact .locator { display: none; }
+.study.compact .divider, .study.compact .body-pane { display: none; }
+.study.compact .bone-pane { flex: 1 1 auto; }
+.study.compact .bone-pane .viewer { top: 0; bottom: 0; }
 .study.compact .answer-panel { bottom: 8px; gap: 2px; }
 .study.compact .type-line { font-size: 1.5rem; }
 .answer-panel .row button { padding: 4px 10px; border: 0; background: transparent; color: var(--muted); font-size: 0.9rem; }
