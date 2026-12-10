@@ -6,6 +6,7 @@ import { gradeFor, newCard, review } from '../srs/scheduler.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup } from './app.ts';
 import { dayKey, h, sleep } from './dom.ts';
+import type { Viewer } from '../viewer/viewer.ts';
 
 const IN_PLACE_MS = 1500;
 const CORRECT_PAUSE_MS = 900;
@@ -15,6 +16,12 @@ const RETYPE_PAUSE_MS = 500;
 type Phase = 'loading' | 'answer' | 'feedback' | 'retype' | 'done';
 
 export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
+  const maybeViewer = app.viewer;
+  if (!maybeViewer) {
+    queueMicrotask(() => app.go({ name: 'home' }));
+    return () => {};
+  }
+  const viewer: Viewer = maybeViewer;
   let alive = true;
   let pending: ReturnType<typeof setTimeout> | undefined;
   let session = new Session([]);
@@ -54,7 +61,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       panel,
     ),
   );
-  app.viewer.mount(viewerBox);
+  viewer.mount(viewerBox);
 
   function showWarning(text: string): void {
     warning.hidden = false;
@@ -95,23 +102,23 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     hint.textContent = ' ';
 
     try {
-      await app.viewer.loadModel(modelOf.get(item.id)!);
+      await viewer.loadModel(modelOf.get(item.id)!);
     } catch {
       showWarning('Could not load the 3D model. Make sure the dev server is running, then reload.');
       return;
     }
     if (!alive) return;
-    if (!app.viewer.hasNode(item.target.node)) {
+    if (!viewer.hasNode(item.target.node)) {
       skipped += 1;
       showWarning(`Skipped ${skipped} item(s) whose model piece is missing. Run "npm run check" for details.`);
       session.advance(false);
       return showItem();
     }
 
-    app.viewer.showInPlace(item.target);
+    viewer.showInPlace(item.target);
     await sleep(IN_PLACE_MS);
     if (!alive || session.current() !== item) return;
-    await app.viewer.isolate(item.target);
+    await viewer.isolate(item.target);
     if (!alive) return;
 
     revealed = 1;
@@ -224,6 +231,6 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   return () => {
     alive = false;
     clearTimeout(pending);
-    app.viewer.unmount();
+    viewer.unmount();
   };
 }

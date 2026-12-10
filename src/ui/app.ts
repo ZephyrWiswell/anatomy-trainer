@@ -15,7 +15,7 @@ export type Cleanup = () => void;
 export interface App {
   units: Unit[];
   store: Store;
-  viewer: Viewer;
+  viewer: Viewer | null;
   root: HTMLElement;
   go(screen: Screen): void;
 }

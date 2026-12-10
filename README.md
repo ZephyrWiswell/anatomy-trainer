@@ -5,6 +5,8 @@ you type its name, and a spaced-repetition schedule (FSRS) decides what to revie
 
 ## Run it
 
+Requires Node 24 or newer (the check and draft scripts run TypeScript directly).
+
 ```bash
 npm install   # first time only
 npm run dev   # opens http://localhost:5173

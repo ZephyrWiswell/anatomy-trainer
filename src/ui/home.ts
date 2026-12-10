@@ -69,6 +69,9 @@ export function renderHome(app: App): Cleanup {
       notice,
     );
 
+    if (!app.viewer) {
+      page.append(h('div', { className: 'banner error', textContent: "3D graphics aren't available in this browser, so studying is disabled. You can still export or import backups." }));
+    }
     if (!app.store.persistent) {
       page.append(h('div', { className: 'banner error', textContent: "This browser isn't saving progress. Export a backup before you close the tab." }));
     } else if (progress.size > 0 && backupOverdue(settings, now)) {
@@ -97,7 +100,7 @@ export function renderHome(app: App): Cleanup {
 
     const start = h('button', { className: 'primary', textContent: 'Start studying', disabled: true });
     const sync = () => {
-      start.disabled = !boxes.some((b) => b.checked);
+      start.disabled = !app.viewer || !boxes.some((b) => b.checked);
       all.checked = boxes.length > 0 && boxes.every((b) => b.checked);
     };
     all.onchange = () => {

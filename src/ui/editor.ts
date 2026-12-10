@@ -2,6 +2,7 @@ import { sideOfNode, sidedAnswer, slug } from '../content/naming.ts';
 import type { Item, Unit } from '../content/types.ts';
 import type { App, Cleanup } from './app.ts';
 import { h } from './dom.ts';
+import type { Viewer } from '../viewer/viewer.ts';
 
 export const EDITOR_STATE_KEY = 'anatomy-editor';
 const CLICK_SLOP_PX = 4;
@@ -29,6 +30,12 @@ function writeState(state: EditorState | null): void {
 }
 
 export function renderEditor(app: App): Cleanup {
+  const maybeViewer = app.viewer;
+  if (!maybeViewer) {
+    queueMicrotask(() => app.go({ name: 'home' }));
+    return () => {};
+  }
+  const viewer: Viewer = maybeViewer;
   const saved = readState();
   const unitSelect = h('select', {}, ...app.units.map((u) => h('option', { value: u.id, textContent: u.title })));
   const boneSelect = h('select');
@@ -58,13 +65,13 @@ export function renderEditor(app: App): Cleanup {
       viewerBox,
     ),
   );
-  app.viewer.mount(viewerBox);
+  viewer.mount(viewerBox);
 
   let point: [number, number, number] | null = null;
   let editingId: string | null = null;
   const unit = (): Unit => app.units.find((u) => u.id === unitSelect.value)!;
   const node = (): string => boneSelect.value;
-  const localRadius = (): number => app.viewer.nodeLocalRadius(node()) * (Number(radius.value) / 100);
+  const localRadius = (): number => viewer.nodeLocalRadius(node()) * (Number(radius.value) / 100);
 
   function fillBones(): void {
     const bones = unit().items.filter((i) => i.target.kind === 'mesh');
@@ -72,7 +79,7 @@ export function renderEditor(app: App): Cleanup {
   }
 
   function preview(): void {
-    app.viewer.previewLandmark(node(), point, localRadius());
+    viewer.previewLandmark(node(), point, localRadius());
     save.disabled = !point || !nameInput.value.trim();
   }
 
@@ -91,7 +98,7 @@ export function renderEditor(app: App): Cleanup {
     editingId = item.id;
     nameInput.value = item.side ? item.answer.split(' ').slice(1).join(' ') : item.answer;
     aliasInput.value = item.aliases.join(', ');
-    radius.value = String(Math.round((item.target.radius / app.viewer.nodeLocalRadius(node())) * 100));
+    radius.value = String(Math.round((item.target.radius / viewer.nodeLocalRadius(node())) * 100));
     status.textContent = `Editing "${item.answer}". Click the bone to move it.`;
     preview();
   }
@@ -103,15 +110,15 @@ export function renderEditor(app: App): Cleanup {
     aliasInput.value = '';
     save.disabled = true;
     writeState({ unitId: unit().id, node: node() });
-    await app.viewer.loadModel(unit().model);
-    await app.viewer.isolate({ kind: 'mesh', node: node() });
-    app.viewer.stopRotation();
-    app.viewer.previewLandmark(node(), null, 0);
+    await viewer.loadModel(unit().model);
+    await viewer.isolate({ kind: 'mesh', node: node() });
+    viewer.stopRotation();
+    viewer.previewLandmark(node(), null, 0);
     listExisting();
   }
 
   let down: { x: number; y: number } | null = null;
-  const canvas = app.viewer.canvas;
+  const canvas = viewer.canvas;
   const onDown = (e: PointerEvent) => {
     down = { x: e.clientX, y: e.clientY };
   };
@@ -119,7 +126,7 @@ export function renderEditor(app: App): Cleanup {
     const start = down;
     down = null;
     if (!start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > CLICK_SLOP_PX) return;
-    const hit = app.viewer.pick(e.clientX, e.clientY);
+    const hit = viewer.pick(e.clientX, e.clientY);
     if (!hit || hit.node !== node()) return;
     point = hit.point;
     status.textContent = 'Landmark placed. Adjust the glow size, name it, then save.';
@@ -174,6 +181,6 @@ export function renderEditor(app: App): Cleanup {
   return () => {
     canvas.removeEventListener('pointerdown', onDown);
     canvas.removeEventListener('pointerup', onUp);
-    app.viewer.unmount();
+    viewer.unmount();
   };
 }

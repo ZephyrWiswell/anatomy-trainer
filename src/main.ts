@@ -26,12 +26,21 @@ async function start(): Promise<void> {
     store = memoryStore();
   }
 
+  void navigator.storage?.persist?.().catch(() => {});
+
+  let viewer: Viewer | null = null;
+  try {
+    viewer = new Viewer();
+  } catch {
+    // WebGL unavailable: home still works for backups
+  }
+
   let cleanup: Cleanup | undefined;
   let currentScreen: Screen = { name: 'home' };
   const app: App = {
     units: loadUnits(),
     store,
-    viewer: new Viewer(),
+    viewer,
     root,
     go(screen: Screen) {
       currentScreen = screen;
