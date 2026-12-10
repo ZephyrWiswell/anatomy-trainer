@@ -1,0 +1,239 @@
+{
+  "id": "p2-abdominal-organs",
+  "title": "Practical 2 · Abdominal Organs",
+  "order": 12,
+  "model": "visceral",
+  "items": [
+    {
+      "id": "esophagus",
+      "answer": "Esophagus",
+      "aliases": [
+        "oesophagus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Oesophagus"
+      }
+    },
+    {
+      "id": "stomach",
+      "answer": "Stomach",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Stomach"
+      }
+    },
+    {
+      "id": "duodenum",
+      "answer": "Duodenum",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Duodenum"
+      }
+    },
+    {
+      "id": "jejunum",
+      "answer": "Jejunum",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Jejunum"
+      }
+    },
+    {
+      "id": "ascending-colon",
+      "answer": "Ascending colon",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ascending colon"
+      }
+    },
+    {
+      "id": "transverse-colon",
+      "answer": "Transverse colon",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Transverse colon"
+      }
+    },
+    {
+      "id": "descending-colon",
+      "answer": "Descending colon",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Descending colon"
+      }
+    },
+    {
+      "id": "sigmoid-colon",
+      "answer": "Sigmoid colon",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sigmoid colon"
+      }
+    },
+    {
+      "id": "appendix",
+      "answer": "Appendix",
+      "aliases": [
+        "vermiform appendix"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vermiform appendix"
+      }
+    },
+    {
+      "id": "liver",
+      "answer": "Liver",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Liver"
+      }
+    },
+    {
+      "id": "gallbladder",
+      "answer": "Gallbladder",
+      "aliases": [
+        "gall bladder"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gallbladder"
+      }
+    },
+    {
+      "id": "common-bile-duct",
+      "answer": "Common bile duct",
+      "aliases": [
+        "bile duct"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Bile duct"
+      }
+    },
+    {
+      "id": "pancreas",
+      "answer": "Pancreas",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Pancreas"
+      }
+    },
+    {
+      "id": "pancreatic-duct",
+      "answer": "Pancreatic duct",
+      "aliases": [
+        "main pancreatic duct"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pancreatic duct"
+      }
+    },
+    {
+      "id": "accessory-pancreatic-duct",
+      "answer": "Accessory pancreatic duct",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Accessory pancreatic duct"
+      }
+    },
+    {
+      "id": "greater-omentum",
+      "answer": "Greater omentum",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Greater omentum"
+      }
+    },
+    {
+      "id": "lesser-omentum",
+      "answer": "Lesser omentum",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lesser omentum"
+      }
+    },
+    {
+      "id": "kidney-r",
+      "answer": "Right kidney",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Kidney.r"
+      }
+    },
+    {
+      "id": "kidney-l",
+      "answer": "Left kidney",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Kidney.l"
+      }
+    },
+    {
+      "id": "ureter-r",
+      "answer": "Right ureter",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ureter.r"
+      }
+    },
+    {
+      "id": "ureter-l",
+      "answer": "Left ureter",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ureter.l"
+      }
+    },
+    {
+      "id": "suprarenal-gland-r",
+      "answer": "Right suprarenal gland",
+      "side": "right",
+      "aliases": [
+        "adrenal gland",
+        "suprarenal",
+        "adrenal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Suprarenal gland.r"
+      }
+    },
+    {
+      "id": "suprarenal-gland-l",
+      "answer": "Left suprarenal gland",
+      "side": "left",
+      "aliases": [
+        "adrenal gland",
+        "suprarenal",
+        "adrenal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Suprarenal gland.l"
+      }
+    }
+  ]
+}

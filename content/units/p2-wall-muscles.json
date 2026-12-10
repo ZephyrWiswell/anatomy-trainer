@@ -1,0 +1,295 @@
+{
+  "id": "p2-wall-muscles",
+  "title": "Practical 2 · Thoracic & Abdominal Wall Muscles",
+  "order": 14,
+  "model": "muscular",
+  "items": [
+    {
+      "id": "diaphragm",
+      "answer": "Diaphragm",
+      "aliases": [
+        "diaphragm muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Diaphragm"
+      }
+    },
+    {
+      "id": "external-intercostal-muscles-r",
+      "answer": "Right external intercostal muscles",
+      "side": "right",
+      "aliases": [
+        "external intercostals",
+        "external intercostal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "External intercostal muscles.r"
+      }
+    },
+    {
+      "id": "external-intercostal-muscles-l",
+      "answer": "Left external intercostal muscles",
+      "side": "left",
+      "aliases": [
+        "external intercostals",
+        "external intercostal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "External intercostal muscles.l"
+      }
+    },
+    {
+      "id": "internal-intercostal-muscles-r",
+      "answer": "Right internal intercostal muscles",
+      "side": "right",
+      "aliases": [
+        "internal intercostals",
+        "internal intercostal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal intercostal muscles.r"
+      }
+    },
+    {
+      "id": "internal-intercostal-muscles-l",
+      "answer": "Left internal intercostal muscles",
+      "side": "left",
+      "aliases": [
+        "internal intercostals",
+        "internal intercostal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal intercostal muscles.l"
+      }
+    },
+    {
+      "id": "innermost-intercostal-muscles-r",
+      "answer": "Right innermost intercostal muscles",
+      "side": "right",
+      "aliases": [
+        "innermost intercostals",
+        "innermost intercostal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Innermost intercostal muscles.r"
+      }
+    },
+    {
+      "id": "innermost-intercostal-muscles-l",
+      "answer": "Left innermost intercostal muscles",
+      "side": "left",
+      "aliases": [
+        "innermost intercostals",
+        "innermost intercostal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Innermost intercostal muscles.l"
+      }
+    },
+    {
+      "id": "transversus-thoracis-r",
+      "answer": "Right transversus thoracis",
+      "side": "right",
+      "aliases": [
+        "transversus thoracis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transversus thoracis muscle.r"
+      }
+    },
+    {
+      "id": "transversus-thoracis-l",
+      "answer": "Left transversus thoracis",
+      "side": "left",
+      "aliases": [
+        "transversus thoracis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transversus thoracis muscle.l"
+      }
+    },
+    {
+      "id": "rectus-abdominis-r",
+      "answer": "Right rectus abdominis",
+      "side": "right",
+      "aliases": [
+        "rectus abdominis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rectus abdominis muscle.r"
+      }
+    },
+    {
+      "id": "rectus-abdominis-l",
+      "answer": "Left rectus abdominis",
+      "side": "left",
+      "aliases": [
+        "rectus abdominis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rectus abdominis muscle.l"
+      }
+    },
+    {
+      "id": "external-abdominal-oblique-r",
+      "answer": "Right external abdominal oblique",
+      "side": "right",
+      "aliases": [
+        "external oblique",
+        "external abdominal oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "External abdominal oblique muscle.r"
+      }
+    },
+    {
+      "id": "external-abdominal-oblique-l",
+      "answer": "Left external abdominal oblique",
+      "side": "left",
+      "aliases": [
+        "external oblique",
+        "external abdominal oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "External abdominal oblique muscle.l"
+      }
+    },
+    {
+      "id": "internal-abdominal-oblique-r",
+      "answer": "Right internal abdominal oblique",
+      "side": "right",
+      "aliases": [
+        "internal oblique",
+        "internal abdominal oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal abdominal oblique muscle.r"
+      }
+    },
+    {
+      "id": "internal-abdominal-oblique-l",
+      "answer": "Left internal abdominal oblique",
+      "side": "left",
+      "aliases": [
+        "internal oblique",
+        "internal abdominal oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal abdominal oblique muscle.l"
+      }
+    },
+    {
+      "id": "transversus-abdominis-r",
+      "answer": "Right transversus abdominis",
+      "side": "right",
+      "aliases": [
+        "transverse abdominis",
+        "transversus abdominis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transversus abdominis muscle.r"
+      }
+    },
+    {
+      "id": "transversus-abdominis-l",
+      "answer": "Left transversus abdominis",
+      "side": "left",
+      "aliases": [
+        "transverse abdominis",
+        "transversus abdominis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transversus abdominis muscle.l"
+      }
+    },
+    {
+      "id": "quadratus-lumborum-r",
+      "answer": "Right quadratus lumborum",
+      "side": "right",
+      "aliases": [
+        "quadratus lumborum muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Quadratus lumborum muscle.r"
+      }
+    },
+    {
+      "id": "quadratus-lumborum-l",
+      "answer": "Left quadratus lumborum",
+      "side": "left",
+      "aliases": [
+        "quadratus lumborum muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Quadratus lumborum muscle.l"
+      }
+    },
+    {
+      "id": "psoas-major-r",
+      "answer": "Right psoas major",
+      "side": "right",
+      "aliases": [
+        "psoas major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Psoas major.r"
+      }
+    },
+    {
+      "id": "psoas-major-l",
+      "answer": "Left psoas major",
+      "side": "left",
+      "aliases": [
+        "psoas major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Psoas major.l"
+      }
+    },
+    {
+      "id": "iliacus-r",
+      "answer": "Right iliacus",
+      "side": "right",
+      "aliases": [
+        "iliacus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliacus muscle.r"
+      }
+    },
+    {
+      "id": "iliacus-l",
+      "answer": "Left iliacus",
+      "side": "left",
+      "aliases": [
+        "iliacus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliacus muscle.l"
+      }
+    }
+  ]
+}
