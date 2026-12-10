@@ -1,0 +1,778 @@
+{
+  "id": "p1-back-shoulder-muscles",
+  "title": "Practical 1 · Back & Shoulder Muscles",
+  "order": 5,
+  "model": "muscular",
+  "items": [
+    {
+      "id": "trapezius-r",
+      "answer": "Right trapezius",
+      "side": "right",
+      "aliases": [
+        "trapezius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Descending part of trapezius muscle.r",
+        "parts": [
+          "Transverse part of trapezius muscle.r",
+          "Ascending part of trapezius muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "trapezius-l",
+      "answer": "Left trapezius",
+      "side": "left",
+      "aliases": [
+        "trapezius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Descending part of trapezius muscle.l",
+        "parts": [
+          "Transverse part of trapezius muscle.l",
+          "Ascending part of trapezius muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "latissimus-dorsi-r",
+      "answer": "Right latissimus dorsi",
+      "side": "right",
+      "aliases": [
+        "latissimus dorsi muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Latissimus dorsi muscle.r"
+      }
+    },
+    {
+      "id": "latissimus-dorsi-l",
+      "answer": "Left latissimus dorsi",
+      "side": "left",
+      "aliases": [
+        "latissimus dorsi muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Latissimus dorsi muscle.l"
+      }
+    },
+    {
+      "id": "levator-scapulae-r",
+      "answer": "Right levator scapulae",
+      "side": "right",
+      "aliases": [
+        "levator scapulae muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator scapulae.r"
+      }
+    },
+    {
+      "id": "levator-scapulae-l",
+      "answer": "Left levator scapulae",
+      "side": "left",
+      "aliases": [
+        "levator scapulae muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator scapulae.l"
+      }
+    },
+    {
+      "id": "rhomboid-major-r",
+      "answer": "Right rhomboid major",
+      "side": "right",
+      "aliases": [
+        "rhomboideus major",
+        "rhomboid major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rhomboid major muscle.r"
+      }
+    },
+    {
+      "id": "rhomboid-major-l",
+      "answer": "Left rhomboid major",
+      "side": "left",
+      "aliases": [
+        "rhomboideus major",
+        "rhomboid major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rhomboid major muscle.l"
+      }
+    },
+    {
+      "id": "rhomboid-minor-r",
+      "answer": "Right rhomboid minor",
+      "side": "right",
+      "aliases": [
+        "rhomboideus minor",
+        "rhomboid minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rhomboid minor muscle.r"
+      }
+    },
+    {
+      "id": "rhomboid-minor-l",
+      "answer": "Left rhomboid minor",
+      "side": "left",
+      "aliases": [
+        "rhomboideus minor",
+        "rhomboid minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rhomboid minor muscle.l"
+      }
+    },
+    {
+      "id": "deltoid-r",
+      "answer": "Right deltoid",
+      "side": "right",
+      "aliases": [
+        "deltoideus",
+        "deltoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Clavicular part of deltoid muscle.r",
+        "parts": [
+          "Acromial part of deltoid muscle.r",
+          "Scapular spinal part of deltoid muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "deltoid-l",
+      "answer": "Left deltoid",
+      "side": "left",
+      "aliases": [
+        "deltoideus",
+        "deltoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Clavicular part of deltoid muscle.l",
+        "parts": [
+          "Acromial part of deltoid muscle.l",
+          "Scapular spinal part of deltoid muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "supraspinatus-r",
+      "answer": "Right supraspinatus",
+      "side": "right",
+      "aliases": [
+        "supraspinatus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Supraspinatus muscle.r"
+      }
+    },
+    {
+      "id": "supraspinatus-l",
+      "answer": "Left supraspinatus",
+      "side": "left",
+      "aliases": [
+        "supraspinatus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Supraspinatus muscle.l"
+      }
+    },
+    {
+      "id": "infraspinatus-r",
+      "answer": "Right infraspinatus",
+      "side": "right",
+      "aliases": [
+        "infraspinatus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Infraspinatus muscle.r"
+      }
+    },
+    {
+      "id": "infraspinatus-l",
+      "answer": "Left infraspinatus",
+      "side": "left",
+      "aliases": [
+        "infraspinatus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Infraspinatus muscle.l"
+      }
+    },
+    {
+      "id": "teres-minor-r",
+      "answer": "Right teres minor",
+      "side": "right",
+      "aliases": [
+        "teres minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Teres minor muscle.r"
+      }
+    },
+    {
+      "id": "teres-minor-l",
+      "answer": "Left teres minor",
+      "side": "left",
+      "aliases": [
+        "teres minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Teres minor muscle.l"
+      }
+    },
+    {
+      "id": "teres-major-r",
+      "answer": "Right teres major",
+      "side": "right",
+      "aliases": [
+        "teres major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Teres major muscle.r"
+      }
+    },
+    {
+      "id": "teres-major-l",
+      "answer": "Left teres major",
+      "side": "left",
+      "aliases": [
+        "teres major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Teres major muscle.l"
+      }
+    },
+    {
+      "id": "subscapularis-r",
+      "answer": "Right subscapularis",
+      "side": "right",
+      "aliases": [
+        "subscapularis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Subscapularis muscle.r"
+      }
+    },
+    {
+      "id": "subscapularis-l",
+      "answer": "Left subscapularis",
+      "side": "left",
+      "aliases": [
+        "subscapularis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Subscapularis muscle.l"
+      }
+    },
+    {
+      "id": "serratus-anterior-r",
+      "answer": "Right serratus anterior",
+      "side": "right",
+      "aliases": [
+        "serratus anterior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Serratus anterior muscle.r"
+      }
+    },
+    {
+      "id": "serratus-anterior-l",
+      "answer": "Left serratus anterior",
+      "side": "left",
+      "aliases": [
+        "serratus anterior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Serratus anterior muscle.l"
+      }
+    },
+    {
+      "id": "serratus-posterior-superior-r",
+      "answer": "Right serratus posterior superior",
+      "side": "right",
+      "aliases": [
+        "serratus posterior superior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Serratus posterior superior muscle.r"
+      }
+    },
+    {
+      "id": "serratus-posterior-superior-l",
+      "answer": "Left serratus posterior superior",
+      "side": "left",
+      "aliases": [
+        "serratus posterior superior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Serratus posterior superior muscle.l"
+      }
+    },
+    {
+      "id": "serratus-posterior-inferior-r",
+      "answer": "Right serratus posterior inferior",
+      "side": "right",
+      "aliases": [
+        "serratus posterior inferior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Serratus posterior inferior muscle.r"
+      }
+    },
+    {
+      "id": "serratus-posterior-inferior-l",
+      "answer": "Left serratus posterior inferior",
+      "side": "left",
+      "aliases": [
+        "serratus posterior inferior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Serratus posterior inferior muscle.l"
+      }
+    },
+    {
+      "id": "pectoralis-major-r",
+      "answer": "Right pectoralis major",
+      "side": "right",
+      "aliases": [
+        "pectoralis major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Clavicular head of pectoralis major muscle.r",
+        "parts": [
+          "Sternocostal head of pectoralis major muscle.r",
+          "(Abdominal part of pectoralis major muscle).r"
+        ]
+      }
+    },
+    {
+      "id": "pectoralis-major-l",
+      "answer": "Left pectoralis major",
+      "side": "left",
+      "aliases": [
+        "pectoralis major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Clavicular head of pectoralis major muscle.l",
+        "parts": [
+          "Sternocostal head of pectoralis major muscle.l",
+          "(Abdominal part of pectoralis major muscle).l"
+        ]
+      }
+    },
+    {
+      "id": "pectoralis-minor-r",
+      "answer": "Right pectoralis minor",
+      "side": "right",
+      "aliases": [
+        "pectoralis minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pectoralis minor muscle.r"
+      }
+    },
+    {
+      "id": "pectoralis-minor-l",
+      "answer": "Left pectoralis minor",
+      "side": "left",
+      "aliases": [
+        "pectoralis minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pectoralis minor muscle.l"
+      }
+    },
+    {
+      "id": "subclavius-r",
+      "answer": "Right subclavius",
+      "side": "right",
+      "aliases": [
+        "subclavius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Subclavius muscle.r"
+      }
+    },
+    {
+      "id": "subclavius-l",
+      "answer": "Left subclavius",
+      "side": "left",
+      "aliases": [
+        "subclavius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Subclavius muscle.l"
+      }
+    },
+    {
+      "id": "splenius-capitis-r",
+      "answer": "Right splenius capitis",
+      "side": "right",
+      "aliases": [
+        "splenius capitis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenius capitis muscle.r"
+      }
+    },
+    {
+      "id": "splenius-capitis-l",
+      "answer": "Left splenius capitis",
+      "side": "left",
+      "aliases": [
+        "splenius capitis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenius capitis muscle.l"
+      }
+    },
+    {
+      "id": "splenius-cervicis-r",
+      "answer": "Right splenius cervicis",
+      "side": "right",
+      "aliases": [
+        "splenius colli",
+        "splenius cervicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenius colli muscle.r"
+      }
+    },
+    {
+      "id": "splenius-cervicis-l",
+      "answer": "Left splenius cervicis",
+      "side": "left",
+      "aliases": [
+        "splenius colli",
+        "splenius cervicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenius colli muscle.l"
+      }
+    },
+    {
+      "id": "spinalis-r",
+      "answer": "Right spinalis",
+      "side": "right",
+      "aliases": [
+        "spinalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Spinalis thoracis muscle.r",
+        "parts": [
+          "Spinalis colli muscle.r",
+          "Spinalis capitis muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "spinalis-l",
+      "answer": "Left spinalis",
+      "side": "left",
+      "aliases": [
+        "spinalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Spinalis thoracis muscle.l",
+        "parts": [
+          "Spinalis colli muscle.l",
+          "Spinalis capitis muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "longissimus-r",
+      "answer": "Right longissimus",
+      "side": "right",
+      "aliases": [
+        "longissimus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Longissimus thoracis muscle.r",
+        "parts": [
+          "Longissimus colli muscle.r",
+          "Longissimus capitis muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "longissimus-l",
+      "answer": "Left longissimus",
+      "side": "left",
+      "aliases": [
+        "longissimus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Longissimus thoracis muscle.l",
+        "parts": [
+          "Longissimus colli muscle.l",
+          "Longissimus capitis muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "iliocostalis-r",
+      "answer": "Right iliocostalis",
+      "side": "right",
+      "aliases": [
+        "iliocostalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliocostalis lumborum muscle.r",
+        "parts": [
+          "Iliocostalis thoracis muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "iliocostalis-l",
+      "answer": "Left iliocostalis",
+      "side": "left",
+      "aliases": [
+        "iliocostalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliocostalis lumborum muscle.l",
+        "parts": [
+          "Iliocostalis thoracis muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "semispinalis-r",
+      "answer": "Right semispinalis",
+      "side": "right",
+      "aliases": [
+        "semispinalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Semispinalis thoracis muscle.r",
+        "parts": [
+          "Semispinalis colli muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "semispinalis-l",
+      "answer": "Left semispinalis",
+      "side": "left",
+      "aliases": [
+        "semispinalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Semispinalis thoracis muscle.l",
+        "parts": [
+          "Semispinalis colli muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "multifidus-r",
+      "answer": "Right multifidus",
+      "side": "right",
+      "aliases": [
+        "multifidus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Multifidus lumborum muscle.r",
+        "parts": [
+          "Multifidus thoracis muscle.r",
+          "Multifidus colli muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "multifidus-l",
+      "answer": "Left multifidus",
+      "side": "left",
+      "aliases": [
+        "multifidus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Multifidus lumborum muscle.l",
+        "parts": [
+          "Multifidus thoracis muscle.l",
+          "Multifidus colli muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "rotatores-r",
+      "answer": "Right rotatores",
+      "side": "right",
+      "aliases": [
+        "rotatores muscles",
+        "rotator muscles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rotatores.r"
+      }
+    },
+    {
+      "id": "rotatores-l",
+      "answer": "Left rotatores",
+      "side": "left",
+      "aliases": [
+        "rotatores muscles",
+        "rotator muscles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rotatores.l"
+      }
+    },
+    {
+      "id": "levatores-costarum-r",
+      "answer": "Right levatores costarum",
+      "side": "right",
+      "aliases": [
+        "levator costarum",
+        "levatores costarum muscles",
+        "levatores costarum muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levatores longi costarum.r",
+        "parts": [
+          "Levatores breves costarum.r"
+        ]
+      }
+    },
+    {
+      "id": "levatores-costarum-l",
+      "answer": "Left levatores costarum",
+      "side": "left",
+      "aliases": [
+        "levator costarum",
+        "levatores costarum muscles",
+        "levatores costarum muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levatores longi costarum.l",
+        "parts": [
+          "Levatores breves costarum.l"
+        ]
+      }
+    },
+    {
+      "id": "interspinales-r",
+      "answer": "Right interspinales",
+      "side": "right",
+      "aliases": [
+        "interspinalis",
+        "interspinales muscles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Interspinales thoracis muscles.r",
+        "parts": [
+          "Interspinales colli muscles.r",
+          "Interspinales lumborum muscles.r"
+        ]
+      }
+    },
+    {
+      "id": "interspinales-l",
+      "answer": "Left interspinales",
+      "side": "left",
+      "aliases": [
+        "interspinalis",
+        "interspinales muscles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Interspinales thoracis muscles.l",
+        "parts": [
+          "Interspinales colli muscles.l",
+          "Interspinales lumborum muscles.l"
+        ]
+      }
+    },
+    {
+      "id": "intertransversarii-r",
+      "answer": "Right intertransversarii",
+      "side": "right",
+      "aliases": [
+        "intertransversarius",
+        "intertransversarii muscles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsal parts of lateral intertransversarii lumborum muscles.r",
+        "parts": [
+          "Ventral parts of lateral intertransversarii lumborum muscles.r"
+        ]
+      }
+    },
+    {
+      "id": "intertransversarii-l",
+      "answer": "Left intertransversarii",
+      "side": "left",
+      "aliases": [
+        "intertransversarius",
+        "intertransversarii muscles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsal parts of lateral intertransversarii lumborum muscles.l",
+        "parts": [
+          "Ventral parts of lateral intertransversarii lumborum muscles.l"
+        ]
+      }
+    }
+  ]
+}

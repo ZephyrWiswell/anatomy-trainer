@@ -1,0 +1,305 @@
+{
+  "id": "p1-nerves",
+  "title": "Practical 1 · Nerves & Spinal Cord",
+  "order": 7,
+  "model": "nervous",
+  "items": [
+    {
+      "id": "suprascapular-nerve-r",
+      "answer": "Right suprascapular nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Suprascapular nerve.r"
+      }
+    },
+    {
+      "id": "suprascapular-nerve-l",
+      "answer": "Left suprascapular nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Suprascapular nerve.l"
+      }
+    },
+    {
+      "id": "axillary-nerve-r",
+      "answer": "Right axillary nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Axillary nerve.r"
+      }
+    },
+    {
+      "id": "axillary-nerve-l",
+      "answer": "Left axillary nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Axillary nerve.l"
+      }
+    },
+    {
+      "id": "musculocutaneous-nerve-r",
+      "answer": "Right musculocutaneous nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Musculocutaneous nerve.r"
+      }
+    },
+    {
+      "id": "musculocutaneous-nerve-l",
+      "answer": "Left musculocutaneous nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Musculocutaneous nerve.l"
+      }
+    },
+    {
+      "id": "radial-nerve-r",
+      "answer": "Right radial nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radial nerve.r"
+      }
+    },
+    {
+      "id": "radial-nerve-l",
+      "answer": "Left radial nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radial nerve.l"
+      }
+    },
+    {
+      "id": "median-nerve-r",
+      "answer": "Right median nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Median nerve.r"
+      }
+    },
+    {
+      "id": "median-nerve-l",
+      "answer": "Left median nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Median nerve.l"
+      }
+    },
+    {
+      "id": "ulnar-nerve-r",
+      "answer": "Right ulnar nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ulnar nerve.r"
+      }
+    },
+    {
+      "id": "ulnar-nerve-l",
+      "answer": "Left ulnar nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ulnar nerve.l"
+      }
+    },
+    {
+      "id": "lower-subscapular-nerve-r",
+      "answer": "Right lower subscapular nerve",
+      "side": "right",
+      "aliases": [
+        "inferior subscapular nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior subscapular nerve.r"
+      }
+    },
+    {
+      "id": "lower-subscapular-nerve-l",
+      "answer": "Left lower subscapular nerve",
+      "side": "left",
+      "aliases": [
+        "inferior subscapular nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior subscapular nerve.l"
+      }
+    },
+    {
+      "id": "posterior-cord-of-brachial-plexus-r",
+      "answer": "Right posterior cord of brachial plexus",
+      "side": "right",
+      "aliases": [
+        "posterior cord"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior cord of brachial plexus.r"
+      }
+    },
+    {
+      "id": "posterior-cord-of-brachial-plexus-l",
+      "answer": "Left posterior cord of brachial plexus",
+      "side": "left",
+      "aliases": [
+        "posterior cord"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior cord of brachial plexus.l"
+      }
+    },
+    {
+      "id": "intercostal-nerves-r",
+      "answer": "Right intercostal nerves",
+      "side": "right",
+      "aliases": [
+        "intercostal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Intercostal nerves.r"
+      }
+    },
+    {
+      "id": "intercostal-nerves-l",
+      "answer": "Left intercostal nerves",
+      "side": "left",
+      "aliases": [
+        "intercostal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Intercostal nerves.l"
+      }
+    },
+    {
+      "id": "sympathetic-trunk-r",
+      "answer": "Right sympathetic trunk",
+      "side": "right",
+      "aliases": [
+        "sympathetic chain",
+        "sympathetic chain ganglia"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sympathetic trunk.r",
+        "parts": [
+          "Ganglia of sympathetic trunk.r"
+        ]
+      }
+    },
+    {
+      "id": "sympathetic-trunk-l",
+      "answer": "Left sympathetic trunk",
+      "side": "left",
+      "aliases": [
+        "sympathetic chain",
+        "sympathetic chain ganglia"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sympathetic trunk.l",
+        "parts": [
+          "Ganglia of sympathetic trunk.l"
+        ]
+      }
+    },
+    {
+      "id": "dorsal-root-ganglion-r",
+      "answer": "Right dorsal root ganglion",
+      "side": "right",
+      "aliases": [
+        "spinal ganglion",
+        "posterior root ganglion"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Spinal ganglion.r"
+      }
+    },
+    {
+      "id": "dorsal-root-ganglion-l",
+      "answer": "Left dorsal root ganglion",
+      "side": "left",
+      "aliases": [
+        "spinal ganglion",
+        "posterior root ganglion"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Spinal ganglion.l"
+      }
+    },
+    {
+      "id": "cauda-equina",
+      "answer": "Cauda equina",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cauda equina"
+      }
+    },
+    {
+      "id": "dura-mater",
+      "answer": "Dura mater",
+      "aliases": [
+        "spinal dura mater",
+        "spinal dura"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Spinal dura"
+      }
+    },
+    {
+      "id": "ventral-horn",
+      "answer": "Ventral horn",
+      "aliases": [
+        "anterior horn",
+        "ventral horn of gray matter",
+        "anterior gray horn"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior horn of spinal cord"
+      }
+    },
+    {
+      "id": "dorsal-horn",
+      "answer": "Dorsal horn",
+      "aliases": [
+        "posterior horn",
+        "dorsal horn of gray matter",
+        "posterior gray horn"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior horn of spinal cord"
+      }
+    }
+  ]
+}

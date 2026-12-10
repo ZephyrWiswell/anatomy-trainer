@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import type { Target } from '../content/types.ts';
+import { targetNodes, type Target } from '../content/types.ts';
 import { Locator } from './locator.ts';
 import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
 import { indexNodes, meshesBox, nodeName, ownMeshes, VIEW_FRONT } from './nodes.ts';
@@ -131,32 +131,34 @@ export class Viewer {
 
   showInPlace(target: Target): void {
     this.applyGlow(null);
+    const parts = targetNodes(target);
     for (const [name, meshes] of this.meshes) {
       for (const mesh of meshes) {
         mesh.visible = true;
-        setLook(mesh.material, name === target.node ? 'highlight' : 'faded');
+        setLook(mesh.material, parts.includes(name) ? 'highlight' : 'faded');
       }
     }
     this.controls.autoRotate = false;
     this.locator?.setVisible(false);
-    const focus = this.sphereOf([target.node]);
+    const focus = this.sphereOf(parts);
     const whole = this.sphereOf([...this.meshes.keys()]);
     const radius = Math.max(focus.radius * IN_PLACE_CONTEXT, whole.radius * IN_PLACE_MIN_FRACTION);
     this.jumpTo(focus.center, radius);
   }
 
   isolate(target: Target): Promise<void> {
+    const parts = targetNodes(target);
     for (const [name, meshes] of this.meshes) {
       for (const mesh of meshes) {
-        mesh.visible = name === target.node;
+        mesh.visible = parts.includes(name);
         setLook(mesh.material, 'normal');
       }
     }
     this.applyGlow(target.kind === 'landmark' ? target : null);
     this.locator?.setVisible(true);
-    this.locator?.show(target.node);
+    this.locator?.show(parts);
     this.controls.autoRotate = true;
-    const sphere = this.sphereOf([target.node]);
+    const sphere = this.sphereOf(parts);
     return this.flyTo(sphere.center, sphere.radius);
   }
 

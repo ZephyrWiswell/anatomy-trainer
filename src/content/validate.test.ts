@@ -16,6 +16,21 @@ const femurR = {
   target: { kind: 'mesh' as const, node: 'Femur.r' },
 };
 
+describe('validateUnits: multi-piece targets', () => {
+  const withParts = (parts: string[]) => ({ ...femurR, target: { kind: 'mesh' as const, node: 'Femur.r', parts } });
+  const multi = { skeletal: new Set(['Femur.r', 'Femur.l', 'Tibia.r']) };
+
+  it('accepts parts on the same side', () => {
+    expect(validateUnits([unit([withParts(['Tibia.r'])])], multi)).toEqual([]);
+  });
+
+  it('rejects missing parts and parts on the other side', () => {
+    const errors = validateUnits([unit([withParts(['Fibula.r', 'Femur.l'])])], multi);
+    expect(errors.some((e) => e.includes('part "Fibula.r" not found'))).toBe(true);
+    expect(errors.some((e) => e.includes('part "Femur.l" is on a different side'))).toBe(true);
+  });
+});
+
 describe('validateUnits', () => {
   it('accepts valid content', () => {
     const trochanter = {

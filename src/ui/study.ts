@@ -1,4 +1,4 @@
-import type { Item } from '../content/types.ts';
+import { targetNodes, type Item } from '../content/types.ts';
 import { maskHint } from '../quiz/hint.ts';
 import { checkAnswer, type Mode, type Verdict } from '../quiz/match.ts';
 import { buildQueue, Session } from '../quiz/session.ts';
@@ -249,7 +249,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       return;
     }
     if (!alive) return;
-    if (!viewer.hasNode(item.target.node)) {
+    if (!targetNodes(item.target).every((n) => viewer.hasNode(n))) {
       skipped += 1;
       showWarning(`Skipped ${skipped} item(s) whose model piece is missing. Run "npm run check" for details.`);
       session.advance(false);
