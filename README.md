@@ -3,6 +3,13 @@
 Personal study tool for human anatomy. It shows each structure as a rotating 3D model,
 you type its name, and a spaced-repetition schedule (FSRS) decides what to review next.
 
+## Easiest way to open it (Mac)
+
+Run `npm run app` once. It creates **Anatomy Trainer** in your Applications folder
+(`~/Applications`). Double-click it, or drag it to your Dock. It starts the app in the
+background and opens it in your browser. `npm run stop` shuts the background server down,
+though it's fine to leave running. If you move this folder, run `npm run app` again.
+
 ## Run it
 
 Requires Node 24 or newer (the check and draft scripts run TypeScript directly).

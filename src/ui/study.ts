@@ -12,6 +12,7 @@ const IN_PLACE_MS = 1500;
 const CORRECT_PAUSE_MS = 900;
 const CLOSE_PAUSE_MS = 2200;
 const RETYPE_PAUSE_MS = 500;
+const TYPE_MS_PER_CHAR = 28;
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'retype' | 'done';
 
@@ -41,27 +42,97 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const counter = h('span', { className: 'muted' });
   const warning = h('div', { className: 'banner error', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
-  const hint = h('div', { className: 'hint', textContent: ' ' });
+  const locatorBox = h('div', { className: 'locator', hidden: true, title: 'Where this is in the body' });
+  // The visible line is drawn from `guide` (blanks and hint letters) with the typed text laid over it;
+  // the real input sits invisibly on top of it so it keeps keyboard, paste and mobile-keyboard behavior.
+  const line = h('div', { className: 'type-line' });
   const feedback = h('div', { className: 'feedback' });
-  const input = h('input', { type: 'text', placeholder: 'Type the name…', autocomplete: 'off', spellcheck: false, disabled: true });
+  const input = h('input', { type: 'text', className: 'type-input', autocomplete: 'off', spellcheck: false, disabled: true });
   input.setAttribute('autocapitalize', 'off');
-  const check = h('button', { className: 'primary', textContent: 'Check', disabled: true });
+  input.setAttribute('aria-label', 'Your answer');
+  const entry = h('div', { className: 'type-entry' }, line, input);
+  const check = h('button', { textContent: 'Check ↵', disabled: true });
   const moreHint = h('button', { textContent: 'More hint', disabled: true });
-  const panel = h('div', { className: 'answer-panel' }, hint, feedback, input, h('div', { className: 'row' }, check, moreHint));
+  const panel = h('div', { className: 'answer-panel' }, entry, feedback, h('div', { className: 'row' }, check, moreHint));
 
   app.root.append(
     h('div', { className: 'study' },
+      viewerBox,
+      locatorBox,
       h('div', { className: 'study-top' },
         h('strong', { textContent: mode === 'strict' ? 'Strict spelling' : 'Lenient spelling' }),
         counter,
         h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) }),
       ),
       warning,
-      viewerBox,
       panel,
     ),
   );
-  viewer.mount(viewerBox);
+  viewer.mount(viewerBox, locatorBox);
+
+  // Each element's latest run wins, so a new message cancels one still typing.
+  const typingRuns = new WeakMap<HTMLElement, number>();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setText(el: HTMLElement, text: string): void {
+    typingRuns.set(el, (typingRuns.get(el) ?? 0) + 1);
+    el.classList.remove('typing');
+    el.textContent = text;
+  }
+
+  function typeText(el: HTMLElement, text: string): void {
+    setText(el, reduceMotion ? text : '');
+    if (reduceMotion) return;
+    const run = typingRuns.get(el);
+    el.classList.add('typing');
+    let shown = 0;
+    const step = () => {
+      if (!alive || typingRuns.get(el) !== run) return;
+      shown += 1;
+      el.textContent = text.slice(0, shown);
+      if (shown < text.length) setTimeout(step, TYPE_MS_PER_CHAR);
+      else el.classList.remove('typing');
+    };
+    step();
+  }
+
+  let guide = '';
+  let guideShown = 0;
+  let guideRun = 0;
+
+  function renderLine(): void {
+    const typed = input.value;
+    const length = Math.max(typed.length, guideShown);
+    const caretAt = !input.disabled && document.activeElement === input ? typed.length : -1;
+    const parts: Node[] = [];
+    for (let i = 0; i < length; i++) {
+      const isTyped = i < typed.length;
+      const ch = isTyped ? typed[i] : guide[i];
+      const kind = isTyped ? 'typed' : ch === '_' ? 'blank' : 'given';
+      parts.push(h('span', { className: i === caretAt ? `${kind} caret` : kind, textContent: ch }));
+    }
+    if (caretAt === length) parts.push(h('span', { className: 'blank caret', textContent: ' ' }));
+    line.replaceChildren(...parts);
+  }
+
+  /** Sets the blanks/letters the student types over, optionally typing them out. */
+  function setGuide(text: string, animate: boolean): void {
+    guide = text;
+    const run = ++guideRun;
+    if (!animate || reduceMotion) {
+      guideShown = text.length;
+      renderLine();
+      return;
+    }
+    guideShown = 0;
+    const step = () => {
+      if (!alive || run !== guideRun) return;
+      guideShown += 1;
+      renderLine();
+      if (guideShown < guide.length) setTimeout(step, TYPE_MS_PER_CHAR);
+    };
+    step();
+  }
 
   function showWarning(text: string): void {
     warning.hidden = false;
@@ -70,7 +141,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
 
   function setFeedback(kind: Verdict, text: string): void {
     feedback.className = `feedback ${kind}`;
-    feedback.textContent = text;
+    typeText(feedback, text);
   }
 
   function setInputs(enabled: boolean): void {
@@ -98,8 +169,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     phase = 'loading';
     setInputs(false);
     input.value = '';
-    feedback.textContent = '';
-    hint.textContent = ' ';
+    setText(feedback, '');
+    line.classList.remove('reveal');
+    setGuide('', false);
 
     try {
       await viewer.loadModel(modelOf.get(item.id)!);
@@ -122,10 +194,11 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     if (!alive) return;
 
     revealed = 1;
-    hint.textContent = maskHint(item.answer, revealed);
+    setGuide(maskHint(item.answer, revealed), true);
     phase = 'answer';
     setInputs(true);
     input.focus();
+    renderLine();
   }
 
   async function record(item: Item, verdict: Verdict): Promise<void> {
@@ -170,12 +243,14 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
       requeueOnAdvance = false;
       moreHint.disabled = true;
-      hint.textContent = item.answer;
+      input.value = '';
+      // Correct/close: show the full name. Wrong: show it faintly so the student types over it.
+      line.classList.toggle('reveal', verdict !== 'wrong');
+      setGuide(item.answer, true);
       await record(item, verdict);
       if (!alive || session.current() !== item) return;
       if (verdict === 'wrong') {
-        setFeedback('wrong', `✗ It's "${item.answer}". Type it once to continue.`);
-        input.value = '';
+        setFeedback('wrong', '✗ Type the correct name over it to continue.');
         return;
       }
       if (verdict === 'correct') setFeedback('correct', '✓ Correct');
@@ -204,13 +279,17 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       void submit();
     }
   });
+  input.addEventListener('input', renderLine);
+  input.addEventListener('focus', renderLine);
+  input.addEventListener('blur', renderLine);
+  entry.addEventListener('click', () => input.focus());
   check.onclick = () => void submit();
   moreHint.onclick = () => {
     const item = session.current();
     if (!item || phase !== 'answer') return;
     const longest = Math.max(...item.answer.split(' ').map((w) => w.replace(/[^a-z0-9]/gi, '').length));
     revealed = Math.min(revealed + 1, longest);
-    hint.textContent = maskHint(item.answer, revealed);
+    setGuide(maskHint(item.answer, revealed), false);
     if (revealed >= longest) moreHint.disabled = true;
     input.focus();
   };

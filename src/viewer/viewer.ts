@@ -3,10 +3,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Target } from '../content/types.ts';
+import { Locator } from './locator.ts';
 import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
+import { indexNodes, meshesBox, nodeName, ownMeshes, VIEW_FRONT } from './nodes.ts';
 
 const FLY_MS = 800;
-const FRONT = new THREE.Vector3(0, 0.15, 1).normalize();
+const FRONT = VIEW_FRONT;
 const IN_PLACE_CONTEXT = 4; // in-place view shows this many target radii around the target
 const IN_PLACE_MIN_FRACTION = 0.3; // ...but at least this fraction of the whole model
 
@@ -27,30 +29,12 @@ interface Flight {
   done: () => void;
 }
 
-function nodeName(obj: THREE.Object3D): string | undefined {
-  const name: unknown = obj.userData.za_name;
-  return typeof name === 'string' ? name : undefined;
-}
-
 function prepare(root: THREE.Object3D): THREE.Object3D {
   root.traverse((obj) => {
     if ((obj as THREE.Mesh).isMesh) (obj as THREE.Mesh).material = createBoneMaterial();
   });
   root.updateMatrixWorld(true);
   return root;
-}
-
-/** Meshes that belong to `root` itself, not to descendant nodes with their own names. */
-function ownMeshes(root: THREE.Object3D): BoneMesh[] {
-  const out: BoneMesh[] = [];
-  const visit = (obj: THREE.Object3D, isRoot: boolean) => {
-    const name = nodeName(obj);
-    if (!isRoot && name !== undefined && name !== nodeName(root)) return;
-    if ((obj as THREE.Mesh).isMesh) out.push(obj as BoneMesh);
-    for (const child of obj.children) visit(child, false);
-  };
-  visit(root, true);
-  return out;
 }
 
 export class Viewer {
@@ -68,6 +52,7 @@ export class Viewer {
   private flight: Flight | null = null;
   private observer: ResizeObserver | null = null;
   private raf = 0;
+  private locator: Locator | null = null;
 
   constructor() {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -87,7 +72,14 @@ export class Viewer {
     return this.renderer.domElement;
   }
 
-  mount(container: HTMLElement): void {
+  /** `locatorContainer`, when given, shows a small whole-body view with the isolated structure highlighted. */
+  mount(container: HTMLElement, locatorContainer?: HTMLElement): void {
+    if (locatorContainer) {
+      this.locator ??= new Locator();
+      this.locator.mount(locatorContainer);
+      this.locator.setVisible(false);
+      if (this.current) this.locator.setModel(this.current.name, this.current.root);
+    }
     container.append(this.renderer.domElement);
     this.observer = new ResizeObserver(() => this.resize(container));
     this.observer.observe(container);
@@ -104,6 +96,7 @@ export class Viewer {
     this.observer?.disconnect();
     this.observer = null;
     this.renderer.domElement.remove();
+    this.locator?.unmount();
     this.finishFlight();
   }
 
@@ -125,13 +118,10 @@ export class Viewer {
     if (this.current) this.scene.remove(this.current.root);
     this.scene.add(root);
     this.current = { name, root };
-    this.nodes = new Map();
-    root.traverse((obj) => {
-      const n = nodeName(obj);
-      if (n !== undefined && !this.nodes.has(n)) this.nodes.set(n, obj);
-    });
-    this.meshes = new Map([...this.nodes].map(([n, obj]): [string, BoneMesh[]] => [n, ownMeshes(obj)]));
+    this.nodes = indexNodes(root);
+    this.meshes = new Map([...this.nodes].map(([n, obj]): [string, BoneMesh[]] => [n, ownMeshes<BoneMesh>(obj)]));
     this.glowNode = null;
+    this.locator?.setModel(name, root);
   }
 
   hasNode(name: string): boolean {
@@ -147,6 +137,7 @@ export class Viewer {
       }
     }
     this.controls.autoRotate = false;
+    this.locator?.setVisible(false);
     const focus = this.sphereOf([target.node]);
     const whole = this.sphereOf([...this.meshes.keys()]);
     const radius = Math.max(focus.radius * IN_PLACE_CONTEXT, whole.radius * IN_PLACE_MIN_FRACTION);
@@ -161,6 +152,8 @@ export class Viewer {
       }
     }
     this.applyGlow(target.kind === 'landmark' ? target : null);
+    this.locator?.setVisible(true);
+    this.locator?.show(target.node);
     this.controls.autoRotate = true;
     const sphere = this.sphereOf([target.node]);
     return this.flyTo(sphere.center, sphere.radius);
@@ -217,14 +210,8 @@ export class Viewer {
   }
 
   private sphereOf(names: string[]): THREE.Sphere {
-    const box = new THREE.Box3();
-    for (const name of names) {
-      for (const mesh of this.meshes.get(name) ?? []) {
-        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
-        box.union(mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld));
-      }
-    }
-    return box.getBoundingSphere(new THREE.Sphere());
+    const meshes = names.flatMap((name) => this.meshes.get(name) ?? []);
+    return meshesBox(meshes).getBoundingSphere(new THREE.Sphere());
   }
 
   private distanceFor(radius: number): number {
