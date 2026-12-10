@@ -124,7 +124,7 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .locator {
   position: relative; flex: 1; min-height: 0;
-  border-radius: 14px; overflow: hidden;
+  border-radius: 14px; overflow: hidden; touch-action: none; cursor: grab;
   background: var(--glass); border: 1px solid var(--glass-border);
 }
 .locator canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
