@@ -208,7 +208,8 @@ export class Viewer {
     if (!node) return;
     const center = node.localToWorld(new THREE.Vector3(...target.point));
     const radius = target.radius * node.matrixWorld.getMaxScaleOnAxis();
-    for (const m of this.meshes.get(target.node) ?? []) setGlow(m.material, center, radius);
+    const facing = target.facing ? new THREE.Vector3(...target.facing).transformDirection(node.matrixWorld) : null;
+    for (const m of this.meshes.get(target.node) ?? []) setGlow(m.material, center, radius, facing);
     this.glowNode = target.node;
   }
 

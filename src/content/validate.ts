@@ -43,6 +43,10 @@ export function validateUnits(units: Unit[], nodesByModel: Record<string, Set<st
           errors.push(`${at}: landmark point must be three numbers`);
         }
         if (!(radius > 0)) errors.push(`${at}: landmark radius must be positive`);
+        const { facing } = item.target;
+        if (facing !== undefined && (!Array.isArray(facing) || facing.length !== 3 || facing.some((n) => typeof n !== 'number'))) {
+          errors.push(`${at}: landmark facing must be three numbers`);
+        }
       }
     }
   }
