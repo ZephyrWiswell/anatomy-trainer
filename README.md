@@ -7,8 +7,8 @@ you type its name, and a spaced-repetition schedule (FSRS) decides what to revie
 
 Run `npm run app` once. It creates **Anatomy Trainer** in your Applications folder
 (`~/Applications`). Double-click it, or drag it to your Dock. It starts the app in the
-background and opens it in your browser. `npm run stop` shuts the background server down,
-though it's fine to leave running. If you move this folder, run `npm run app` again.
+background and opens it in your browser. To close it completely, click **Quit** on the home
+screen, then close the tab (or run `npm run stop`); it's also fine to leave it running. If you move this folder, run `npm run app` again.
 
 ## Run it
 
