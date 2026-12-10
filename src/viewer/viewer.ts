@@ -65,7 +65,8 @@ export class Viewer {
     this.controls.enableDamping = true;
     this.controls.enablePan = false;
     this.controls.autoRotateSpeed = 1.5;
-    this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/draco/'));
+    // BASE_URL keeps asset paths working when the site is served from a sub-path (GitHub Pages) or a file.
+    this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath(`${import.meta.env.BASE_URL}draco/`));
   }
 
   get canvas(): HTMLCanvasElement {
@@ -105,7 +106,7 @@ export class Viewer {
     let pending = this.models.get(name);
     if (!pending) {
       pending = this.loader
-        .loadAsync(`/models/${name}.glb`)
+        .loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`)
         .then((gltf) => prepare(gltf.scene))
         .catch((err) => {
           this.models.delete(name);
