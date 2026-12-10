@@ -19,8 +19,8 @@ export type BoneMaterial = THREE.MeshStandardMaterial & { userData: { glow: Glow
 export type BoneMesh = THREE.Mesh<THREE.BufferGeometry, BoneMaterial>;
 
 /** Standard bone material with an optional spherical "landmark glow" in world space. */
-export function createBoneMaterial(): BoneMaterial {
-  const material = new THREE.MeshStandardMaterial({ color: BONE_COLOR, roughness: 0.75, metalness: 0 }) as BoneMaterial;
+export function createBoneMaterial(color: number = BONE_COLOR): BoneMaterial {
+  const material = new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0 }) as BoneMaterial;
   const glow: GlowUniforms = {
     uGlowCenter: { value: new THREE.Vector3() },
     uGlowRadius: { value: 0 },

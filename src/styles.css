@@ -122,6 +122,21 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .divider::before { width: 48px; height: 4px; }
   .divider::after { inset: -10px 0; }
 }
+/* Body-system switches above the whole-body view. */
+.layer-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.layer {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.85rem; background: var(--glass); border: 1px solid var(--glass-border); color: var(--muted);
+}
+.layer::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); opacity: 0.35; }
+.layer[aria-pressed='true'] { color: var(--text); border-color: var(--dot); }
+.layer[aria-pressed='true']::before { opacity: 1; }
+.layer-bones { --dot: #d9cba8; }
+.layer-muscles { --dot: #c4584b; }
+.layer-vessels { --dot: linear-gradient(90deg, #d0353b 50%, #4a6cc7 50%); }
+.layer-nerves { --dot: #e9c544; }
+.layer-organs { --dot: #d98f8a; }
+.layer-vessels[aria-pressed='true'] { border-color: #d0353b; }
 .locator {
   position: relative; flex: 1; min-height: 0;
   border-radius: 14px; overflow: hidden; touch-action: none; cursor: grab;
