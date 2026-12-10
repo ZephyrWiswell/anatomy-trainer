@@ -1,0 +1,42 @@
+import { sideOfNode } from './naming.ts';
+import type { Unit } from './types.ts';
+
+export function validateUnits(units: Unit[], nodesByModel: Record<string, Set<string>>): string[] {
+  const errors: string[] = [];
+  const unitIds = new Set<string>();
+  const itemIds = new Set<string>();
+
+  for (const unit of units) {
+    const where = `unit "${unit.id}"`;
+    if (unitIds.has(unit.id)) errors.push(`${where}: duplicate unit id`);
+    unitIds.add(unit.id);
+    const nodes = nodesByModel[unit.model];
+    if (!nodes) {
+      errors.push(`${where}: unknown model "${unit.model}"`);
+      continue;
+    }
+    for (const item of unit.items) {
+      const at = `${where}, item "${item.id}"`;
+      if (itemIds.has(item.id)) errors.push(`${at}: duplicate item id`);
+      itemIds.add(item.id);
+      if (!item.answer?.trim()) errors.push(`${at}: empty answer`);
+      if (!Array.isArray(item.aliases)) errors.push(`${at}: aliases must be a list`);
+      const node = item.target?.node;
+      if (!nodes.has(node)) errors.push(`${at}: node "${node}" not found in model "${unit.model}"`);
+      const expected = node ? sideOfNode(node) : undefined;
+      if (item.side !== expected) {
+        errors.push(`${at}: side is "${item.side ?? 'none'}" but node "${node}" implies "${expected ?? 'none'}"`);
+      } else if (item.side && !item.answer.toLowerCase().startsWith(item.side)) {
+        errors.push(`${at}: answer must start with "${item.side}"`);
+      }
+      if (item.target?.kind === 'landmark') {
+        const { point, radius } = item.target;
+        if (!Array.isArray(point) || point.length !== 3 || point.some((n) => typeof n !== 'number')) {
+          errors.push(`${at}: landmark point must be three numbers`);
+        }
+        if (!(radius > 0)) errors.push(`${at}: landmark radius must be positive`);
+      }
+    }
+  }
+  return errors;
+}
