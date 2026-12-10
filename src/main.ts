@@ -1,1 +1,51 @@
-document.getElementById('app')!.textContent = 'Anatomy Trainer';
+import './styles.css';
+import { loadUnits } from './content/load.ts';
+import { memoryStore, openStore, type Store } from './storage/store.ts';
+import { renderAbout } from './ui/about.ts';
+import type { App, Cleanup, Screen } from './ui/app.ts';
+import { renderHome } from './ui/home.ts';
+import { renderProgress } from './ui/progress.ts';
+import { renderStudy } from './ui/study.ts';
+import { Viewer } from './viewer/viewer.ts';
+
+async function start(): Promise<void> {
+  const root = document.getElementById('app')!;
+  let store: Store;
+  try {
+    store = await openStore();
+  } catch {
+    store = memoryStore();
+  }
+
+  let cleanup: Cleanup | undefined;
+  const app: App = {
+    units: loadUnits(),
+    store,
+    viewer: new Viewer(),
+    root,
+    go(screen: Screen) {
+      cleanup?.();
+      cleanup = undefined;
+      root.replaceChildren();
+      switch (screen.name) {
+        case 'home':
+          cleanup = renderHome(app);
+          break;
+        case 'study':
+          cleanup = renderStudy(app, screen.unitIds, screen.mode);
+          break;
+        case 'progress':
+          cleanup = renderProgress(app);
+          break;
+        case 'about':
+          cleanup = renderAbout(app);
+          break;
+        case 'editor':
+          break;
+      }
+    },
+  };
+  app.go({ name: 'home' });
+}
+
+void start();

@@ -1,0 +1,56 @@
+import { troubleItems, unitStats } from '../quiz/stats.ts';
+import type { App, Cleanup } from './app.ts';
+import { h } from './dom.ts';
+
+export function renderProgress(app: App): Cleanup {
+  const page = h('main', { className: 'page' },
+    h('p', {}, h('button', { textContent: '← Back', onclick: () => app.go({ name: 'home' }) })),
+    h('h1', { textContent: 'Progress' }),
+  );
+  app.root.append(page);
+
+  void (async () => {
+    const progress = await app.store.allProgress();
+    const headers = ['Unit', 'Total', 'New', 'Learning', 'Mastered'];
+    const body = h('tbody');
+    for (const unit of app.units) {
+      const s = unitStats(unit.items, progress);
+      body.append(h('tr', {},
+        h('td', { textContent: unit.title }),
+        ...[s.total, s.fresh, s.learning, s.mastered].map((n) => h('td', { className: 'num', textContent: String(n) })),
+      ));
+    }
+    const table = h('table', {},
+      h('thead', {}, h('tr', {}, ...headers.map((t, i) => h('th', { className: i ? 'num' : '', textContent: t })))),
+      body,
+    );
+
+    const trouble = troubleItems(app.units.flatMap((u) => u.items), progress);
+    const troubleView = trouble.length
+      ? h('table', {},
+          h('thead', {}, h('tr', {},
+            h('th', { textContent: 'Structure' }),
+            h('th', { className: 'num', textContent: 'Lapses' }),
+            h('th', { className: 'num', textContent: 'Misses' }),
+          )),
+          h('tbody', {}, ...trouble.map((item) => {
+            const p = progress.get(item.id)!;
+            return h('tr', {},
+              h('td', { textContent: item.answer }),
+              h('td', { className: 'num', textContent: String(p.card.lapses) }),
+              h('td', { className: 'num', textContent: String(p.againCount) }),
+            );
+          })),
+        )
+      : h('p', { className: 'muted', textContent: 'No misses yet.' });
+
+    page.append(
+      h('div', { className: 'card' }, table),
+      h('p', { className: 'muted', textContent: 'Mastered means the review schedule expects you to remember it for at least 21 days.' }),
+      h('h2', { textContent: 'Trouble items' }),
+      h('div', { className: 'card' }, troubleView),
+    );
+  })();
+
+  return () => {};
+}
