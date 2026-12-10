@@ -3,6 +3,12 @@
 Personal study tool for human anatomy. It shows each structure as a rotating 3D model,
 you type its name, and a spaced-repetition schedule (FSRS) decides what to review next.
 
+## Use it online
+
+**https://zephyrwiswell.github.io/anatomy-trainer/** works on any computer or phone, with nothing to install.
+Progress is saved in that browser on that device. Use Export/Import to move it between devices.
+The site updates automatically whenever `main` changes. The Landmark editor is only in the local version.
+
 ## Easiest way to open it (Mac)
 
 Run `npm run app` once. It creates **Anatomy Trainer** in your Applications folder
