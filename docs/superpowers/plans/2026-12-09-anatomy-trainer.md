@@ -18,6 +18,7 @@
 - All relative imports include the `.ts` extension. Type-only imports use `import type` (`verbatimModuleSyntax`).
 - Side is required for paired structures. Side words are always graded strictly, even in lenient mode.
 - Close-spelling threshold: Damerau-Levenshtein distance ≤ `max(1, floor(len / 6))`, where `len` is the candidate's normalized length.
+- A close spelling also requires that every token containing a digit (`5th`, `c3`, `t12`) matches the candidate's digit tokens exactly, and the candidate must be at least 3 characters long. Wrong numbers are never close.
 - Mastered means an FSRS card in the `Review` state with `stability >= 21`.
 - Daily new-item limit defaults to 20. Backup reminder appears after 7 days.
 - In-place display lasts 1500 ms before the isolate animation.
