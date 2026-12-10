@@ -3,6 +3,7 @@ import { checkAnswer, editDistance, normalize } from './match.ts';
 
 const femur = { answer: 'Right femur', side: 'right' as const, aliases: ['thigh bone'] };
 const c3 = { answer: 'Vertebra C3', aliases: ['c3', 'third cervical vertebra'] };
+const rib = { answer: 'Right fifth rib', side: 'right' as const, aliases: ['rib 5'] };
 const metacarpal = { answer: 'Left fifth metacarpal bone', side: 'left' as const, aliases: ['fifth metacarpal'] };
 
 describe('normalize', () => {
@@ -25,6 +26,19 @@ describe('editDistance', () => {
 });
 
 describe('checkAnswer', () => {
+  it('never treats a different number as close', () => {
+    expect(checkAnswer('right 6th rib', rib, 'lenient')).toBe('wrong');
+    expect(checkAnswer('c4', c3, 'lenient')).toBe('wrong');
+    expect(checkAnswer('vertebra c4', c3, 'lenient')).toBe('wrong');
+    expect(checkAnswer('left 6th metacarpal', metacarpal, 'lenient')).toBe('wrong');
+  });
+  it('still allows typos in words next to a correct number', () => {
+    expect(checkAnswer('right 5th rbi', rib, 'lenient')).toBe('close');
+    expect(checkAnswer('right fifth ribb', rib, 'lenient')).toBe('close');
+  });
+  it('gives very short names no typo allowance', () => {
+    expect(checkAnswer('c', c3, 'lenient')).toBe('wrong');
+  });
   it('accepts the exact answer in any case', () => {
     expect(checkAnswer('right FEMUR', femur, 'strict')).toBe('correct');
   });

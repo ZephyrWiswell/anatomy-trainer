@@ -8,6 +8,8 @@ const ORDINALS: Record<string, string> = {
   seventh: '7th', eighth: '8th', ninth: '9th', tenth: '10th', eleventh: '11th', twelfth: '12th',
 };
 
+const MIN_FUZZY_LENGTH = 3;
+
 const SIDE_WORDS: Record<Side, string[]> = { left: ['left', 'l'], right: ['right', 'r'] };
 const ALL_SIDE_WORDS = new Set([...SIDE_WORDS.left, ...SIDE_WORDS.right]);
 
@@ -23,6 +25,18 @@ export function normalize(s: string): string {
 
 function withoutSide(normalized: string): string {
   return normalized.split(' ').filter((w) => !ALL_SIDE_WORDS.has(w)).join(' ');
+}
+
+function numberTokens(s: string): string {
+  return s.split(' ').filter((w) => /\d/.test(w)).join(' ');
+}
+
+function isCloseTo(rest: string, candidate: string): boolean {
+  return (
+    candidate.length >= MIN_FUZZY_LENGTH &&
+    numberTokens(rest) === numberTokens(candidate) &&
+    editDistance(rest, candidate) <= Math.max(1, Math.floor(candidate.length / 6))
+  );
 }
 
 /** Optimal-string-alignment Damerau-Levenshtein distance. */
@@ -57,7 +71,7 @@ export function checkAnswer(input: string, item: Pick<Item, 'answer' | 'side' | 
   const base = side ? withoutSide(normalize(item.answer)) : normalize(item.answer);
   const candidates = [base, ...item.aliases.map(normalize)];
   if (candidates.includes(rest)) return 'correct';
-  if (mode === 'lenient' && candidates.some((c) => editDistance(rest, c) <= Math.max(1, Math.floor(c.length / 6)))) {
+  if (mode === 'lenient' && candidates.some((c) => isCloseTo(rest, c))) {
     return 'close';
   }
   return 'wrong';
