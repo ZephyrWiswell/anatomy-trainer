@@ -8,6 +8,15 @@ import { renderProgress } from './ui/progress.ts';
 import { renderStudy } from './ui/study.ts';
 import { Viewer } from './viewer/viewer.ts';
 
+function initialScreen(): Screen {
+  try {
+    if (import.meta.env.DEV && sessionStorage.getItem('anatomy-editor')) return { name: 'editor' };
+  } catch {
+    // storage blocked
+  }
+  return { name: 'home' };
+}
+
 async function start(): Promise<void> {
   const root = document.getElementById('app')!;
   let store: Store;
@@ -41,11 +50,14 @@ async function start(): Promise<void> {
           cleanup = renderAbout(app);
           break;
         case 'editor':
+          void import('./ui/editor.ts').then((m) => {
+            cleanup = m.renderEditor(app);
+          });
           break;
       }
     },
   };
-  app.go({ name: 'home' });
+  app.go(initialScreen());
 }
 
 void start();
