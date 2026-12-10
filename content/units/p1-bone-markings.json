@@ -1,0 +1,2252 @@
+{
+  "id": "p1-bone-markings",
+  "title": "Practical 1 · Bone Markings",
+  "order": 9,
+  "model": "skeletal",
+  "items": [
+    {
+      "id": "head-of-humerus-humerus-r",
+      "answer": "Right head of humerus",
+      "side": "right",
+      "aliases": [
+        "humeral head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.05206,
+          0.13677,
+          0.00364
+        ],
+        "radius": 0.0203
+      }
+    },
+    {
+      "id": "head-of-humerus-humerus-l",
+      "answer": "Left head of humerus",
+      "side": "left",
+      "aliases": [
+        "humeral head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.05206,
+          0.13677,
+          0.00364
+        ],
+        "radius": 0.0203
+      }
+    },
+    {
+      "id": "anatomical-neck-of-humerus-humerus-r",
+      "answer": "Right anatomical neck of humerus",
+      "side": "right",
+      "aliases": [
+        "anatomical neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.03752,
+          0.13177,
+          0.02387
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "anatomical-neck-of-humerus-humerus-l",
+      "answer": "Left anatomical neck of humerus",
+      "side": "left",
+      "aliases": [
+        "anatomical neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.03752,
+          0.13177,
+          0.02387
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "greater-tubercle-humerus-r",
+      "answer": "Right greater tubercle",
+      "side": "right",
+      "aliases": [
+        "greater tubercle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.00547,
+          0.14772,
+          0.01094
+        ],
+        "radius": 0.01353
+      }
+    },
+    {
+      "id": "greater-tubercle-humerus-l",
+      "answer": "Left greater tubercle",
+      "side": "left",
+      "aliases": [
+        "greater tubercle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.00547,
+          0.14772,
+          0.01094
+        ],
+        "radius": 0.01353
+      }
+    },
+    {
+      "id": "lesser-tubercle-humerus-r",
+      "answer": "Right lesser tubercle",
+      "side": "right",
+      "aliases": [
+        "lesser tubercle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.0316,
+          0.13589,
+          0.02693
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "lesser-tubercle-humerus-l",
+      "answer": "Left lesser tubercle",
+      "side": "left",
+      "aliases": [
+        "lesser tubercle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.0316,
+          0.13589,
+          0.02693
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "intertubercular-groove-humerus-r",
+      "answer": "Right intertubercular groove",
+      "side": "right",
+      "aliases": [
+        "bicipital groove",
+        "intertubercular sulcus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.01957,
+          0.13157,
+          0.02515
+        ],
+        "radius": 0.00846
+      }
+    },
+    {
+      "id": "intertubercular-groove-humerus-l",
+      "answer": "Left intertubercular groove",
+      "side": "left",
+      "aliases": [
+        "bicipital groove",
+        "intertubercular sulcus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.01957,
+          0.13157,
+          0.02515
+        ],
+        "radius": 0.00846
+      }
+    },
+    {
+      "id": "surgical-neck-of-humerus-humerus-r",
+      "answer": "Right surgical neck of humerus",
+      "side": "right",
+      "aliases": [
+        "surgical neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.02355,
+          0.10854,
+          0.01679
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "surgical-neck-of-humerus-humerus-l",
+      "answer": "Left surgical neck of humerus",
+      "side": "left",
+      "aliases": [
+        "surgical neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.02355,
+          0.10854,
+          0.01679
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "deltoid-tuberosity-humerus-r",
+      "answer": "Right deltoid tuberosity",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          -0.01178,
+          0.03399,
+          0.00527
+        ],
+        "radius": 0.01353
+      }
+    },
+    {
+      "id": "deltoid-tuberosity-humerus-l",
+      "answer": "Left deltoid tuberosity",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          -0.01178,
+          0.03399,
+          0.00527
+        ],
+        "radius": 0.01353
+      }
+    },
+    {
+      "id": "radial-groove-humerus-r",
+      "answer": "Right radial groove",
+      "side": "right",
+      "aliases": [
+        "spiral groove",
+        "radial sulcus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.00096,
+          0.01636,
+          -0.01129
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "radial-groove-humerus-l",
+      "answer": "Left radial groove",
+      "side": "left",
+      "aliases": [
+        "spiral groove",
+        "radial sulcus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.00096,
+          0.01636,
+          -0.01129
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "medial-epicondyle-humerus-r",
+      "answer": "Right medial epicondyle",
+      "side": "right",
+      "aliases": [
+        "medial epicondyle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          0.01328,
+          -0.14195,
+          -0.00784
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "medial-epicondyle-humerus-l",
+      "answer": "Left medial epicondyle",
+      "side": "left",
+      "aliases": [
+        "medial epicondyle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          0.01328,
+          -0.14195,
+          -0.00784
+        ],
+        "radius": 0.01184
+      }
+    },
+    {
+      "id": "lateral-epicondyle-humerus-r",
+      "answer": "Right lateral epicondyle",
+      "side": "right",
+      "aliases": [
+        "lateral epicondyle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          -0.04772,
+          -0.13139,
+          -0.00784
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "lateral-epicondyle-humerus-l",
+      "answer": "Left lateral epicondyle",
+      "side": "left",
+      "aliases": [
+        "lateral epicondyle of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          -0.04772,
+          -0.13139,
+          -0.00784
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "capitulum-humerus-r",
+      "answer": "Right capitulum",
+      "side": "right",
+      "aliases": [
+        "capitulum of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          -0.03528,
+          -0.14696,
+          0.00056
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "capitulum-humerus-l",
+      "answer": "Left capitulum",
+      "side": "left",
+      "aliases": [
+        "capitulum of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          -0.03528,
+          -0.14696,
+          0.00056
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "trochlea-humerus-r",
+      "answer": "Right trochlea",
+      "side": "right",
+      "aliases": [
+        "trochlea of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          -0.01396,
+          -0.15421,
+          0.00668
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "trochlea-humerus-l",
+      "answer": "Left trochlea",
+      "side": "left",
+      "aliases": [
+        "trochlea of humerus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          -0.01396,
+          -0.15421,
+          0.00668
+        ],
+        "radius": 0.01015
+      }
+    },
+    {
+      "id": "coronoid-fossa-humerus-r",
+      "answer": "Right coronoid fossa",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          -0.01405,
+          -0.12786,
+          -0.00008
+        ],
+        "radius": 0.00846,
+        "facing": [
+          -0.353,
+          0.0788,
+          0.9323
+        ]
+      }
+    },
+    {
+      "id": "coronoid-fossa-humerus-l",
+      "answer": "Left coronoid fossa",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          -0.01405,
+          -0.12786,
+          -0.00008
+        ],
+        "radius": 0.00846,
+        "facing": [
+          -0.353,
+          0.0788,
+          0.9323
+        ]
+      }
+    },
+    {
+      "id": "radial-fossa-humerus-r",
+      "answer": "Right radial fossa",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          -0.02884,
+          -0.12508,
+          -0.00438
+        ],
+        "radius": 0.00677,
+        "facing": [
+          -0.4827,
+          0.3364,
+          0.8086
+        ]
+      }
+    },
+    {
+      "id": "radial-fossa-humerus-l",
+      "answer": "Left radial fossa",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          -0.02884,
+          -0.12508,
+          -0.00438
+        ],
+        "radius": 0.00677,
+        "facing": [
+          -0.4827,
+          0.3364,
+          0.8086
+        ]
+      }
+    },
+    {
+      "id": "olecranon-fossa-humerus-r",
+      "answer": "Right olecranon fossa",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.r",
+        "point": [
+          -0.01829,
+          -0.1332,
+          -0.00847
+        ],
+        "radius": 0.01015,
+        "facing": [
+          0.2211,
+          -0.0718,
+          -0.9726
+        ]
+      }
+    },
+    {
+      "id": "olecranon-fossa-humerus-l",
+      "answer": "Left olecranon fossa",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Humerus.l",
+        "point": [
+          -0.01829,
+          -0.1332,
+          -0.00847
+        ],
+        "radius": 0.01015,
+        "facing": [
+          0.2211,
+          -0.0718,
+          -0.9726
+        ]
+      }
+    },
+    {
+      "id": "coracoid-process-scapula-r",
+      "answer": "Right coracoid process",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          -0.00928,
+          0.0243,
+          0.05985
+        ],
+        "radius": 0.00917
+      }
+    },
+    {
+      "id": "coracoid-process-scapula-l",
+      "answer": "Left coracoid process",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          -0.00928,
+          0.0243,
+          0.05985
+        ],
+        "radius": 0.00917
+      }
+    },
+    {
+      "id": "acromion-scapula-r",
+      "answer": "Right acromion",
+      "side": "right",
+      "aliases": [
+        "acromion process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          -0.04598,
+          0.04511,
+          0.03529
+        ],
+        "radius": 0.01031
+      }
+    },
+    {
+      "id": "acromion-scapula-l",
+      "answer": "Left acromion",
+      "side": "left",
+      "aliases": [
+        "acromion process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          -0.04598,
+          0.04511,
+          0.03529
+        ],
+        "radius": 0.01031
+      }
+    },
+    {
+      "id": "scapular-notch-scapula-r",
+      "answer": "Right scapular notch",
+      "side": "right",
+      "aliases": [
+        "suprascapular notch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          -0.01955,
+          0.02899,
+          0.02952
+        ],
+        "radius": 0.00573
+      }
+    },
+    {
+      "id": "scapular-notch-scapula-l",
+      "answer": "Left scapular notch",
+      "side": "left",
+      "aliases": [
+        "suprascapular notch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          -0.01955,
+          0.02899,
+          0.02952
+        ],
+        "radius": 0.00573
+      }
+    },
+    {
+      "id": "superior-border-of-scapula-scapula-r",
+      "answer": "Right superior border of scapula",
+      "side": "right",
+      "aliases": [
+        "superior border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          0.01171,
+          0.01148,
+          -0.00899
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "superior-border-of-scapula-scapula-l",
+      "answer": "Left superior border of scapula",
+      "side": "left",
+      "aliases": [
+        "superior border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          0.01171,
+          0.01148,
+          -0.00899
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "superior-angle-of-scapula-scapula-r",
+      "answer": "Right superior angle of scapula",
+      "side": "right",
+      "aliases": [
+        "superior angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          0.04199,
+          0.0398,
+          -0.01986
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "superior-angle-of-scapula-scapula-l",
+      "answer": "Left superior angle of scapula",
+      "side": "left",
+      "aliases": [
+        "superior angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          0.04199,
+          0.0398,
+          -0.01986
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "medial-border-of-scapula-scapula-r",
+      "answer": "Right medial border of scapula",
+      "side": "right",
+      "aliases": [
+        "medial border",
+        "vertebral border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          0.05463,
+          0.0214,
+          -0.03223
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "medial-border-of-scapula-scapula-l",
+      "answer": "Left medial border of scapula",
+      "side": "left",
+      "aliases": [
+        "medial border",
+        "vertebral border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          0.05463,
+          0.0214,
+          -0.03223
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "lateral-border-of-scapula-scapula-r",
+      "answer": "Right lateral border of scapula",
+      "side": "right",
+      "aliases": [
+        "lateral border",
+        "axillary border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          -0.00015,
+          -0.06065,
+          -0.0141
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "lateral-border-of-scapula-scapula-l",
+      "answer": "Left lateral border of scapula",
+      "side": "left",
+      "aliases": [
+        "lateral border",
+        "axillary border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          -0.00015,
+          -0.06065,
+          -0.0141
+        ],
+        "radius": 0.00688
+      }
+    },
+    {
+      "id": "inferior-angle-of-scapula-scapula-r",
+      "answer": "Right inferior angle of scapula",
+      "side": "right",
+      "aliases": [
+        "inferior angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          0.03067,
+          -0.11211,
+          -0.04424
+        ],
+        "radius": 0.00802
+      }
+    },
+    {
+      "id": "inferior-angle-of-scapula-scapula-l",
+      "answer": "Left inferior angle of scapula",
+      "side": "left",
+      "aliases": [
+        "inferior angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          0.03067,
+          -0.11211,
+          -0.04424
+        ],
+        "radius": 0.00802
+      }
+    },
+    {
+      "id": "lateral-angle-of-scapula-scapula-r",
+      "answer": "Right lateral angle of scapula",
+      "side": "right",
+      "aliases": [
+        "lateral angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          -0.02987,
+          -0.01039,
+          0.01877
+        ],
+        "radius": 0.00802
+      }
+    },
+    {
+      "id": "lateral-angle-of-scapula-scapula-l",
+      "answer": "Left lateral angle of scapula",
+      "side": "left",
+      "aliases": [
+        "lateral angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          -0.02987,
+          -0.01039,
+          0.01877
+        ],
+        "radius": 0.00802
+      }
+    },
+    {
+      "id": "glenoid-cavity-scapula-r",
+      "answer": "Right glenoid cavity",
+      "side": "right",
+      "aliases": [
+        "glenoid fossa"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          -0.02729,
+          -0.00988,
+          0.02785
+        ],
+        "radius": 0.00917,
+        "facing": [
+          -0.075,
+          -0.9778,
+          0.1959
+        ]
+      }
+    },
+    {
+      "id": "glenoid-cavity-scapula-l",
+      "answer": "Left glenoid cavity",
+      "side": "left",
+      "aliases": [
+        "glenoid fossa"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          -0.02729,
+          -0.00988,
+          0.02785
+        ],
+        "radius": 0.00917,
+        "facing": [
+          -0.075,
+          -0.9778,
+          0.1959
+        ]
+      }
+    },
+    {
+      "id": "subscapular-fossa-scapula-r",
+      "answer": "Right subscapular fossa",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          0.02252,
+          -0.00517,
+          -0.01886
+        ],
+        "radius": 0.01375,
+        "facing": [
+          0.4965,
+          -0.2225,
+          0.839
+        ]
+      }
+    },
+    {
+      "id": "subscapular-fossa-scapula-l",
+      "answer": "Left subscapular fossa",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          0.02252,
+          -0.00517,
+          -0.01886
+        ],
+        "radius": 0.01375,
+        "facing": [
+          0.4965,
+          -0.2225,
+          0.839
+        ]
+      }
+    },
+    {
+      "id": "infraspinous-fossa-scapula-r",
+      "answer": "Right infraspinous fossa",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          0.02621,
+          -0.01213,
+          -0.02437
+        ],
+        "radius": 0.01375,
+        "facing": [
+          -0.4427,
+          0.2353,
+          -0.8652
+        ]
+      }
+    },
+    {
+      "id": "infraspinous-fossa-scapula-l",
+      "answer": "Left infraspinous fossa",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          0.02621,
+          -0.01213,
+          -0.02437
+        ],
+        "radius": 0.01375,
+        "facing": [
+          -0.4427,
+          0.2353,
+          -0.8652
+        ]
+      }
+    },
+    {
+      "id": "spine-of-scapula-scapula-r",
+      "answer": "Right spine of scapula",
+      "side": "right",
+      "aliases": [
+        "scapular spine"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          -0.01641,
+          0.02675,
+          -0.01641
+        ],
+        "radius": 0.00802
+      }
+    },
+    {
+      "id": "spine-of-scapula-scapula-l",
+      "answer": "Left spine of scapula",
+      "side": "left",
+      "aliases": [
+        "scapular spine"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          -0.01641,
+          0.02675,
+          -0.01641
+        ],
+        "radius": 0.00802
+      }
+    },
+    {
+      "id": "sternal-end-of-clavicle-clavicle-r",
+      "answer": "Right sternal end of clavicle",
+      "side": "right",
+      "aliases": [
+        "sternal end"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Clavicle.r",
+        "point": [
+          0.06232,
+          -0.00664,
+          0.04778
+        ],
+        "radius": 0.00899
+      }
+    },
+    {
+      "id": "sternal-end-of-clavicle-clavicle-l",
+      "answer": "Left sternal end of clavicle",
+      "side": "left",
+      "aliases": [
+        "sternal end"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Clavicle.l",
+        "point": [
+          0.06232,
+          -0.00664,
+          0.04778
+        ],
+        "radius": 0.00899
+      }
+    },
+    {
+      "id": "acromial-end-of-clavicle-clavicle-r",
+      "answer": "Right acromial end of clavicle",
+      "side": "right",
+      "aliases": [
+        "acromial end"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Clavicle.r",
+        "point": [
+          -0.06924,
+          0.00802,
+          -0.04271
+        ],
+        "radius": 0.00899
+      }
+    },
+    {
+      "id": "acromial-end-of-clavicle-clavicle-l",
+      "answer": "Left acromial end of clavicle",
+      "side": "left",
+      "aliases": [
+        "acromial end"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Clavicle.l",
+        "point": [
+          -0.06924,
+          0.00802,
+          -0.04271
+        ],
+        "radius": 0.00899
+      }
+    },
+    {
+      "id": "conoid-tubercle-clavicle-r",
+      "answer": "Right conoid tubercle",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Clavicle.r",
+        "point": [
+          -0.03624,
+          0.00282,
+          -0.03523
+        ],
+        "radius": 0.0054
+      }
+    },
+    {
+      "id": "conoid-tubercle-clavicle-l",
+      "answer": "Left conoid tubercle",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Clavicle.l",
+        "point": [
+          -0.03624,
+          0.00282,
+          -0.03523
+        ],
+        "radius": 0.0054
+      }
+    },
+    {
+      "id": "head-of-radius-radius-r",
+      "answer": "Right head of radius",
+      "side": "right",
+      "aliases": [
+        "radial head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.r",
+        "point": [
+          0.02056,
+          0.12696,
+          -0.01593
+        ],
+        "radius": 0.01018
+      }
+    },
+    {
+      "id": "head-of-radius-radius-l",
+      "answer": "Left head of radius",
+      "side": "left",
+      "aliases": [
+        "radial head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.l",
+        "point": [
+          0.02056,
+          0.12696,
+          -0.01593
+        ],
+        "radius": 0.01018
+      }
+    },
+    {
+      "id": "neck-of-radius-radius-r",
+      "answer": "Right neck of radius",
+      "side": "right",
+      "aliases": [
+        "radial neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.r",
+        "point": [
+          0.01828,
+          0.11237,
+          -0.01461
+        ],
+        "radius": 0.00763
+      }
+    },
+    {
+      "id": "neck-of-radius-radius-l",
+      "answer": "Left neck of radius",
+      "side": "left",
+      "aliases": [
+        "radial neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.l",
+        "point": [
+          0.01828,
+          0.11237,
+          -0.01461
+        ],
+        "radius": 0.00763
+      }
+    },
+    {
+      "id": "radial-tuberosity-radius-r",
+      "answer": "Right radial tuberosity",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.r",
+        "point": [
+          0.02592,
+          0.09312,
+          -0.01614
+        ],
+        "radius": 0.00763
+      }
+    },
+    {
+      "id": "radial-tuberosity-radius-l",
+      "answer": "Left radial tuberosity",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.l",
+        "point": [
+          0.02592,
+          0.09312,
+          -0.01614
+        ],
+        "radius": 0.00763
+      }
+    },
+    {
+      "id": "interosseous-border-of-radius-radius-r",
+      "answer": "Right interosseous border of radius",
+      "side": "right",
+      "aliases": [
+        "interosseous ridge of radius",
+        "interosseous border",
+        "interosseous ridge"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.r",
+        "point": [
+          0.00954,
+          0.01595,
+          -0.00699
+        ],
+        "radius": 0.00636
+      }
+    },
+    {
+      "id": "interosseous-border-of-radius-radius-l",
+      "answer": "Left interosseous border of radius",
+      "side": "left",
+      "aliases": [
+        "interosseous ridge of radius",
+        "interosseous border",
+        "interosseous ridge"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.l",
+        "point": [
+          0.00954,
+          0.01595,
+          -0.00699
+        ],
+        "radius": 0.00636
+      }
+    },
+    {
+      "id": "styloid-process-of-radius-radius-r",
+      "answer": "Right styloid process of radius",
+      "side": "right",
+      "aliases": [
+        "radial styloid process",
+        "radial styloid"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.r",
+        "point": [
+          -0.03141,
+          -0.10353,
+          0.0211
+        ],
+        "radius": 0.00763
+      }
+    },
+    {
+      "id": "styloid-process-of-radius-radius-l",
+      "answer": "Left styloid process of radius",
+      "side": "left",
+      "aliases": [
+        "radial styloid process",
+        "radial styloid"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Radius.l",
+        "point": [
+          -0.03141,
+          -0.10353,
+          0.0211
+        ],
+        "radius": 0.00763
+      }
+    },
+    {
+      "id": "olecranon-ulna-r",
+      "answer": "Right olecranon",
+      "side": "right",
+      "aliases": [
+        "olecranon process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          0.0123,
+          0.07707,
+          -0.03656
+        ],
+        "radius": 0.01095
+      }
+    },
+    {
+      "id": "olecranon-ulna-l",
+      "answer": "Left olecranon",
+      "side": "left",
+      "aliases": [
+        "olecranon process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          0.0123,
+          0.07707,
+          -0.03656
+        ],
+        "radius": 0.01095
+      }
+    },
+    {
+      "id": "trochlear-notch-ulna-r",
+      "answer": "Right trochlear notch",
+      "side": "right",
+      "aliases": [
+        "semilunar notch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          0.0106,
+          0.0738,
+          -0.01927
+        ],
+        "radius": 0.00821
+      }
+    },
+    {
+      "id": "trochlear-notch-ulna-l",
+      "answer": "Left trochlear notch",
+      "side": "left",
+      "aliases": [
+        "semilunar notch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          0.0106,
+          0.0738,
+          -0.01927
+        ],
+        "radius": 0.00821
+      }
+    },
+    {
+      "id": "coronoid-process-of-ulna-ulna-r",
+      "answer": "Right coronoid process of ulna",
+      "side": "right",
+      "aliases": [
+        "coronoid process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          0.00939,
+          0.06472,
+          -0.0009
+        ],
+        "radius": 0.00821
+      }
+    },
+    {
+      "id": "coronoid-process-of-ulna-ulna-l",
+      "answer": "Left coronoid process of ulna",
+      "side": "left",
+      "aliases": [
+        "coronoid process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          0.00939,
+          0.06472,
+          -0.0009
+        ],
+        "radius": 0.00821
+      }
+    },
+    {
+      "id": "radial-notch-ulna-r",
+      "answer": "Right radial notch",
+      "side": "right",
+      "aliases": [
+        "radial notch of ulna"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          0.00102,
+          0.06584,
+          -0.01217
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "radial-notch-ulna-l",
+      "answer": "Left radial notch",
+      "side": "left",
+      "aliases": [
+        "radial notch of ulna"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          0.00102,
+          0.06584,
+          -0.01217
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "ulnar-tuberosity-ulna-r",
+      "answer": "Right ulnar tuberosity",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          0.0074,
+          0.04976,
+          -0.00719
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "ulnar-tuberosity-ulna-l",
+      "answer": "Left ulnar tuberosity",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          0.0074,
+          0.04976,
+          -0.00719
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "interosseous-border-of-ulna-ulna-r",
+      "answer": "Right interosseous border of ulna",
+      "side": "right",
+      "aliases": [
+        "interosseous ridge of ulna",
+        "interosseous border",
+        "interosseous ridge"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          -0.01335,
+          -0.03414,
+          0.00832
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "interosseous-border-of-ulna-ulna-l",
+      "answer": "Left interosseous border of ulna",
+      "side": "left",
+      "aliases": [
+        "interosseous ridge of ulna",
+        "interosseous border",
+        "interosseous ridge"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          -0.01335,
+          -0.03414,
+          0.00832
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "head-of-ulna-ulna-r",
+      "answer": "Right head of ulna",
+      "side": "right",
+      "aliases": [
+        "ulnar head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          -0.01917,
+          -0.1503,
+          0.04585
+        ],
+        "radius": 0.00821
+      }
+    },
+    {
+      "id": "head-of-ulna-ulna-l",
+      "answer": "Left head of ulna",
+      "side": "left",
+      "aliases": [
+        "ulnar head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          -0.01917,
+          -0.1503,
+          0.04585
+        ],
+        "radius": 0.00821
+      }
+    },
+    {
+      "id": "neck-of-ulna-ulna-r",
+      "answer": "Right neck of ulna",
+      "side": "right",
+      "aliases": [
+        "ulnar neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          -0.01728,
+          -0.13603,
+          0.03794
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "neck-of-ulna-ulna-l",
+      "answer": "Left neck of ulna",
+      "side": "left",
+      "aliases": [
+        "ulnar neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          -0.01728,
+          -0.13603,
+          0.03794
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "styloid-process-of-ulna-ulna-r",
+      "answer": "Right styloid process of ulna",
+      "side": "right",
+      "aliases": [
+        "ulnar styloid process",
+        "ulnar styloid"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.r",
+        "point": [
+          -0.01416,
+          -0.15923,
+          0.03437
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "styloid-process-of-ulna-ulna-l",
+      "answer": "Left styloid process of ulna",
+      "side": "left",
+      "aliases": [
+        "ulnar styloid process",
+        "ulnar styloid"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ulna.l",
+        "point": [
+          -0.01416,
+          -0.15923,
+          0.03437
+        ],
+        "radius": 0.00684
+      }
+    },
+    {
+      "id": "anterior-arch-of-atlas-c1",
+      "answer": "Anterior arch of atlas",
+      "aliases": [
+        "anterior arch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Atlas (C1)",
+        "point": [
+          -0.00103,
+          0.00004,
+          0.00162
+        ],
+        "radius": 0.0004
+      }
+    },
+    {
+      "id": "anterior-tubercle-of-atlas-c1",
+      "answer": "Anterior tubercle of atlas",
+      "aliases": [
+        "anterior tubercle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Atlas (C1)",
+        "point": [
+          0,
+          0.00004,
+          0.00208
+        ],
+        "radius": 0.0003
+      }
+    },
+    {
+      "id": "posterior-arch-of-atlas-c1",
+      "answer": "Posterior arch of atlas",
+      "aliases": [
+        "posterior arch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Atlas (C1)",
+        "point": [
+          -0.00129,
+          0.00004,
+          -0.00187
+        ],
+        "radius": 0.0004
+      }
+    },
+    {
+      "id": "posterior-tubercle-of-atlas-c1",
+      "answer": "Posterior tubercle of atlas",
+      "aliases": [
+        "posterior tubercle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Atlas (C1)",
+        "point": [
+          0,
+          0.00004,
+          -0.00236
+        ],
+        "radius": 0.0003
+      }
+    },
+    {
+      "id": "superior-articular-facet-of-atlas-c1",
+      "answer": "Superior articular facet of atlas",
+      "aliases": [
+        "superior articular facet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Atlas (C1)",
+        "point": [
+          -0.00215,
+          0.00068,
+          0.00019
+        ],
+        "radius": 0.00045
+      }
+    },
+    {
+      "id": "transverse-process-of-atlas-c1",
+      "answer": "Transverse process of atlas",
+      "aliases": [
+        "transverse process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Atlas (C1)",
+        "point": [
+          -0.00332,
+          0.00004,
+          -0.0003
+        ],
+        "radius": 0.00035
+      }
+    },
+    {
+      "id": "dens-c2",
+      "answer": "Dens",
+      "aliases": [
+        "odontoid process",
+        "dens of axis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Axis (C2)",
+        "point": [
+          0,
+          0.00209,
+          0.00044
+        ],
+        "radius": 0.00035
+      }
+    },
+    {
+      "id": "spinous-process-of-axis-c2",
+      "answer": "Spinous process of axis",
+      "aliases": [
+        "spinous process",
+        "bifid spinous process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Axis (C2)",
+        "point": [
+          0.00008,
+          -0.00143,
+          -0.00326
+        ],
+        "radius": 0.00035
+      }
+    },
+    {
+      "id": "spinous-process-of-c7-c7",
+      "answer": "Spinous process of C7",
+      "aliases": [
+        "spinous process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra C7",
+        "point": [
+          0,
+          -0.02388,
+          -0.0524
+        ],
+        "radius": 0.00311
+      }
+    },
+    {
+      "id": "transverse-process-of-c7-c7",
+      "answer": "Transverse process of C7",
+      "aliases": [
+        "transverse process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra C7",
+        "point": [
+          -0.03561,
+          -0.01121,
+          -0.00118
+        ],
+        "radius": 0.00311
+      }
+    },
+    {
+      "id": "body-of-c7-c7",
+      "answer": "Body of C7",
+      "aliases": [
+        "vertebral body",
+        "body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra C7",
+        "point": [
+          0,
+          -0.01522,
+          0.01427
+        ],
+        "radius": 0.00466
+      }
+    },
+    {
+      "id": "body-of-thoracic-vertebra-t6",
+      "answer": "Body of thoracic vertebra",
+      "aliases": [
+        "vertebral body",
+        "body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          0,
+          0.01527,
+          0.02531
+        ],
+        "radius": 0.00593
+      }
+    },
+    {
+      "id": "pedicle-of-thoracic-vertebra-t6",
+      "answer": "Pedicle of thoracic vertebra",
+      "aliases": [
+        "pedicle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          -0.0187,
+          0.02641,
+          -0.01644
+        ],
+        "radius": 0.00297
+      }
+    },
+    {
+      "id": "lamina-of-thoracic-vertebra-t6",
+      "answer": "Lamina of thoracic vertebra",
+      "aliases": [
+        "lamina"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          -0.00532,
+          0.02458,
+          -0.02625
+        ],
+        "radius": 0.00297
+      }
+    },
+    {
+      "id": "transverse-process-of-thoracic-vertebra-t6",
+      "answer": "Transverse process of thoracic vertebra",
+      "aliases": [
+        "transverse process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          -0.0318,
+          0.02768,
+          -0.02111
+        ],
+        "radius": 0.00356
+      }
+    },
+    {
+      "id": "spinous-process-of-thoracic-vertebra-t6",
+      "answer": "Spinous process of thoracic vertebra",
+      "aliases": [
+        "spinous process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          0,
+          -0.00957,
+          -0.04072
+        ],
+        "radius": 0.00356
+      }
+    },
+    {
+      "id": "superior-articular-facet-of-thoracic-vertebra-t6",
+      "answer": "Superior articular facet of thoracic vertebra",
+      "aliases": [
+        "superior articular facet",
+        "superior articular process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          -0.00911,
+          0.035,
+          -0.01778
+        ],
+        "radius": 0.00297
+      }
+    },
+    {
+      "id": "demifacet-for-head-of-rib-t6",
+      "answer": "Demifacet for head of rib",
+      "aliases": [
+        "superior costal facet",
+        "costal demifacet",
+        "demifacet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          -0.01464,
+          0.03307,
+          0.00473
+        ],
+        "radius": 0.00297
+      }
+    },
+    {
+      "id": "facet-for-tubercle-of-rib-t6",
+      "answer": "Facet for tubercle of rib",
+      "aliases": [
+        "transverse costal facet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra T6",
+        "point": [
+          -0.03569,
+          0.02768,
+          -0.02413
+        ],
+        "radius": 0.00297
+      }
+    },
+    {
+      "id": "body-of-lumbar-vertebra-l3",
+      "answer": "Body of lumbar vertebra",
+      "aliases": [
+        "vertebral body",
+        "body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra L3",
+        "point": [
+          0,
+          -0.00018,
+          0.00483
+        ],
+        "radius": 0.00064
+      }
+    },
+    {
+      "id": "pedicle-of-lumbar-vertebra-l3",
+      "answer": "Pedicle of lumbar vertebra",
+      "aliases": [
+        "pedicle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra L3",
+        "point": [
+          -0.00171,
+          0.00027,
+          -0.00002
+        ],
+        "radius": 0.00032
+      }
+    },
+    {
+      "id": "lamina-of-lumbar-vertebra-l3",
+      "answer": "Lamina of lumbar vertebra",
+      "aliases": [
+        "lamina"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra L3",
+        "point": [
+          -0.00058,
+          0.00005,
+          -0.0006
+        ],
+        "radius": 0.00032
+      }
+    },
+    {
+      "id": "transverse-process-of-lumbar-vertebra-l3",
+      "answer": "Transverse process of lumbar vertebra",
+      "aliases": [
+        "transverse process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra L3",
+        "point": [
+          -0.00417,
+          0.00051,
+          -0.00021
+        ],
+        "radius": 0.00038
+      }
+    },
+    {
+      "id": "spinous-process-of-lumbar-vertebra-l3",
+      "answer": "Spinous process of lumbar vertebra",
+      "aliases": [
+        "spinous process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra L3",
+        "point": [
+          0,
+          -0.00018,
+          -0.00213
+        ],
+        "radius": 0.00045
+      }
+    },
+    {
+      "id": "superior-articular-process-of-lumbar-vertebra-l3",
+      "answer": "Superior articular process of lumbar vertebra",
+      "aliases": [
+        "superior articular process",
+        "superior articular facet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra L3",
+        "point": [
+          0.00166,
+          0.00206,
+          -0.0002
+        ],
+        "radius": 0.00032
+      }
+    },
+    {
+      "id": "inferior-articular-process-of-lumbar-vertebra-l3",
+      "answer": "Inferior articular process of lumbar vertebra",
+      "aliases": [
+        "inferior articular process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Vertebra L3",
+        "point": [
+          -0.00174,
+          -0.00219,
+          -0.00069
+        ],
+        "radius": 0.00032
+      }
+    },
+    {
+      "id": "sacral-promontory-sacrum",
+      "answer": "Sacral promontory",
+      "aliases": [
+        "promontory"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sacrum",
+        "point": [
+          -0.00004,
+          0.03285,
+          0.03406
+        ],
+        "radius": 0.00575
+      }
+    },
+    {
+      "id": "ala-of-sacrum-sacrum",
+      "answer": "Ala of sacrum",
+      "aliases": [
+        "sacral ala",
+        "ala"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sacrum",
+        "point": [
+          -0.03938,
+          0.03234,
+          0.02805
+        ],
+        "radius": 0.00671
+      }
+    },
+    {
+      "id": "median-sacral-crest-sacrum",
+      "answer": "Median sacral crest",
+      "aliases": [
+        "median crest"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sacrum",
+        "point": [
+          -0.00004,
+          0.00202,
+          -0.02049
+        ],
+        "radius": 0.00671
+      }
+    },
+    {
+      "id": "auricular-surface-of-sacrum-sacrum",
+      "answer": "Auricular surface of sacrum",
+      "aliases": [
+        "auricular surface"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sacrum",
+        "point": [
+          -0.03589,
+          0.02504,
+          0.00977
+        ],
+        "radius": 0.00671,
+        "facing": [
+          -0.5573,
+          0.7366,
+          -0.3832
+        ]
+      }
+    },
+    {
+      "id": "sacral-hiatus-sacrum",
+      "answer": "Sacral hiatus",
+      "aliases": [
+        "hiatus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sacrum",
+        "point": [
+          -0.00004,
+          -0.04746,
+          -0.02367
+        ],
+        "radius": 0.00479
+      }
+    },
+    {
+      "id": "supraspinous-fossa-scapula-r",
+      "answer": "Right supraspinous fossa",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.r",
+        "point": [
+          0.02408,
+          0.02096,
+          -0.00612
+        ],
+        "radius": 0.00917,
+        "facing": [
+          -0.6187,
+          0.4553,
+          -0.6402
+        ]
+      }
+    },
+    {
+      "id": "supraspinous-fossa-scapula-l",
+      "answer": "Left supraspinous fossa",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Scapula.l",
+        "point": [
+          0.02408,
+          0.02096,
+          -0.00612
+        ],
+        "radius": 0.00917,
+        "facing": [
+          -0.6187,
+          0.4553,
+          -0.6402
+        ]
+      }
+    }
+  ]
+}

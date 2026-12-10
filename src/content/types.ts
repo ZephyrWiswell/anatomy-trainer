@@ -6,7 +6,15 @@ export type Side = 'left' | 'right';
  */
 export type Target =
   | { kind: 'mesh'; node: string; parts?: string[] }
-  | { kind: 'landmark'; node: string; point: [number, number, number]; radius: number };
+  | {
+      kind: 'landmark';
+      node: string;
+      point: [number, number, number];
+      radius: number;
+      /** Surface direction (node space). When set, only surfaces facing this way glow, so a
+       * marking on one face of a thin plate (e.g. a scapular fossa) doesn't light up the other face. */
+      facing?: [number, number, number];
+    };
 
 /** Every model node that makes up the target. */
 export function targetNodes(target: Target): string[] {

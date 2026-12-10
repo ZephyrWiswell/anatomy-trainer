@@ -16,6 +16,18 @@ const femurR = {
   target: { kind: 'mesh' as const, node: 'Femur.r' },
 };
 
+describe('validateUnits: landmark facing', () => {
+  const mark = (facing: unknown) => ({
+    ...femurR,
+    id: 'fossa-r',
+    target: { kind: 'landmark' as const, node: 'Femur.r', point: [0, 1, 0] as [number, number, number], radius: 0.02, facing } as never,
+  });
+  it('accepts a three-number facing and rejects anything else', () => {
+    expect(validateUnits([unit([mark([0, 0, 1])])], nodes)).toEqual([]);
+    expect(validateUnits([unit([mark([0, 1])])], nodes).some((e) => e.includes('facing'))).toBe(true);
+  });
+});
+
 describe('validateUnits: multi-piece targets', () => {
   const withParts = (parts: string[]) => ({ ...femurR, target: { kind: 'mesh' as const, node: 'Femur.r', parts } });
   const multi = { skeletal: new Set(['Femur.r', 'Femur.l', 'Tibia.r']) };

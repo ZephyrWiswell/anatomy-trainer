@@ -12,7 +12,11 @@ Clavicle, scapula, humerus, radius, ulna, scaphoid, lunate, triquetrum, pisiform
 trapezoid, capitate, hamate, metacarpals 1–5, proximal/middle/distal phalanges, C1 (atlas),
 C2 (axis), C7 (vertebra prominens), typical cervical, thoracic and lumbar vertebrae, sacrum, coccyx.
 
-## Bone markings (📍 ~70)
+## Bone markings (✅ in the app: "Practical 1 · Bone Markings")
+Placed on the 3D bones by a script and checked against the photos. Vertebral features are shown on
+C1, C2, C7, T6 (typical thoracic), L3 (typical lumbar) and the sacrum. Holes (vertebral, transverse and
+intervertebral foramina, sacral foramina) and the fovea dentis aren't included, because a glowing spot can't show a hole well.
+
 - **Humerus:** head, anatomical neck, surgical neck, greater tubercle, lesser tubercle,
   intertubercular (bicipital) groove, deltoid tuberosity, radial (spiral) groove, coronoid fossa,
   radial fossa, olecranon fossa, medial epicondyle, lateral epicondyle, capitulum, trochlea
