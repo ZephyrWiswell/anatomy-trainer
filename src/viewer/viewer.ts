@@ -3,14 +3,13 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { targetNodes, type Target } from '../content/types.ts';
-import { Locator } from './locator.ts';
+import { Locator, type LayerId } from './locator.ts';
+import { colorFor } from './colors.ts';
 import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
 import { indexNodes, meshesBox, nodeName, ownMeshes, VIEW_FRONT } from './nodes.ts';
 
 const FLY_MS = 800;
 const FRONT = VIEW_FRONT;
-const IN_PLACE_CONTEXT = 4; // in-place view shows this many target radii around the target
-const IN_PLACE_MIN_FRACTION = 0.3; // ...but at least this fraction of the whole model
 
 type LandmarkTarget = Extract<Target, { kind: 'landmark' }>;
 
@@ -29,9 +28,13 @@ interface Flight {
   done: () => void;
 }
 
-function prepare(root: THREE.Object3D): THREE.Object3D {
+/** Gives every piece its own material, colored by body system (artery red, vein blue, ...). */
+function prepare(root: THREE.Object3D, model: string): THREE.Object3D {
   root.traverse((obj) => {
-    if ((obj as THREE.Mesh).isMesh) (obj as THREE.Mesh).material = createBoneMaterial();
+    if (!(obj as THREE.Mesh).isMesh) return;
+    let named: THREE.Object3D | null = obj;
+    while (named && nodeName(named) === undefined) named = named.parent;
+    (obj as THREE.Mesh).material = createBoneMaterial(colorFor(model, named ? nodeName(named) : ''));
   });
   root.updateMatrixWorld(true);
   return root;
@@ -53,6 +56,7 @@ export class Viewer {
   private observer: ResizeObserver | null = null;
   private raf = 0;
   private locator: Locator | null = null;
+  private layers: LayerId[] | null = null;
 
   constructor() {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -76,7 +80,8 @@ export class Viewer {
   /** `locatorContainer`, when given, shows a small whole-body view with the isolated structure highlighted. */
   mount(container: HTMLElement, locatorContainer?: HTMLElement): void {
     if (locatorContainer) {
-      this.locator ??= new Locator();
+      this.locator ??= new Locator((name) => this.getModel(name));
+      if (this.layers) this.locator.setLayers(this.layers);
       this.locator.mount(locatorContainer);
       this.locator.setVisible(false);
       if (this.current) this.locator.setModel(this.current.name, this.current.root);
@@ -101,20 +106,31 @@ export class Viewer {
     this.finishFlight();
   }
 
-  async loadModel(name: string): Promise<void> {
-    if (this.current?.name === name) return;
+  /** Which body systems the whole-body view shows. */
+  setLayers(layers: Iterable<LayerId>): void {
+    this.layers = [...layers];
+    this.locator?.setLayers(this.layers);
+  }
+
+  /** Loads (once) and returns a prepared model; the whole-body view uses this for its layers too. */
+  getModel(name: string): Promise<THREE.Object3D> {
     let pending = this.models.get(name);
     if (!pending) {
       pending = this.loader
         .loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`)
-        .then((gltf) => prepare(gltf.scene))
+        .then((gltf) => prepare(gltf.scene, name))
         .catch((err) => {
           this.models.delete(name);
           throw err;
         });
       this.models.set(name, pending);
     }
-    const root = await pending;
+    return pending;
+  }
+
+  async loadModel(name: string): Promise<void> {
+    if (this.current?.name === name) return;
+    const root = await this.getModel(name);
     this.applyGlow(null);
     if (this.current) this.scene.remove(this.current.root);
     this.scene.add(root);
@@ -129,23 +145,6 @@ export class Viewer {
     return (this.meshes.get(name)?.length ?? 0) > 0;
   }
 
-  showInPlace(target: Target): void {
-    this.applyGlow(null);
-    const parts = targetNodes(target);
-    for (const [name, meshes] of this.meshes) {
-      for (const mesh of meshes) {
-        mesh.visible = true;
-        setLook(mesh.material, parts.includes(name) ? 'highlight' : 'faded');
-      }
-    }
-    this.controls.autoRotate = false;
-    this.locator?.setVisible(false);
-    const focus = this.sphereOf(parts);
-    const whole = this.sphereOf([...this.meshes.keys()]);
-    const radius = Math.max(focus.radius * IN_PLACE_CONTEXT, whole.radius * IN_PLACE_MIN_FRACTION);
-    this.jumpTo(focus.center, radius);
-  }
-
   isolate(target: Target): Promise<void> {
     const parts = targetNodes(target);
     for (const [name, meshes] of this.meshes) {
@@ -156,7 +155,7 @@ export class Viewer {
     }
     this.applyGlow(target.kind === 'landmark' ? target : null);
     this.locator?.setVisible(true);
-    this.locator?.show(parts);
+    this.locator?.show(this.current?.name ?? '', parts);
     this.controls.autoRotate = true;
     const sphere = this.sphereOf(parts);
     return this.flyTo(sphere.center, sphere.radius);

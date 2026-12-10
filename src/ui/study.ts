@@ -5,10 +5,11 @@ import { buildQueue, Session } from '../quiz/session.ts';
 import { gradeFor, newCard, review } from '../srs/scheduler.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup } from './app.ts';
-import { dayKey, h, sleep } from './dom.ts';
+import { dayKey, h } from './dom.ts';
+import { LAYERS, type LayerId } from '../viewer/locator.ts';
 import type { Viewer } from '../viewer/viewer.ts';
 
-const IN_PLACE_MS = 1500;
+const LAYERS_KEY = 'anatomy-trainer.body-layers';
 const CORRECT_PAUSE_MS = 900;
 const CLOSE_PAUSE_MS = 2200;
 const RETYPE_PAUSE_MS = 500;
@@ -27,6 +28,33 @@ const SPLIT_KEY_STEP = 0.05;
  * Lets the divider set how much of the stage the bone pane takes (side by side on wide screens,
  * stacked on tall ones). The choice is remembered on this device.
  */
+/** Buttons that switch body systems on and off in the whole-body view. The choice is remembered. */
+function setupLayers(bar: HTMLElement, viewer: Viewer): void {
+  let on: Set<LayerId>;
+  try {
+    const saved = JSON.parse(localStorage.getItem(LAYERS_KEY) ?? 'null') as LayerId[] | null;
+    on = new Set(Array.isArray(saved) ? saved : LAYERS.map((l) => l.id));
+  } catch {
+    on = new Set(LAYERS.map((l) => l.id));
+  }
+  const buttons = LAYERS.map((layer) => {
+    const button = h('button', { className: `layer layer-${layer.id}`, type: 'button', textContent: layer.label });
+    button.onclick = () => {
+      if (on.has(layer.id)) on.delete(layer.id);
+      else on.add(layer.id);
+      localStorage.setItem(LAYERS_KEY, JSON.stringify([...on]));
+      update();
+    };
+    return button;
+  });
+  const update = () => {
+    for (const [i, button] of buttons.entries()) button.setAttribute('aria-pressed', String(on.has(LAYERS[i].id)));
+    viewer.setLayers(on);
+  };
+  bar.append(...buttons);
+  update();
+}
+
 function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
   const clamp = (f: number) => Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, f));
   let split = clamp(Number(localStorage.getItem(SPLIT_KEY)) || SPLIT_DEFAULT);
@@ -110,7 +138,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const divider = h('div', { className: 'divider', tabIndex: 0, title: 'Drag to resize (double-click to reset)' });
   divider.setAttribute('role', 'separator');
   divider.setAttribute('aria-label', 'Resize the bone and whole-body views');
-  const stage = h('div', { className: 'stage' }, bonePane, divider, h('div', { className: 'body-pane' }, locatorBox));
+  const layerBar = h('div', { className: 'layer-bar', role: 'group' } as Partial<HTMLDivElement>);
+  layerBar.setAttribute('aria-label', 'Body systems to show');
+  const stage = h('div', { className: 'stage' }, bonePane, divider, h('div', { className: 'body-pane' }, layerBar, locatorBox));
   setupSplit(stage, divider);
 
   const studyEl = h('div', { className: 'study' },
@@ -123,6 +153,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     warning,
   );
   app.root.append(studyEl);
+  setupLayers(layerBar, viewer); // before mounting, so switched-off layers are never downloaded
   viewer.mount(viewerBox, locatorBox);
 
   // Phone keyboards cover the bottom of the page (iOS keeps the page full-height underneath them),
@@ -256,9 +287,6 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       return showItem();
     }
 
-    viewer.showInPlace(item.target);
-    await sleep(IN_PLACE_MS);
-    if (!alive || session.current() !== item) return;
     await viewer.isolate(item.target);
     if (!alive) return;
 
@@ -307,8 +335,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     if (phase === 'feedback') return next(requeueOnAdvance);
 
     if (phase === 'answer') {
-      if (!input.value.trim()) return;
-      const verdict = checkAnswer(input.value, item, mode);
+      // Enter on an empty answer means "I don't know": show the name to type out, counted as missed.
+      const dontKnow = !input.value.trim();
+      const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(input.value, item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
       requeueOnAdvance = false;
       moreHint.disabled = true;
@@ -319,7 +348,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       await record(item, verdict);
       if (!alive || session.current() !== item) return;
       if (verdict === 'wrong') {
-        setFeedback('wrong', '✗ Type the correct name over it to continue.');
+        setFeedback('wrong', dontKnow ? 'Here it is. Type it out to continue.' : '✗ Type the correct name over it to continue.');
         return;
       }
       if (verdict === 'correct') setFeedback('correct', '✓ Correct');
@@ -352,6 +381,19 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   input.addEventListener('focus', renderLine);
   input.addEventListener('blur', renderLine);
   entry.addEventListener('click', () => input.focus());
+  // Typing anywhere goes to the answer, so a click on the 3D views doesn't strand the keyboard.
+  const typeAnywhere = (e: KeyboardEvent) => {
+    if (input.disabled || document.activeElement === input || e.ctrlKey || e.metaKey || e.altKey) return;
+    const target = e.target as HTMLElement | null;
+    if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      void submit();
+    } else if (e.key.length === 1 || e.key === 'Backspace') {
+      input.focus(); // the key then lands in the answer
+    }
+  };
+  document.addEventListener('keydown', typeAnywhere);
   check.onclick = () => void submit();
   moreHint.onclick = () => {
     const item = session.current();
@@ -381,6 +423,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     clearTimeout(pending);
     visible?.removeEventListener('resize', fitToVisibleArea);
     visible?.removeEventListener('scroll', fitToVisibleArea);
+    document.removeEventListener('keydown', typeAnywhere);
     viewer.unmount();
   };
 }
