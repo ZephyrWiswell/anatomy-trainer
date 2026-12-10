@@ -24,6 +24,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   let revealed = 1;
   let skipped = 0;
   let answered = 0;
+  let requeueOnAdvance = false;
 
   const units = app.units.filter((u) => unitIds.includes(u.id));
   const modelOf = new Map<string, string>();
@@ -81,6 +82,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   }
 
   async function showItem(): Promise<void> {
+    if (!alive) return;
     clearTimeout(pending);
     const item = session.current();
     counter.textContent = `${session.remaining()} left`;
@@ -143,6 +145,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   }
 
   function next(requeue: boolean): void {
+    if (!alive) return;
     clearTimeout(pending);
     session.advance(requeue);
     void showItem();
@@ -152,15 +155,17 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     const item = session.current();
     if (!item) return;
 
-    if (phase === 'feedback') return next(false);
+    if (phase === 'feedback') return next(requeueOnAdvance);
 
     if (phase === 'answer') {
       if (!input.value.trim()) return;
       const verdict = checkAnswer(input.value, item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
+      requeueOnAdvance = false;
       moreHint.disabled = true;
       hint.textContent = item.answer;
       await record(item, verdict);
+      if (!alive || session.current() !== item) return;
       if (verdict === 'wrong') {
         setFeedback('wrong', `✗ It's "${item.answer}". Type it once to continue.`);
         input.value = '';
@@ -176,7 +181,8 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       if (checkAnswer(input.value, item, 'strict') === 'correct') {
         setFeedback('correct', '✓ Got it');
         phase = 'feedback';
-        pending = setTimeout(() => next(true), RETYPE_PAUSE_MS);
+        requeueOnAdvance = true;
+        pending = setTimeout(() => next(requeueOnAdvance), RETYPE_PAUSE_MS);
       } else {
         input.classList.remove('shake');
         void input.offsetWidth; // restart the animation

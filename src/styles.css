@@ -43,6 +43,7 @@ h2 { font-size: 1.15rem; margin: 28px 0 8px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 pre.notice { white-space: pre-wrap; font-size: 0.8rem; }
 
+[hidden] { display: none !important; }
 .banner {
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
   margin: 0 0 16px; padding: 10px 14px; border-radius: 10px;

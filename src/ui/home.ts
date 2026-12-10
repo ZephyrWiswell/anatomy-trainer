@@ -6,6 +6,11 @@ import { dayKey, downloadText, h } from './dom.ts';
 
 export function renderHome(app: App): Cleanup {
   const page = h('main', { className: 'page' });
+  const notice = h('div', { className: 'banner error', hidden: true });
+  function showNotice(text: string): void {
+    notice.hidden = false;
+    notice.textContent = text;
+  }
   app.root.append(page);
   void draw();
 
@@ -13,9 +18,13 @@ export function renderHome(app: App): Cleanup {
     return h('button', {
       textContent: label,
       onclick: async () => {
-        const now = new Date();
-        downloadText(`anatomy-trainer-backup-${dayKey(now)}.json`, await exportBackup(app.store, now));
-        void draw();
+        try {
+          const now = new Date();
+          downloadText(`anatomy-trainer-backup-${dayKey(now)}.json`, await exportBackup(app.store, now));
+          void draw();
+        } catch {
+          showNotice("Couldn't create the backup file.");
+        }
       },
     });
   }
@@ -26,7 +35,14 @@ export function renderHome(app: App): Cleanup {
     file.onchange = async () => {
       const chosen = file.files?.[0];
       if (!chosen) return;
-      const text = await chosen.text();
+      let text: string;
+      try {
+        text = await chosen.text();
+      } catch {
+        file.value = '';
+        showNotice("Couldn't read that file.");
+        return;
+      }
       file.value = '';
       const replace = h('button', { className: 'primary', textContent: 'Replace my progress' });
       const cancel = h('button', { textContent: 'Cancel', onclick: () => status.replaceChildren() });
@@ -50,6 +66,7 @@ export function renderHome(app: App): Cleanup {
     page.replaceChildren(
       h('h1', { textContent: 'Anatomy Trainer' }),
       h('p', { className: 'muted', textContent: 'Pick the units to study, then name each structure.' }),
+      notice,
     );
 
     if (!app.store.persistent) {
@@ -95,12 +112,20 @@ export function renderHome(app: App): Cleanup {
     newPerDay.onchange = async () => {
       const n = Math.max(0, Math.min(500, Math.round(Number(newPerDay.value) || 0)));
       newPerDay.value = String(n);
-      await app.store.putSettings({ ...(await app.store.getSettings()), newPerDay: n });
+      try {
+        await app.store.putSettings({ ...(await app.store.getSettings()), newPerDay: n });
+      } catch {
+        showNotice("Couldn't save that setting.");
+      }
     };
 
     start.onclick = async () => {
       const mode = strict.checked ? 'strict' : 'lenient';
-      await app.store.putSettings({ ...(await app.store.getSettings()), mode });
+      try {
+        await app.store.putSettings({ ...(await app.store.getSettings()), mode });
+      } catch {
+        // A failed save shouldn't block studying.
+      }
       app.go({ name: 'study', unitIds: boxes.filter((b) => b.checked).map((b) => b.value), mode });
     };
 
