@@ -102,24 +102,33 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .locator canvas { display: block; width: 100%; height: 100%; }
+/* No box: one line of blanks you type over, floating above the model. */
 .answer-panel {
-  position: absolute; z-index: 2; left: 50%; bottom: max(20px, 5vh); transform: translateX(-50%);
-  width: min(560px, calc(100% - 32px));
-  display: grid; gap: 10px; justify-items: center; text-align: center;
-  padding: 18px 20px; border-radius: 18px;
-  background: var(--glass); border: 1px solid var(--glass-border);
-  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 10px 40px rgb(0 0 0 / 0.12);
+  position: absolute; z-index: 2; left: 50%; bottom: max(28px, 7vh); transform: translateX(-50%);
+  width: min(760px, calc(100% - 32px));
+  display: grid; gap: 6px; justify-items: center; text-align: center;
 }
-.answer-panel .row { justify-content: center; }
-.hint { min-height: 1.2em; font: 600 1.5rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; overflow-wrap: anywhere; }
-.answer-panel input {
-  width: 100%; font-size: 1.35rem; text-align: center;
-  padding: 6px 4px; border: 0; border-radius: 0; border-bottom: 2px solid var(--glass-line);
-  background: transparent; color: var(--text); caret-color: var(--accent);
+.type-entry { position: relative; min-width: 12ch; max-width: 100%; cursor: text; }
+.type-line {
+  min-height: 1.3em; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: 600 2rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.14em;
+  text-shadow: 0 0 14px var(--viewer-bg), 0 0 4px var(--viewer-bg);
 }
-.answer-panel input:focus { outline: none; border-bottom-color: var(--accent); }
-.answer-panel button:not(.primary) { background: transparent; }
+.type-line .blank, .type-line .given { color: var(--muted); }
+.type-line .typed, .type-line.reveal .given { color: var(--text); }
+.type-input {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+  padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent;
+  font-size: 16px; /* keeps iOS from zooming in on focus */
+}
+.caret { position: relative; }
+.caret::before {
+  content: ''; position: absolute; left: -0.07em; top: 10%; bottom: 10%; width: 2px;
+  background: var(--accent); animation: caret 1s steps(1) infinite;
+}
+.answer-panel .row { justify-content: center; gap: 4px; }
+.answer-panel .row button { padding: 4px 10px; border: 0; background: transparent; color: var(--muted); font-size: 0.9rem; }
+.answer-panel .row button:hover:not(:disabled) { color: var(--text); }
 .typing::after { content: '▍'; margin-left: 2px; opacity: 0.6; animation: caret 0.8s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .feedback { min-height: 1.5em; font-weight: 600; }

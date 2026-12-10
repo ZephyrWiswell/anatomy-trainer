@@ -43,13 +43,17 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const warning = h('div', { className: 'banner error', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
   const locatorBox = h('div', { className: 'locator', hidden: true, title: 'Where this is in the body' });
-  const hint = h('div', { className: 'hint', textContent: ' ' });
+  // The visible line is drawn from `guide` (blanks and hint letters) with the typed text laid over it;
+  // the real input sits invisibly on top of it so it keeps keyboard, paste and mobile-keyboard behavior.
+  const line = h('div', { className: 'type-line' });
   const feedback = h('div', { className: 'feedback' });
-  const input = h('input', { type: 'text', placeholder: 'Type the name…', autocomplete: 'off', spellcheck: false, disabled: true });
+  const input = h('input', { type: 'text', className: 'type-input', autocomplete: 'off', spellcheck: false, disabled: true });
   input.setAttribute('autocapitalize', 'off');
-  const check = h('button', { className: 'primary', textContent: 'Check', disabled: true });
+  input.setAttribute('aria-label', 'Your answer');
+  const entry = h('div', { className: 'type-entry' }, line, input);
+  const check = h('button', { textContent: 'Check ↵', disabled: true });
   const moreHint = h('button', { textContent: 'More hint', disabled: true });
-  const panel = h('div', { className: 'answer-panel' }, hint, feedback, input, h('div', { className: 'row' }, check, moreHint));
+  const panel = h('div', { className: 'answer-panel' }, entry, feedback, h('div', { className: 'row' }, check, moreHint));
 
   app.root.append(
     h('div', { className: 'study' },
@@ -92,6 +96,44 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     step();
   }
 
+  let guide = '';
+  let guideShown = 0;
+  let guideRun = 0;
+
+  function renderLine(): void {
+    const typed = input.value;
+    const length = Math.max(typed.length, guideShown);
+    const caretAt = !input.disabled && document.activeElement === input ? typed.length : -1;
+    const parts: Node[] = [];
+    for (let i = 0; i < length; i++) {
+      const isTyped = i < typed.length;
+      const ch = isTyped ? typed[i] : guide[i];
+      const kind = isTyped ? 'typed' : ch === '_' ? 'blank' : 'given';
+      parts.push(h('span', { className: i === caretAt ? `${kind} caret` : kind, textContent: ch }));
+    }
+    if (caretAt === length) parts.push(h('span', { className: 'blank caret', textContent: ' ' }));
+    line.replaceChildren(...parts);
+  }
+
+  /** Sets the blanks/letters the student types over, optionally typing them out. */
+  function setGuide(text: string, animate: boolean): void {
+    guide = text;
+    const run = ++guideRun;
+    if (!animate || reduceMotion) {
+      guideShown = text.length;
+      renderLine();
+      return;
+    }
+    guideShown = 0;
+    const step = () => {
+      if (!alive || run !== guideRun) return;
+      guideShown += 1;
+      renderLine();
+      if (guideShown < guide.length) setTimeout(step, TYPE_MS_PER_CHAR);
+    };
+    step();
+  }
+
   function showWarning(text: string): void {
     warning.hidden = false;
     warning.textContent = text;
@@ -128,7 +170,8 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     setInputs(false);
     input.value = '';
     setText(feedback, '');
-    setText(hint, ' ');
+    line.classList.remove('reveal');
+    setGuide('', false);
 
     try {
       await viewer.loadModel(modelOf.get(item.id)!);
@@ -151,10 +194,11 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     if (!alive) return;
 
     revealed = 1;
-    typeText(hint, maskHint(item.answer, revealed));
+    setGuide(maskHint(item.answer, revealed), true);
     phase = 'answer';
     setInputs(true);
     input.focus();
+    renderLine();
   }
 
   async function record(item: Item, verdict: Verdict): Promise<void> {
@@ -199,12 +243,14 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
       requeueOnAdvance = false;
       moreHint.disabled = true;
-      typeText(hint, item.answer);
+      input.value = '';
+      // Correct/close: show the full name. Wrong: show it faintly so the student types over it.
+      line.classList.toggle('reveal', verdict !== 'wrong');
+      setGuide(item.answer, true);
       await record(item, verdict);
       if (!alive || session.current() !== item) return;
       if (verdict === 'wrong') {
-        setFeedback('wrong', `✗ It's "${item.answer}". Type it once to continue.`);
-        input.value = '';
+        setFeedback('wrong', '✗ Type the correct name over it to continue.');
         return;
       }
       if (verdict === 'correct') setFeedback('correct', '✓ Correct');
@@ -233,13 +279,17 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
       void submit();
     }
   });
+  input.addEventListener('input', renderLine);
+  input.addEventListener('focus', renderLine);
+  input.addEventListener('blur', renderLine);
+  entry.addEventListener('click', () => input.focus());
   check.onclick = () => void submit();
   moreHint.onclick = () => {
     const item = session.current();
     if (!item || phase !== 'answer') return;
     const longest = Math.max(...item.answer.split(' ').map((w) => w.replace(/[^a-z0-9]/gi, '').length));
     revealed = Math.min(revealed + 1, longest);
-    setText(hint, maskHint(item.answer, revealed));
+    setGuide(maskHint(item.answer, revealed), false);
     if (revealed >= longest) moreHint.disabled = true;
     input.focus();
   };
