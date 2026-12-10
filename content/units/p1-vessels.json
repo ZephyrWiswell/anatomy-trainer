@@ -1,0 +1,507 @@
+{
+  "id": "p1-vessels",
+  "title": "Practical 1 · Arteries & Veins",
+  "order": 8,
+  "model": "cardiovascular",
+  "items": [
+    {
+      "id": "aortic-arch",
+      "answer": "Aortic arch",
+      "aliases": [
+        "arch of aorta",
+        "arch of the aorta"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Aortic arch"
+      }
+    },
+    {
+      "id": "brachiocephalic-trunk",
+      "answer": "Brachiocephalic trunk",
+      "aliases": [
+        "brachiocephalic artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachiocephalic trunk"
+      }
+    },
+    {
+      "id": "right-common-carotid-artery",
+      "answer": "Right common carotid artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right common carotid artery"
+      }
+    },
+    {
+      "id": "left-common-carotid-artery",
+      "answer": "Left common carotid artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left common carotid artery"
+      }
+    },
+    {
+      "id": "right-subclavian-artery",
+      "answer": "Right subclavian artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right subclavian artery"
+      }
+    },
+    {
+      "id": "left-subclavian-artery",
+      "answer": "Left subclavian artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left subclavian artery"
+      }
+    },
+    {
+      "id": "vertebral-artery-r",
+      "answer": "Right vertebral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebral artery.r"
+      }
+    },
+    {
+      "id": "vertebral-artery-l",
+      "answer": "Left vertebral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebral artery.l"
+      }
+    },
+    {
+      "id": "axillary-artery-r",
+      "answer": "Right axillary artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Axillary artery.r"
+      }
+    },
+    {
+      "id": "axillary-artery-l",
+      "answer": "Left axillary artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Axillary artery.l"
+      }
+    },
+    {
+      "id": "posterior-circumflex-humeral-artery-r",
+      "answer": "Right posterior circumflex humeral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior circumflex humeral artery.r"
+      }
+    },
+    {
+      "id": "posterior-circumflex-humeral-artery-l",
+      "answer": "Left posterior circumflex humeral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior circumflex humeral artery.l"
+      }
+    },
+    {
+      "id": "deep-brachial-artery-r",
+      "answer": "Right deep brachial artery",
+      "side": "right",
+      "aliases": [
+        "profunda brachii artery",
+        "profunda brachii",
+        "deep artery of arm"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Deep brachial artery.r"
+      }
+    },
+    {
+      "id": "deep-brachial-artery-l",
+      "answer": "Left deep brachial artery",
+      "side": "left",
+      "aliases": [
+        "profunda brachii artery",
+        "profunda brachii",
+        "deep artery of arm"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Deep brachial artery.l"
+      }
+    },
+    {
+      "id": "brachial-artery-r",
+      "answer": "Right brachial artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachial artery.r"
+      }
+    },
+    {
+      "id": "brachial-artery-l",
+      "answer": "Left brachial artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachial artery.l"
+      }
+    },
+    {
+      "id": "radial-collateral-artery-r",
+      "answer": "Right radial collateral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radial collateral artery.r"
+      }
+    },
+    {
+      "id": "radial-collateral-artery-l",
+      "answer": "Left radial collateral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radial collateral artery.l"
+      }
+    },
+    {
+      "id": "inferior-ulnar-collateral-artery-r",
+      "answer": "Right inferior ulnar collateral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior ulnar collateral artery.r"
+      }
+    },
+    {
+      "id": "inferior-ulnar-collateral-artery-l",
+      "answer": "Left inferior ulnar collateral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior ulnar collateral artery.l"
+      }
+    },
+    {
+      "id": "radial-artery-r",
+      "answer": "Right radial artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radial artery.r"
+      }
+    },
+    {
+      "id": "radial-artery-l",
+      "answer": "Left radial artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radial artery.l"
+      }
+    },
+    {
+      "id": "ulnar-artery-r",
+      "answer": "Right ulnar artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ulnar artery.r"
+      }
+    },
+    {
+      "id": "ulnar-artery-l",
+      "answer": "Left ulnar artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ulnar artery.l"
+      }
+    },
+    {
+      "id": "superficial-palmar-arch-r",
+      "answer": "Right superficial palmar arch",
+      "side": "right",
+      "aliases": [
+        "superficial palmar arterial arch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial palmar arch.r"
+      }
+    },
+    {
+      "id": "superficial-palmar-arch-l",
+      "answer": "Left superficial palmar arch",
+      "side": "left",
+      "aliases": [
+        "superficial palmar arterial arch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial palmar arch.l"
+      }
+    },
+    {
+      "id": "common-palmar-digital-arteries-r",
+      "answer": "Right common palmar digital arteries",
+      "side": "right",
+      "aliases": [
+        "common palmar digital artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Common palmar digital arteries.r"
+      }
+    },
+    {
+      "id": "common-palmar-digital-arteries-l",
+      "answer": "Left common palmar digital arteries",
+      "side": "left",
+      "aliases": [
+        "common palmar digital artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Common palmar digital arteries.l"
+      }
+    },
+    {
+      "id": "proper-palmar-digital-arteries-r",
+      "answer": "Right proper palmar digital arteries",
+      "side": "right",
+      "aliases": [
+        "proper palmar digital artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proper palmar digital arteries.r"
+      }
+    },
+    {
+      "id": "proper-palmar-digital-arteries-l",
+      "answer": "Left proper palmar digital arteries",
+      "side": "left",
+      "aliases": [
+        "proper palmar digital artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proper palmar digital arteries.l"
+      }
+    },
+    {
+      "id": "dorsal-metacarpal-arteries-r",
+      "answer": "Right dorsal metacarpal arteries",
+      "side": "right",
+      "aliases": [
+        "dorsal metacarpal artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsal metacarpal arteries.r"
+      }
+    },
+    {
+      "id": "dorsal-metacarpal-arteries-l",
+      "answer": "Left dorsal metacarpal arteries",
+      "side": "left",
+      "aliases": [
+        "dorsal metacarpal artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsal metacarpal arteries.l"
+      }
+    },
+    {
+      "id": "right-subclavian-vein",
+      "answer": "Right subclavian vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Right subclavian vein"
+      }
+    },
+    {
+      "id": "left-subclavian-vein",
+      "answer": "Left subclavian vein",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Left subclavian vein"
+      }
+    },
+    {
+      "id": "axillary-vein-r",
+      "answer": "Right axillary vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Axillary vein.r"
+      }
+    },
+    {
+      "id": "axillary-vein-l",
+      "answer": "Left axillary vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Axillary vein.l"
+      }
+    },
+    {
+      "id": "brachial-veins-r",
+      "answer": "Right brachial veins",
+      "side": "right",
+      "aliases": [
+        "brachial vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachial veins.r"
+      }
+    },
+    {
+      "id": "brachial-veins-l",
+      "answer": "Left brachial veins",
+      "side": "left",
+      "aliases": [
+        "brachial vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachial veins.l"
+      }
+    },
+    {
+      "id": "basilic-vein-r",
+      "answer": "Right basilic vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Basilic vein.r"
+      }
+    },
+    {
+      "id": "basilic-vein-l",
+      "answer": "Left basilic vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Basilic vein.l"
+      }
+    },
+    {
+      "id": "cephalic-vein-r",
+      "answer": "Right cephalic vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cephalic vein.r"
+      }
+    },
+    {
+      "id": "cephalic-vein-l",
+      "answer": "Left cephalic vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cephalic vein.l"
+      }
+    },
+    {
+      "id": "median-cubital-vein-r",
+      "answer": "Right median cubital vein",
+      "side": "right",
+      "aliases": [
+        "median basilic vein",
+        "median cephalic vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Median cubital vein.r"
+      }
+    },
+    {
+      "id": "median-cubital-vein-l",
+      "answer": "Left median cubital vein",
+      "side": "left",
+      "aliases": [
+        "median basilic vein",
+        "median cephalic vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Median cubital vein.l"
+      }
+    },
+    {
+      "id": "median-antebrachial-vein-r",
+      "answer": "Right median antebrachial vein",
+      "side": "right",
+      "aliases": [
+        "anterior median vein of forearm",
+        "median vein of forearm",
+        "median antebrachial"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Median antebrachial vein.r"
+      }
+    },
+    {
+      "id": "median-antebrachial-vein-l",
+      "answer": "Left median antebrachial vein",
+      "side": "left",
+      "aliases": [
+        "anterior median vein of forearm",
+        "median vein of forearm",
+        "median antebrachial"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Median antebrachial vein.l"
+      }
+    }
+  ]
+}

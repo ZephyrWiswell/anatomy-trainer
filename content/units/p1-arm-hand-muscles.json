@@ -1,0 +1,950 @@
+{
+  "id": "p1-arm-hand-muscles",
+  "title": "Practical 1 · Arm, Forearm & Hand Muscles",
+  "order": 6,
+  "model": "muscular",
+  "items": [
+    {
+      "id": "long-head-of-biceps-brachii-r",
+      "answer": "Right long head of biceps brachii",
+      "side": "right",
+      "aliases": [
+        "biceps brachii long head",
+        "long head biceps",
+        "long head of biceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Long head of biceps brachii.r"
+      }
+    },
+    {
+      "id": "long-head-of-biceps-brachii-l",
+      "answer": "Left long head of biceps brachii",
+      "side": "left",
+      "aliases": [
+        "biceps brachii long head",
+        "long head biceps",
+        "long head of biceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Long head of biceps brachii.l"
+      }
+    },
+    {
+      "id": "short-head-of-biceps-brachii-r",
+      "answer": "Right short head of biceps brachii",
+      "side": "right",
+      "aliases": [
+        "biceps brachii short head",
+        "short head biceps",
+        "short head of biceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Short head of biceps brachii.r"
+      }
+    },
+    {
+      "id": "short-head-of-biceps-brachii-l",
+      "answer": "Left short head of biceps brachii",
+      "side": "left",
+      "aliases": [
+        "biceps brachii short head",
+        "short head biceps",
+        "short head of biceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Short head of biceps brachii.l"
+      }
+    },
+    {
+      "id": "long-head-of-triceps-brachii-r",
+      "answer": "Right long head of triceps brachii",
+      "side": "right",
+      "aliases": [
+        "triceps brachii long head",
+        "long head triceps",
+        "long head of triceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Long head of triceps brachii.r"
+      }
+    },
+    {
+      "id": "long-head-of-triceps-brachii-l",
+      "answer": "Left long head of triceps brachii",
+      "side": "left",
+      "aliases": [
+        "triceps brachii long head",
+        "long head triceps",
+        "long head of triceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Long head of triceps brachii.l"
+      }
+    },
+    {
+      "id": "lateral-head-of-triceps-brachii-r",
+      "answer": "Right lateral head of triceps brachii",
+      "side": "right",
+      "aliases": [
+        "triceps brachii lateral head",
+        "lateral head triceps",
+        "lateral head of triceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral head of triceps brachii.r"
+      }
+    },
+    {
+      "id": "lateral-head-of-triceps-brachii-l",
+      "answer": "Left lateral head of triceps brachii",
+      "side": "left",
+      "aliases": [
+        "triceps brachii lateral head",
+        "lateral head triceps",
+        "lateral head of triceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral head of triceps brachii.l"
+      }
+    },
+    {
+      "id": "medial-head-of-triceps-brachii-r",
+      "answer": "Right medial head of triceps brachii",
+      "side": "right",
+      "aliases": [
+        "triceps brachii medial head",
+        "medial head triceps",
+        "medial head of triceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial head of triceps brachii.r"
+      }
+    },
+    {
+      "id": "medial-head-of-triceps-brachii-l",
+      "answer": "Left medial head of triceps brachii",
+      "side": "left",
+      "aliases": [
+        "triceps brachii medial head",
+        "medial head triceps",
+        "medial head of triceps brachii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial head of triceps brachii.l"
+      }
+    },
+    {
+      "id": "coracobrachialis-r",
+      "answer": "Right coracobrachialis",
+      "side": "right",
+      "aliases": [
+        "coracobrachialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Coracobrachialis muscle.r"
+      }
+    },
+    {
+      "id": "coracobrachialis-l",
+      "answer": "Left coracobrachialis",
+      "side": "left",
+      "aliases": [
+        "coracobrachialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Coracobrachialis muscle.l"
+      }
+    },
+    {
+      "id": "brachialis-r",
+      "answer": "Right brachialis",
+      "side": "right",
+      "aliases": [
+        "brachialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachialis muscle.r"
+      }
+    },
+    {
+      "id": "brachialis-l",
+      "answer": "Left brachialis",
+      "side": "left",
+      "aliases": [
+        "brachialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachialis muscle.l"
+      }
+    },
+    {
+      "id": "anconeus-r",
+      "answer": "Right anconeus",
+      "side": "right",
+      "aliases": [
+        "anconeus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anconeus muscle.r"
+      }
+    },
+    {
+      "id": "anconeus-l",
+      "answer": "Left anconeus",
+      "side": "left",
+      "aliases": [
+        "anconeus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anconeus muscle.l"
+      }
+    },
+    {
+      "id": "pronator-teres-r",
+      "answer": "Right pronator teres",
+      "side": "right",
+      "aliases": [
+        "pronator teres muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial head of pronator teres.r",
+        "parts": [
+          "Deep head of pronator teres.r"
+        ]
+      }
+    },
+    {
+      "id": "pronator-teres-l",
+      "answer": "Left pronator teres",
+      "side": "left",
+      "aliases": [
+        "pronator teres muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial head of pronator teres.l",
+        "parts": [
+          "Deep head of pronator teres.l"
+        ]
+      }
+    },
+    {
+      "id": "flexor-carpi-radialis-r",
+      "answer": "Right flexor carpi radialis",
+      "side": "right",
+      "aliases": [
+        "flexor carpi radialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor carpi radialis.r"
+      }
+    },
+    {
+      "id": "flexor-carpi-radialis-l",
+      "answer": "Left flexor carpi radialis",
+      "side": "left",
+      "aliases": [
+        "flexor carpi radialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor carpi radialis.l"
+      }
+    },
+    {
+      "id": "palmaris-longus-r",
+      "answer": "Right palmaris longus",
+      "side": "right",
+      "aliases": [
+        "palmaris longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Palmaris longus muscle.r"
+      }
+    },
+    {
+      "id": "palmaris-longus-l",
+      "answer": "Left palmaris longus",
+      "side": "left",
+      "aliases": [
+        "palmaris longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Palmaris longus muscle.l"
+      }
+    },
+    {
+      "id": "flexor-carpi-ulnaris-r",
+      "answer": "Right flexor carpi ulnaris",
+      "side": "right",
+      "aliases": [
+        "flexor carpi ulnaris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Humeral head of flexor carpi ulnaris.r",
+        "parts": [
+          "Ulnar head of flexor carpi ulnaris.r"
+        ]
+      }
+    },
+    {
+      "id": "flexor-carpi-ulnaris-l",
+      "answer": "Left flexor carpi ulnaris",
+      "side": "left",
+      "aliases": [
+        "flexor carpi ulnaris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Humeral head of flexor carpi ulnaris.l",
+        "parts": [
+          "Ulnar head of flexor carpi ulnaris.l"
+        ]
+      }
+    },
+    {
+      "id": "flexor-digitorum-superficialis-r",
+      "answer": "Right flexor digitorum superficialis",
+      "side": "right",
+      "aliases": [
+        "flexor digitorum superficialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Humero-ulnar head of flexor digitorum superficialis.r",
+        "parts": [
+          "Radial head of flexor digitorum superficialis.r"
+        ]
+      }
+    },
+    {
+      "id": "flexor-digitorum-superficialis-l",
+      "answer": "Left flexor digitorum superficialis",
+      "side": "left",
+      "aliases": [
+        "flexor digitorum superficialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Humero-ulnar head of flexor digitorum superficialis.l",
+        "parts": [
+          "Radial head of flexor digitorum superficialis.l"
+        ]
+      }
+    },
+    {
+      "id": "flexor-digitorum-profundus-r",
+      "answer": "Right flexor digitorum profundus",
+      "side": "right",
+      "aliases": [
+        "flexor digitorum profundus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digitorum profundus.r"
+      }
+    },
+    {
+      "id": "flexor-digitorum-profundus-l",
+      "answer": "Left flexor digitorum profundus",
+      "side": "left",
+      "aliases": [
+        "flexor digitorum profundus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digitorum profundus.l"
+      }
+    },
+    {
+      "id": "flexor-pollicis-longus-r",
+      "answer": "Right flexor pollicis longus",
+      "side": "right",
+      "aliases": [
+        "flexor pollicis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor pollicis longus.r"
+      }
+    },
+    {
+      "id": "flexor-pollicis-longus-l",
+      "answer": "Left flexor pollicis longus",
+      "side": "left",
+      "aliases": [
+        "flexor pollicis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor pollicis longus.l"
+      }
+    },
+    {
+      "id": "brachioradialis-r",
+      "answer": "Right brachioradialis",
+      "side": "right",
+      "aliases": [
+        "brachioradialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachioradialis muscle.r"
+      }
+    },
+    {
+      "id": "brachioradialis-l",
+      "answer": "Left brachioradialis",
+      "side": "left",
+      "aliases": [
+        "brachioradialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Brachioradialis muscle.l"
+      }
+    },
+    {
+      "id": "extensor-carpi-radialis-longus-r",
+      "answer": "Right extensor carpi radialis longus",
+      "side": "right",
+      "aliases": [
+        "extensor carpi radialis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor carpi radialis longus.r"
+      }
+    },
+    {
+      "id": "extensor-carpi-radialis-longus-l",
+      "answer": "Left extensor carpi radialis longus",
+      "side": "left",
+      "aliases": [
+        "extensor carpi radialis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor carpi radialis longus.l"
+      }
+    },
+    {
+      "id": "extensor-carpi-radialis-brevis-r",
+      "answer": "Right extensor carpi radialis brevis",
+      "side": "right",
+      "aliases": [
+        "extensor carpi radialis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor carpi radialis brevis.r"
+      }
+    },
+    {
+      "id": "extensor-carpi-radialis-brevis-l",
+      "answer": "Left extensor carpi radialis brevis",
+      "side": "left",
+      "aliases": [
+        "extensor carpi radialis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor carpi radialis brevis.l"
+      }
+    },
+    {
+      "id": "extensor-digitorum-r",
+      "answer": "Right extensor digitorum",
+      "side": "right",
+      "aliases": [
+        "extensor digitorum communis",
+        "extensor digitorum muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digitorum.r"
+      }
+    },
+    {
+      "id": "extensor-digitorum-l",
+      "answer": "Left extensor digitorum",
+      "side": "left",
+      "aliases": [
+        "extensor digitorum communis",
+        "extensor digitorum muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digitorum.l"
+      }
+    },
+    {
+      "id": "extensor-digiti-minimi-r",
+      "answer": "Right extensor digiti minimi",
+      "side": "right",
+      "aliases": [
+        "extensor digiti minimi muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digiti minimi.r"
+      }
+    },
+    {
+      "id": "extensor-digiti-minimi-l",
+      "answer": "Left extensor digiti minimi",
+      "side": "left",
+      "aliases": [
+        "extensor digiti minimi muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digiti minimi.l"
+      }
+    },
+    {
+      "id": "extensor-carpi-ulnaris-r",
+      "answer": "Right extensor carpi ulnaris",
+      "side": "right",
+      "aliases": [
+        "extensor carpi ulnaris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Humeral head of extensor carpi ulnaris.r",
+        "parts": [
+          "Ulnar head of extensor carpi ulnaris.r"
+        ]
+      }
+    },
+    {
+      "id": "extensor-carpi-ulnaris-l",
+      "answer": "Left extensor carpi ulnaris",
+      "side": "left",
+      "aliases": [
+        "extensor carpi ulnaris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Humeral head of extensor carpi ulnaris.l",
+        "parts": [
+          "Ulnar head of extensor carpi ulnaris.l"
+        ]
+      }
+    },
+    {
+      "id": "supinator-r",
+      "answer": "Right supinator",
+      "side": "right",
+      "aliases": [
+        "supinator muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Supinator.r"
+      }
+    },
+    {
+      "id": "supinator-l",
+      "answer": "Left supinator",
+      "side": "left",
+      "aliases": [
+        "supinator muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Supinator.l"
+      }
+    },
+    {
+      "id": "abductor-pollicis-longus-r",
+      "answer": "Right abductor pollicis longus",
+      "side": "right",
+      "aliases": [
+        "abductor pollicis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor pollicis longus.r"
+      }
+    },
+    {
+      "id": "abductor-pollicis-longus-l",
+      "answer": "Left abductor pollicis longus",
+      "side": "left",
+      "aliases": [
+        "abductor pollicis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor pollicis longus.l"
+      }
+    },
+    {
+      "id": "extensor-pollicis-brevis-r",
+      "answer": "Right extensor pollicis brevis",
+      "side": "right",
+      "aliases": [
+        "extensor pollicis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor pollicis brevis.r"
+      }
+    },
+    {
+      "id": "extensor-pollicis-brevis-l",
+      "answer": "Left extensor pollicis brevis",
+      "side": "left",
+      "aliases": [
+        "extensor pollicis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor pollicis brevis.l"
+      }
+    },
+    {
+      "id": "extensor-pollicis-longus-r",
+      "answer": "Right extensor pollicis longus",
+      "side": "right",
+      "aliases": [
+        "extensor pollicis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor pollicis longus.r"
+      }
+    },
+    {
+      "id": "extensor-pollicis-longus-l",
+      "answer": "Left extensor pollicis longus",
+      "side": "left",
+      "aliases": [
+        "extensor pollicis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor pollicis longus.l"
+      }
+    },
+    {
+      "id": "extensor-indicis-r",
+      "answer": "Right extensor indicis",
+      "side": "right",
+      "aliases": [
+        "extensor indicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor indicis.r"
+      }
+    },
+    {
+      "id": "extensor-indicis-l",
+      "answer": "Left extensor indicis",
+      "side": "left",
+      "aliases": [
+        "extensor indicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor indicis.l"
+      }
+    },
+    {
+      "id": "abductor-pollicis-brevis-r",
+      "answer": "Right abductor pollicis brevis",
+      "side": "right",
+      "aliases": [
+        "abductor pollicis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor pollicis brevis.r"
+      }
+    },
+    {
+      "id": "abductor-pollicis-brevis-l",
+      "answer": "Left abductor pollicis brevis",
+      "side": "left",
+      "aliases": [
+        "abductor pollicis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor pollicis brevis.l"
+      }
+    },
+    {
+      "id": "flexor-pollicis-brevis-r",
+      "answer": "Right flexor pollicis brevis",
+      "side": "right",
+      "aliases": [
+        "flexor pollicis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial head of flexor pollicis brevis.r",
+        "parts": [
+          "Deep head of flexor pollicis brevis.r"
+        ]
+      }
+    },
+    {
+      "id": "flexor-pollicis-brevis-l",
+      "answer": "Left flexor pollicis brevis",
+      "side": "left",
+      "aliases": [
+        "flexor pollicis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial head of flexor pollicis brevis.l",
+        "parts": [
+          "Deep head of flexor pollicis brevis.l"
+        ]
+      }
+    },
+    {
+      "id": "opponens-pollicis-r",
+      "answer": "Right opponens pollicis",
+      "side": "right",
+      "aliases": [
+        "opponens pollicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Opponens pollicis muscle.r"
+      }
+    },
+    {
+      "id": "opponens-pollicis-l",
+      "answer": "Left opponens pollicis",
+      "side": "left",
+      "aliases": [
+        "opponens pollicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Opponens pollicis muscle.l"
+      }
+    },
+    {
+      "id": "adductor-pollicis-r",
+      "answer": "Right adductor pollicis",
+      "side": "right",
+      "aliases": [
+        "adductor pollicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Oblique head of adductor pollicis.r",
+        "parts": [
+          "Transverse head of adductor pollicis.r"
+        ]
+      }
+    },
+    {
+      "id": "adductor-pollicis-l",
+      "answer": "Left adductor pollicis",
+      "side": "left",
+      "aliases": [
+        "adductor pollicis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Oblique head of adductor pollicis.l",
+        "parts": [
+          "Transverse head of adductor pollicis.l"
+        ]
+      }
+    },
+    {
+      "id": "hypothenar-muscles-r",
+      "answer": "Right hypothenar muscles",
+      "side": "right",
+      "aliases": [
+        "hypothenar group",
+        "hypothenar compartment",
+        "hypothenar"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor digiti minimi of hand.r",
+        "parts": [
+          "Flexor digiti minimi of hand.r",
+          "Opponens digiti minimi muscle of hand.r"
+        ]
+      }
+    },
+    {
+      "id": "hypothenar-muscles-l",
+      "answer": "Left hypothenar muscles",
+      "side": "left",
+      "aliases": [
+        "hypothenar group",
+        "hypothenar compartment",
+        "hypothenar"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor digiti minimi of hand.l",
+        "parts": [
+          "Flexor digiti minimi of hand.l",
+          "Opponens digiti minimi muscle of hand.l"
+        ]
+      }
+    },
+    {
+      "id": "lumbricals-r",
+      "answer": "Right lumbricals",
+      "side": "right",
+      "aliases": [
+        "lumbrical muscles",
+        "lumbricals of hand",
+        "lumbrical"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lumbrical muscles of hand.r"
+      }
+    },
+    {
+      "id": "lumbricals-l",
+      "answer": "Left lumbricals",
+      "side": "left",
+      "aliases": [
+        "lumbrical muscles",
+        "lumbricals of hand",
+        "lumbrical"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lumbrical muscles of hand.l"
+      }
+    },
+    {
+      "id": "palmar-interossei-r",
+      "answer": "Right palmar interossei",
+      "side": "right",
+      "aliases": [
+        "palmar interosseous",
+        "palmar interossei muscles",
+        "palmar interossei muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Palmar interossei muscles.r"
+      }
+    },
+    {
+      "id": "palmar-interossei-l",
+      "answer": "Left palmar interossei",
+      "side": "left",
+      "aliases": [
+        "palmar interosseous",
+        "palmar interossei muscles",
+        "palmar interossei muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Palmar interossei muscles.l"
+      }
+    },
+    {
+      "id": "dorsal-interossei-r",
+      "answer": "Right dorsal interossei",
+      "side": "right",
+      "aliases": [
+        "dorsal interosseous",
+        "dorsal interossei muscles",
+        "dorsal interossei muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsal interossei muscles of hand.r"
+      }
+    },
+    {
+      "id": "dorsal-interossei-l",
+      "answer": "Left dorsal interossei",
+      "side": "left",
+      "aliases": [
+        "dorsal interosseous",
+        "dorsal interossei muscles",
+        "dorsal interossei muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsal interossei muscles of hand.l"
+      }
+    },
+    {
+      "id": "flexor-retinaculum-r",
+      "answer": "Right flexor retinaculum",
+      "side": "right",
+      "aliases": [
+        "transverse carpal ligament"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor retinaculum of wrist.r"
+      }
+    },
+    {
+      "id": "flexor-retinaculum-l",
+      "answer": "Left flexor retinaculum",
+      "side": "left",
+      "aliases": [
+        "transverse carpal ligament"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor retinaculum of wrist.l"
+      }
+    },
+    {
+      "id": "extensor-retinaculum-r",
+      "answer": "Right extensor retinaculum",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor retinaculum of wrist.r"
+      }
+    },
+    {
+      "id": "extensor-retinaculum-l",
+      "answer": "Left extensor retinaculum",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor retinaculum of wrist.l"
+      }
+    }
+  ]
+}

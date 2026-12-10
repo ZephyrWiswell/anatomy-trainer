@@ -93,13 +93,14 @@ export class Locator {
     this.render();
   }
 
-  show(node: string | null): void {
+  /** Highlights the pieces that make up one structure (none to clear). */
+  show(nodes: string[]): void {
     for (const mesh of this.highlighted) mesh.material = this.faded;
     this.highlighted = [];
     this.marker.visible = false;
-    const target = node ? this.model?.nodes.get(node) : undefined;
-    if (target) {
-      this.highlighted = ownMeshes(target);
+    const targets = nodes.map((n) => this.model?.nodes.get(n)).filter((t) => t !== undefined);
+    if (targets.length > 0) {
+      this.highlighted = targets.flatMap((t) => ownMeshes(t));
       for (const mesh of this.highlighted) mesh.material = this.highlight;
       meshesBox(this.highlighted).getCenter(this.marker.position);
       this.marker.visible = true;

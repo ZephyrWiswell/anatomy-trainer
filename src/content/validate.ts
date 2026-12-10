@@ -29,6 +29,14 @@ export function validateUnits(units: Unit[], nodesByModel: Record<string, Set<st
       } else if (item.side && !item.answer.toLowerCase().startsWith(item.side)) {
         errors.push(`${at}: answer must start with "${item.side}"`);
       }
+      if (item.target?.kind === 'mesh' && item.target.parts !== undefined) {
+        if (!Array.isArray(item.target.parts)) errors.push(`${at}: parts must be a list`);
+        else
+          for (const part of item.target.parts) {
+            if (!nodes.has(part)) errors.push(`${at}: part "${part}" not found in model "${unit.model}"`);
+            if (sideOfNode(part) !== expected) errors.push(`${at}: part "${part}" is on a different side than "${node}"`);
+          }
+      }
       if (item.target?.kind === 'landmark') {
         const { point, radius } = item.target;
         if (!Array.isArray(point) || point.length !== 3 || point.some((n) => typeof n !== 'number')) {
