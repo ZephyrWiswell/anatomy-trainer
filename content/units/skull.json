@@ -41,7 +41,9 @@
       "id": "incus-r",
       "answer": "Right incus",
       "side": "right",
-      "aliases": [],
+      "aliases": [
+        "anvil"
+      ],
       "target": {
         "kind": "mesh",
         "node": "Incus.r"
@@ -51,7 +53,9 @@
       "id": "incus-l",
       "answer": "Left incus",
       "side": "left",
-      "aliases": [],
+      "aliases": [
+        "anvil"
+      ],
       "target": {
         "kind": "mesh",
         "node": "Incus.l"
@@ -111,7 +115,9 @@
       "id": "malleus-r",
       "answer": "Right malleus",
       "side": "right",
-      "aliases": [],
+      "aliases": [
+        "hammer"
+      ],
       "target": {
         "kind": "mesh",
         "node": "Malleus.r"
@@ -121,7 +127,9 @@
       "id": "malleus-l",
       "answer": "Left malleus",
       "side": "left",
-      "aliases": [],
+      "aliases": [
+        "hammer"
+      ],
       "target": {
         "kind": "mesh",
         "node": "Malleus.l"
@@ -257,7 +265,9 @@
       "id": "stapes-r",
       "answer": "Right stapes",
       "side": "right",
-      "aliases": [],
+      "aliases": [
+        "stirrup"
+      ],
       "target": {
         "kind": "mesh",
         "node": "Stapes.r"
@@ -267,7 +277,9 @@
       "id": "stapes-l",
       "answer": "Left stapes",
       "side": "left",
-      "aliases": [],
+      "aliases": [
+        "stirrup"
+      ],
       "target": {
         "kind": "mesh",
         "node": "Stapes.l"

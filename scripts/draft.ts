@@ -20,8 +20,18 @@ const UNITS = [
 const ORDINALS = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 const REGIONS: Record<string, string> = { C: 'cervical', T: 'thoracic', L: 'lumbar' };
 
+const FINGER_NAMES: Record<string, string[]> = {
+  second: ['index finger'],
+  third: ['middle finger'],
+  fourth: ['ring finger'],
+  fifth: ['little finger', 'pinky'],
+};
+
 const EXTRA_ALIASES: Record<string, string[]> = {
   'Hip bone': ['os coxae', 'coxal bone', 'innominate bone', 'pelvic bone'],
+  Malleus: ['hammer'],
+  Incus: ['anvil'],
+  Stapes: ['stirrup'],
   Clavicle: ['collarbone'],
   Scapula: ['shoulder blade'],
   Patella: ['kneecap'],
@@ -66,6 +76,12 @@ export function aliasesFor(base: string): string[] {
     out.add(`${part} phalanx of ${digit}`);
     out.add(`${part} phalanx of ${nth} digit of ${limb}`);
     if (first) out.add(`${part} phalanx of ${limb === 'hand' ? 'pollex' : 'hallux'}`);
+    if (limb === 'hand') {
+      const common = FINGER_NAMES[nth] ?? [];
+      for (const c of common) out.add(`${part} phalanx of ${c}`);
+    } else if (nth === 'fifth') {
+      out.add(`${part} phalanx of little toe`);
+    }
   }
 
   return [...out].map((a) => a.toLowerCase());

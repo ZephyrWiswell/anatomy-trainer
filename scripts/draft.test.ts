@@ -64,6 +64,18 @@ describe('aliasesFor', () => {
       expect.arrayContaining(['proximal phalanx of great toe', 'proximal phalanx of hallux']),
     );
   });
+  it('adds common names for ossicles', () => {
+    expect(aliasesFor('Malleus')).toContain('hammer');
+    expect(aliasesFor('Incus')).toContain('anvil');
+    expect(aliasesFor('Stapes')).toContain('stirrup');
+  });
+  it('adds finger and little-toe common names for phalanges', () => {
+    expect(aliasesFor('Middle phalanx of second finger of hand')).toContain('middle phalanx of index finger');
+    expect(aliasesFor('Distal phalanx of fifth finger of hand')).toEqual(
+      expect.arrayContaining(['distal phalanx of little finger', 'distal phalanx of pinky']),
+    );
+    expect(aliasesFor('Proximal phalanx of fifth finger of foot')).toContain('proximal phalanx of little toe');
+  });
   it('adds numbered rib names', () => {
     expect(aliasesFor('Fifth rib')).toEqual(['rib 5']);
   });

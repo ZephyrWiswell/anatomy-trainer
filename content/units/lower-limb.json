@@ -416,7 +416,8 @@
       "side": "right",
       "aliases": [
         "distal phalanx of fifth toe",
-        "distal phalanx of fifth digit of foot"
+        "distal phalanx of fifth digit of foot",
+        "distal phalanx of little toe"
       ],
       "target": {
         "kind": "mesh",
@@ -429,7 +430,8 @@
       "side": "left",
       "aliases": [
         "distal phalanx of fifth toe",
-        "distal phalanx of fifth digit of foot"
+        "distal phalanx of fifth digit of foot",
+        "distal phalanx of little toe"
       ],
       "target": {
         "kind": "mesh",
@@ -548,7 +550,8 @@
       "side": "right",
       "aliases": [
         "middle phalanx of fifth toe",
-        "middle phalanx of fifth digit of foot"
+        "middle phalanx of fifth digit of foot",
+        "middle phalanx of little toe"
       ],
       "target": {
         "kind": "mesh",
@@ -561,7 +564,8 @@
       "side": "left",
       "aliases": [
         "middle phalanx of fifth toe",
-        "middle phalanx of fifth digit of foot"
+        "middle phalanx of fifth digit of foot",
+        "middle phalanx of little toe"
       ],
       "target": {
         "kind": "mesh",
@@ -652,7 +656,8 @@
       "side": "right",
       "aliases": [
         "proximal phalanx of fifth toe",
-        "proximal phalanx of fifth digit of foot"
+        "proximal phalanx of fifth digit of foot",
+        "proximal phalanx of little toe"
       ],
       "target": {
         "kind": "mesh",
@@ -665,7 +670,8 @@
       "side": "left",
       "aliases": [
         "proximal phalanx of fifth toe",
-        "proximal phalanx of fifth digit of foot"
+        "proximal phalanx of fifth digit of foot",
+        "proximal phalanx of little toe"
       ],
       "target": {
         "kind": "mesh",

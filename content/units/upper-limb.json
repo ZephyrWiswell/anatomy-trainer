@@ -436,7 +436,9 @@
       "side": "right",
       "aliases": [
         "distal phalanx of fifth finger",
-        "distal phalanx of fifth digit of hand"
+        "distal phalanx of fifth digit of hand",
+        "distal phalanx of little finger",
+        "distal phalanx of pinky"
       ],
       "target": {
         "kind": "mesh",
@@ -449,7 +451,9 @@
       "side": "left",
       "aliases": [
         "distal phalanx of fifth finger",
-        "distal phalanx of fifth digit of hand"
+        "distal phalanx of fifth digit of hand",
+        "distal phalanx of little finger",
+        "distal phalanx of pinky"
       ],
       "target": {
         "kind": "mesh",
@@ -490,7 +494,8 @@
       "side": "right",
       "aliases": [
         "distal phalanx of fourth finger",
-        "distal phalanx of fourth digit of hand"
+        "distal phalanx of fourth digit of hand",
+        "distal phalanx of ring finger"
       ],
       "target": {
         "kind": "mesh",
@@ -503,7 +508,8 @@
       "side": "left",
       "aliases": [
         "distal phalanx of fourth finger",
-        "distal phalanx of fourth digit of hand"
+        "distal phalanx of fourth digit of hand",
+        "distal phalanx of ring finger"
       ],
       "target": {
         "kind": "mesh",
@@ -516,7 +522,8 @@
       "side": "right",
       "aliases": [
         "distal phalanx of second finger",
-        "distal phalanx of second digit of hand"
+        "distal phalanx of second digit of hand",
+        "distal phalanx of index finger"
       ],
       "target": {
         "kind": "mesh",
@@ -529,7 +536,8 @@
       "side": "left",
       "aliases": [
         "distal phalanx of second finger",
-        "distal phalanx of second digit of hand"
+        "distal phalanx of second digit of hand",
+        "distal phalanx of index finger"
       ],
       "target": {
         "kind": "mesh",
@@ -542,7 +550,8 @@
       "side": "right",
       "aliases": [
         "distal phalanx of third finger",
-        "distal phalanx of third digit of hand"
+        "distal phalanx of third digit of hand",
+        "distal phalanx of middle finger"
       ],
       "target": {
         "kind": "mesh",
@@ -555,7 +564,8 @@
       "side": "left",
       "aliases": [
         "distal phalanx of third finger",
-        "distal phalanx of third digit of hand"
+        "distal phalanx of third digit of hand",
+        "distal phalanx of middle finger"
       ],
       "target": {
         "kind": "mesh",
@@ -568,7 +578,9 @@
       "side": "right",
       "aliases": [
         "middle phalanx of fifth finger",
-        "middle phalanx of fifth digit of hand"
+        "middle phalanx of fifth digit of hand",
+        "middle phalanx of little finger",
+        "middle phalanx of pinky"
       ],
       "target": {
         "kind": "mesh",
@@ -581,7 +593,9 @@
       "side": "left",
       "aliases": [
         "middle phalanx of fifth finger",
-        "middle phalanx of fifth digit of hand"
+        "middle phalanx of fifth digit of hand",
+        "middle phalanx of little finger",
+        "middle phalanx of pinky"
       ],
       "target": {
         "kind": "mesh",
@@ -594,7 +608,8 @@
       "side": "right",
       "aliases": [
         "middle phalanx of fourth finger",
-        "middle phalanx of fourth digit of hand"
+        "middle phalanx of fourth digit of hand",
+        "middle phalanx of ring finger"
       ],
       "target": {
         "kind": "mesh",
@@ -607,7 +622,8 @@
       "side": "left",
       "aliases": [
         "middle phalanx of fourth finger",
-        "middle phalanx of fourth digit of hand"
+        "middle phalanx of fourth digit of hand",
+        "middle phalanx of ring finger"
       ],
       "target": {
         "kind": "mesh",
@@ -620,7 +636,8 @@
       "side": "right",
       "aliases": [
         "middle phalanx of second finger",
-        "middle phalanx of second digit of hand"
+        "middle phalanx of second digit of hand",
+        "middle phalanx of index finger"
       ],
       "target": {
         "kind": "mesh",
@@ -633,7 +650,8 @@
       "side": "left",
       "aliases": [
         "middle phalanx of second finger",
-        "middle phalanx of second digit of hand"
+        "middle phalanx of second digit of hand",
+        "middle phalanx of index finger"
       ],
       "target": {
         "kind": "mesh",
@@ -646,7 +664,8 @@
       "side": "right",
       "aliases": [
         "middle phalanx of third finger",
-        "middle phalanx of third digit of hand"
+        "middle phalanx of third digit of hand",
+        "middle phalanx of middle finger"
       ],
       "target": {
         "kind": "mesh",
@@ -659,7 +678,8 @@
       "side": "left",
       "aliases": [
         "middle phalanx of third finger",
-        "middle phalanx of third digit of hand"
+        "middle phalanx of third digit of hand",
+        "middle phalanx of middle finger"
       ],
       "target": {
         "kind": "mesh",
@@ -672,7 +692,9 @@
       "side": "right",
       "aliases": [
         "proximal phalanx of fifth finger",
-        "proximal phalanx of fifth digit of hand"
+        "proximal phalanx of fifth digit of hand",
+        "proximal phalanx of little finger",
+        "proximal phalanx of pinky"
       ],
       "target": {
         "kind": "mesh",
@@ -685,7 +707,9 @@
       "side": "left",
       "aliases": [
         "proximal phalanx of fifth finger",
-        "proximal phalanx of fifth digit of hand"
+        "proximal phalanx of fifth digit of hand",
+        "proximal phalanx of little finger",
+        "proximal phalanx of pinky"
       ],
       "target": {
         "kind": "mesh",
@@ -726,7 +750,8 @@
       "side": "right",
       "aliases": [
         "proximal phalanx of fourth finger",
-        "proximal phalanx of fourth digit of hand"
+        "proximal phalanx of fourth digit of hand",
+        "proximal phalanx of ring finger"
       ],
       "target": {
         "kind": "mesh",
@@ -739,7 +764,8 @@
       "side": "left",
       "aliases": [
         "proximal phalanx of fourth finger",
-        "proximal phalanx of fourth digit of hand"
+        "proximal phalanx of fourth digit of hand",
+        "proximal phalanx of ring finger"
       ],
       "target": {
         "kind": "mesh",
@@ -752,7 +778,8 @@
       "side": "right",
       "aliases": [
         "proximal phalanx of second finger",
-        "proximal phalanx of second digit of hand"
+        "proximal phalanx of second digit of hand",
+        "proximal phalanx of index finger"
       ],
       "target": {
         "kind": "mesh",
@@ -765,7 +792,8 @@
       "side": "left",
       "aliases": [
         "proximal phalanx of second finger",
-        "proximal phalanx of second digit of hand"
+        "proximal phalanx of second digit of hand",
+        "proximal phalanx of index finger"
       ],
       "target": {
         "kind": "mesh",
@@ -778,7 +806,8 @@
       "side": "right",
       "aliases": [
         "proximal phalanx of third finger",
-        "proximal phalanx of third digit of hand"
+        "proximal phalanx of third digit of hand",
+        "proximal phalanx of middle finger"
       ],
       "target": {
         "kind": "mesh",
@@ -791,7 +820,8 @@
       "side": "left",
       "aliases": [
         "proximal phalanx of third finger",
-        "proximal phalanx of third digit of hand"
+        "proximal phalanx of third digit of hand",
+        "proximal phalanx of middle finger"
       ],
       "target": {
         "kind": "mesh",
