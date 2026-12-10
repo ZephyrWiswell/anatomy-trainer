@@ -1,0 +1,69 @@
+import * as THREE from 'three';
+
+const BONE_COLOR = 0xe9dfc9;
+const HIGHLIGHT_COLOR = 0xff8a3d;
+const GLOW_COLOR = 0xff5a36;
+const FADED_OPACITY = 0.12;
+
+export type Look = 'normal' | 'faded' | 'highlight';
+
+interface GlowUniforms {
+  uGlowCenter: { value: THREE.Vector3 };
+  uGlowRadius: { value: number };
+  uGlowColor: { value: THREE.Color };
+}
+
+export type BoneMaterial = THREE.MeshStandardMaterial & { userData: { glow: GlowUniforms } };
+export type BoneMesh = THREE.Mesh<THREE.BufferGeometry, BoneMaterial>;
+
+/** Standard bone material with an optional spherical "landmark glow" in world space. */
+export function createBoneMaterial(): BoneMaterial {
+  const material = new THREE.MeshStandardMaterial({ color: BONE_COLOR, roughness: 0.75, metalness: 0 }) as BoneMaterial;
+  const glow: GlowUniforms = {
+    uGlowCenter: { value: new THREE.Vector3() },
+    uGlowRadius: { value: 0 },
+    uGlowColor: { value: new THREE.Color(GLOW_COLOR) },
+  };
+  material.userData.glow = glow;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, glow);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vGlowWorld;')
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvGlowWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nvarying vec3 vGlowWorld;\nuniform vec3 uGlowCenter;\nuniform float uGlowRadius;\nuniform vec3 uGlowColor;',
+      )
+      .replace(
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>
+        if (uGlowRadius > 0.0) {
+          float glowAmount = 1.0 - smoothstep(uGlowRadius * 0.8, uGlowRadius, distance(vGlowWorld, uGlowCenter));
+          diffuseColor.rgb = mix(diffuseColor.rgb, uGlowColor, glowAmount * 0.85);
+          totalEmissiveRadiance += uGlowColor * glowAmount * 0.35;
+        }`,
+      );
+  };
+  return material;
+}
+
+export function setLook(material: BoneMaterial, look: Look): void {
+  const faded = look === 'faded';
+  if (material.transparent !== faded) {
+    material.transparent = faded;
+    material.needsUpdate = true;
+  }
+  material.opacity = faded ? FADED_OPACITY : 1;
+  material.depthWrite = !faded;
+  material.emissive.set(look === 'highlight' ? HIGHLIGHT_COLOR : 0x000000);
+  material.emissiveIntensity = look === 'highlight' ? 0.6 : 0;
+}
+
+export function setGlow(material: BoneMaterial, center: THREE.Vector3 | null, radius: number): void {
+  material.userData.glow.uGlowRadius.value = center ? radius : 0;
+  if (center) material.userData.glow.uGlowCenter.value.copy(center);
+}
