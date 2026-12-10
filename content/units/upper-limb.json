@@ -1,0 +1,832 @@
+{
+  "id": "upper-limb",
+  "title": "Pectoral Girdle & Upper Limb",
+  "order": 3,
+  "model": "skeletal",
+  "items": [
+    {
+      "id": "capitate-bone-r",
+      "answer": "Right capitate bone",
+      "side": "right",
+      "aliases": [
+        "capitate"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Capitate bone.r"
+      }
+    },
+    {
+      "id": "capitate-bone-l",
+      "answer": "Left capitate bone",
+      "side": "left",
+      "aliases": [
+        "capitate"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Capitate bone.l"
+      }
+    },
+    {
+      "id": "clavicle-r",
+      "answer": "Right clavicle",
+      "side": "right",
+      "aliases": [
+        "collarbone"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Clavicle.r"
+      }
+    },
+    {
+      "id": "clavicle-l",
+      "answer": "Left clavicle",
+      "side": "left",
+      "aliases": [
+        "collarbone"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Clavicle.l"
+      }
+    },
+    {
+      "id": "fifth-metacarpal-bone-r",
+      "answer": "Right fifth metacarpal bone",
+      "side": "right",
+      "aliases": [
+        "fifth metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fifth metacarpal bone.r"
+      }
+    },
+    {
+      "id": "fifth-metacarpal-bone-l",
+      "answer": "Left fifth metacarpal bone",
+      "side": "left",
+      "aliases": [
+        "fifth metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fifth metacarpal bone.l"
+      }
+    },
+    {
+      "id": "first-metacarpal-bone-r",
+      "answer": "Right first metacarpal bone",
+      "side": "right",
+      "aliases": [
+        "first metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "First metacarpal bone.r"
+      }
+    },
+    {
+      "id": "first-metacarpal-bone-l",
+      "answer": "Left first metacarpal bone",
+      "side": "left",
+      "aliases": [
+        "first metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "First metacarpal bone.l"
+      }
+    },
+    {
+      "id": "fourth-metacarpal-bone-r",
+      "answer": "Right fourth metacarpal bone",
+      "side": "right",
+      "aliases": [
+        "fourth metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fourth metacarpal bone.r"
+      }
+    },
+    {
+      "id": "fourth-metacarpal-bone-l",
+      "answer": "Left fourth metacarpal bone",
+      "side": "left",
+      "aliases": [
+        "fourth metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fourth metacarpal bone.l"
+      }
+    },
+    {
+      "id": "hamate-bone-r",
+      "answer": "Right hamate bone",
+      "side": "right",
+      "aliases": [
+        "unciform",
+        "hamate"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hamate bone.r"
+      }
+    },
+    {
+      "id": "hamate-bone-l",
+      "answer": "Left hamate bone",
+      "side": "left",
+      "aliases": [
+        "unciform",
+        "hamate"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hamate bone.l"
+      }
+    },
+    {
+      "id": "humerus-r",
+      "answer": "Right humerus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Humerus.r"
+      }
+    },
+    {
+      "id": "humerus-l",
+      "answer": "Left humerus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Humerus.l"
+      }
+    },
+    {
+      "id": "lunate-bone-r",
+      "answer": "Right lunate bone",
+      "side": "right",
+      "aliases": [
+        "lunate"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lunate bone.r"
+      }
+    },
+    {
+      "id": "lunate-bone-l",
+      "answer": "Left lunate bone",
+      "side": "left",
+      "aliases": [
+        "lunate"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lunate bone.l"
+      }
+    },
+    {
+      "id": "pisiform-bone-r",
+      "answer": "Right pisiform bone",
+      "side": "right",
+      "aliases": [
+        "pisiform"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pisiform bone.r"
+      }
+    },
+    {
+      "id": "pisiform-bone-l",
+      "answer": "Left pisiform bone",
+      "side": "left",
+      "aliases": [
+        "pisiform"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pisiform bone.l"
+      }
+    },
+    {
+      "id": "radius-r",
+      "answer": "Right radius",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radius.r"
+      }
+    },
+    {
+      "id": "radius-l",
+      "answer": "Left radius",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Radius.l"
+      }
+    },
+    {
+      "id": "scaphoid-bone-r",
+      "answer": "Right scaphoid bone",
+      "side": "right",
+      "aliases": [
+        "scaphoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scaphoid bone.r"
+      }
+    },
+    {
+      "id": "scaphoid-bone-l",
+      "answer": "Left scaphoid bone",
+      "side": "left",
+      "aliases": [
+        "scaphoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scaphoid bone.l"
+      }
+    },
+    {
+      "id": "scapula-r",
+      "answer": "Right scapula",
+      "side": "right",
+      "aliases": [
+        "shoulder blade"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scapula.r"
+      }
+    },
+    {
+      "id": "scapula-l",
+      "answer": "Left scapula",
+      "side": "left",
+      "aliases": [
+        "shoulder blade"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scapula.l"
+      }
+    },
+    {
+      "id": "second-metacarpal-bone-r",
+      "answer": "Right second metacarpal bone",
+      "side": "right",
+      "aliases": [
+        "second metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Second metacarpal bone.r"
+      }
+    },
+    {
+      "id": "second-metacarpal-bone-l",
+      "answer": "Left second metacarpal bone",
+      "side": "left",
+      "aliases": [
+        "second metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Second metacarpal bone.l"
+      }
+    },
+    {
+      "id": "third-metacarpal-bone-r",
+      "answer": "Right third metacarpal bone",
+      "side": "right",
+      "aliases": [
+        "third metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Third metacarpal bone.r"
+      }
+    },
+    {
+      "id": "third-metacarpal-bone-l",
+      "answer": "Left third metacarpal bone",
+      "side": "left",
+      "aliases": [
+        "third metacarpal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Third metacarpal bone.l"
+      }
+    },
+    {
+      "id": "trapezium-bone-r",
+      "answer": "Right trapezium bone",
+      "side": "right",
+      "aliases": [
+        "greater multangular",
+        "trapezium"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Trapezium bone.r"
+      }
+    },
+    {
+      "id": "trapezium-bone-l",
+      "answer": "Left trapezium bone",
+      "side": "left",
+      "aliases": [
+        "greater multangular",
+        "trapezium"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Trapezium bone.l"
+      }
+    },
+    {
+      "id": "trapezoid-bone-r",
+      "answer": "Right trapezoid bone",
+      "side": "right",
+      "aliases": [
+        "lesser multangular",
+        "trapezoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Trapezoid bone.r"
+      }
+    },
+    {
+      "id": "trapezoid-bone-l",
+      "answer": "Left trapezoid bone",
+      "side": "left",
+      "aliases": [
+        "lesser multangular",
+        "trapezoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Trapezoid bone.l"
+      }
+    },
+    {
+      "id": "triquetrum-bone-r",
+      "answer": "Right triquetrum bone",
+      "side": "right",
+      "aliases": [
+        "triquetrum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Triquetrum bone.r"
+      }
+    },
+    {
+      "id": "triquetrum-bone-l",
+      "answer": "Left triquetrum bone",
+      "side": "left",
+      "aliases": [
+        "triquetrum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Triquetrum bone.l"
+      }
+    },
+    {
+      "id": "ulna-r",
+      "answer": "Right ulna",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ulna.r"
+      }
+    },
+    {
+      "id": "ulna-l",
+      "answer": "Left ulna",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ulna.l"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-fifth-finger-of-hand-r",
+      "answer": "Right distal phalanx of fifth finger of hand",
+      "side": "right",
+      "aliases": [
+        "distal phalanx of fifth finger",
+        "distal phalanx of fifth digit of hand",
+        "distal phalanx of little finger",
+        "distal phalanx of pinky"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of fifth finger of hand.r"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-fifth-finger-of-hand-l",
+      "answer": "Left distal phalanx of fifth finger of hand",
+      "side": "left",
+      "aliases": [
+        "distal phalanx of fifth finger",
+        "distal phalanx of fifth digit of hand",
+        "distal phalanx of little finger",
+        "distal phalanx of pinky"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of fifth finger of hand.l"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-first-finger-of-hand-r",
+      "answer": "Right distal phalanx of first finger of hand",
+      "side": "right",
+      "aliases": [
+        "distal phalanx of thumb",
+        "distal phalanx of first digit of hand",
+        "distal phalanx of pollex"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of first finger of hand.r"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-first-finger-of-hand-l",
+      "answer": "Left distal phalanx of first finger of hand",
+      "side": "left",
+      "aliases": [
+        "distal phalanx of thumb",
+        "distal phalanx of first digit of hand",
+        "distal phalanx of pollex"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of first finger of hand.l"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-fourth-finger-of-hand-r",
+      "answer": "Right distal phalanx of fourth finger of hand",
+      "side": "right",
+      "aliases": [
+        "distal phalanx of fourth finger",
+        "distal phalanx of fourth digit of hand",
+        "distal phalanx of ring finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of fourth finger of hand.r"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-fourth-finger-of-hand-l",
+      "answer": "Left distal phalanx of fourth finger of hand",
+      "side": "left",
+      "aliases": [
+        "distal phalanx of fourth finger",
+        "distal phalanx of fourth digit of hand",
+        "distal phalanx of ring finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of fourth finger of hand.l"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-second-finger-of-hand-r",
+      "answer": "Right distal phalanx of second finger of hand",
+      "side": "right",
+      "aliases": [
+        "distal phalanx of second finger",
+        "distal phalanx of second digit of hand",
+        "distal phalanx of index finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of second finger of hand.r"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-second-finger-of-hand-l",
+      "answer": "Left distal phalanx of second finger of hand",
+      "side": "left",
+      "aliases": [
+        "distal phalanx of second finger",
+        "distal phalanx of second digit of hand",
+        "distal phalanx of index finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of second finger of hand.l"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-third-finger-of-hand-r",
+      "answer": "Right distal phalanx of third finger of hand",
+      "side": "right",
+      "aliases": [
+        "distal phalanx of third finger",
+        "distal phalanx of third digit of hand",
+        "distal phalanx of middle finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of third finger of hand.r"
+      }
+    },
+    {
+      "id": "distal-phalanx-of-third-finger-of-hand-l",
+      "answer": "Left distal phalanx of third finger of hand",
+      "side": "left",
+      "aliases": [
+        "distal phalanx of third finger",
+        "distal phalanx of third digit of hand",
+        "distal phalanx of middle finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Distal phalanx of third finger of hand.l"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-fifth-finger-of-hand-r",
+      "answer": "Right middle phalanx of fifth finger of hand",
+      "side": "right",
+      "aliases": [
+        "middle phalanx of fifth finger",
+        "middle phalanx of fifth digit of hand",
+        "middle phalanx of little finger",
+        "middle phalanx of pinky"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of fifth finger of hand.r"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-fifth-finger-of-hand-l",
+      "answer": "Left middle phalanx of fifth finger of hand",
+      "side": "left",
+      "aliases": [
+        "middle phalanx of fifth finger",
+        "middle phalanx of fifth digit of hand",
+        "middle phalanx of little finger",
+        "middle phalanx of pinky"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of fifth finger of hand.l"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-fourth-finger-of-hand-r",
+      "answer": "Right middle phalanx of fourth finger of hand",
+      "side": "right",
+      "aliases": [
+        "middle phalanx of fourth finger",
+        "middle phalanx of fourth digit of hand",
+        "middle phalanx of ring finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of fourth finger of hand.r"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-fourth-finger-of-hand-l",
+      "answer": "Left middle phalanx of fourth finger of hand",
+      "side": "left",
+      "aliases": [
+        "middle phalanx of fourth finger",
+        "middle phalanx of fourth digit of hand",
+        "middle phalanx of ring finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of fourth finger of hand.l"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-second-finger-of-hand-r",
+      "answer": "Right middle phalanx of second finger of hand",
+      "side": "right",
+      "aliases": [
+        "middle phalanx of second finger",
+        "middle phalanx of second digit of hand",
+        "middle phalanx of index finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of second finger of hand.r"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-second-finger-of-hand-l",
+      "answer": "Left middle phalanx of second finger of hand",
+      "side": "left",
+      "aliases": [
+        "middle phalanx of second finger",
+        "middle phalanx of second digit of hand",
+        "middle phalanx of index finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of second finger of hand.l"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-third-finger-of-hand-r",
+      "answer": "Right middle phalanx of third finger of hand",
+      "side": "right",
+      "aliases": [
+        "middle phalanx of third finger",
+        "middle phalanx of third digit of hand",
+        "middle phalanx of middle finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of third finger of hand.r"
+      }
+    },
+    {
+      "id": "middle-phalanx-of-third-finger-of-hand-l",
+      "answer": "Left middle phalanx of third finger of hand",
+      "side": "left",
+      "aliases": [
+        "middle phalanx of third finger",
+        "middle phalanx of third digit of hand",
+        "middle phalanx of middle finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle phalanx of third finger of hand.l"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-fifth-finger-of-hand-r",
+      "answer": "Right proximal phalanx of fifth finger of hand",
+      "side": "right",
+      "aliases": [
+        "proximal phalanx of fifth finger",
+        "proximal phalanx of fifth digit of hand",
+        "proximal phalanx of little finger",
+        "proximal phalanx of pinky"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of fifth finger of hand.r"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-fifth-finger-of-hand-l",
+      "answer": "Left proximal phalanx of fifth finger of hand",
+      "side": "left",
+      "aliases": [
+        "proximal phalanx of fifth finger",
+        "proximal phalanx of fifth digit of hand",
+        "proximal phalanx of little finger",
+        "proximal phalanx of pinky"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of fifth finger of hand.l"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-first-finger-of-hand-r",
+      "answer": "Right proximal phalanx of first finger of hand",
+      "side": "right",
+      "aliases": [
+        "proximal phalanx of thumb",
+        "proximal phalanx of first digit of hand",
+        "proximal phalanx of pollex"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of first finger of hand.r"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-first-finger-of-hand-l",
+      "answer": "Left proximal phalanx of first finger of hand",
+      "side": "left",
+      "aliases": [
+        "proximal phalanx of thumb",
+        "proximal phalanx of first digit of hand",
+        "proximal phalanx of pollex"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of first finger of hand.l"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-fourth-finger-of-hand-r",
+      "answer": "Right proximal phalanx of fourth finger of hand",
+      "side": "right",
+      "aliases": [
+        "proximal phalanx of fourth finger",
+        "proximal phalanx of fourth digit of hand",
+        "proximal phalanx of ring finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of fourth finger of hand.r"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-fourth-finger-of-hand-l",
+      "answer": "Left proximal phalanx of fourth finger of hand",
+      "side": "left",
+      "aliases": [
+        "proximal phalanx of fourth finger",
+        "proximal phalanx of fourth digit of hand",
+        "proximal phalanx of ring finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of fourth finger of hand.l"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-second-finger-of-hand-r",
+      "answer": "Right proximal phalanx of second finger of hand",
+      "side": "right",
+      "aliases": [
+        "proximal phalanx of second finger",
+        "proximal phalanx of second digit of hand",
+        "proximal phalanx of index finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of second finger of hand.r"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-second-finger-of-hand-l",
+      "answer": "Left proximal phalanx of second finger of hand",
+      "side": "left",
+      "aliases": [
+        "proximal phalanx of second finger",
+        "proximal phalanx of second digit of hand",
+        "proximal phalanx of index finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of second finger of hand.l"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-third-finger-of-hand-r",
+      "answer": "Right proximal phalanx of third finger of hand",
+      "side": "right",
+      "aliases": [
+        "proximal phalanx of third finger",
+        "proximal phalanx of third digit of hand",
+        "proximal phalanx of middle finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of third finger of hand.r"
+      }
+    },
+    {
+      "id": "proximal-phalanx-of-third-finger-of-hand-l",
+      "answer": "Left proximal phalanx of third finger of hand",
+      "side": "left",
+      "aliases": [
+        "proximal phalanx of third finger",
+        "proximal phalanx of third digit of hand",
+        "proximal phalanx of middle finger"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Proximal phalanx of third finger of hand.l"
+      }
+    }
+  ]
+}

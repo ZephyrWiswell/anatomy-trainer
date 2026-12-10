@@ -67,8 +67,9 @@ About screen.
 - Compare the rest of the answer, with side words removed, against the item's base
   name and each alias:
   - Exact match: **correct**.
-  - Lenient mode and Damerau-Levenshtein distance ≤ `max(1, floor(len / 6))`:
-    **close**.
+  - Lenient mode, Damerau-Levenshtein distance ≤ `max(1, floor(len / 6))`, the
+    candidate is at least 3 characters, and every digit-bearing token (`5th`, `c3`)
+    matches exactly: **close**. A wrong number is never close.
   - Anything else: **wrong**.
 
 ## Architecture

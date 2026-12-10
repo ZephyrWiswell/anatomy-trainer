@@ -1,0 +1,309 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { Target } from '../content/types.ts';
+import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
+
+const FLY_MS = 800;
+const FRONT = new THREE.Vector3(0, 0.15, 1).normalize();
+const IN_PLACE_CONTEXT = 4; // in-place view shows this many target radii around the target
+const IN_PLACE_MIN_FRACTION = 0.3; // ...but at least this fraction of the whole model
+
+type LandmarkTarget = Extract<Target, { kind: 'landmark' }>;
+
+export interface Pick {
+  node: string;
+  point: [number, number, number];
+}
+
+interface Flight {
+  fromPos: THREE.Vector3;
+  toPos: THREE.Vector3;
+  fromTarget: THREE.Vector3;
+  toTarget: THREE.Vector3;
+  start: number;
+  distance: number;
+  done: () => void;
+}
+
+function nodeName(obj: THREE.Object3D): string | undefined {
+  const name: unknown = obj.userData.za_name;
+  return typeof name === 'string' ? name : undefined;
+}
+
+function prepare(root: THREE.Object3D): THREE.Object3D {
+  root.traverse((obj) => {
+    if ((obj as THREE.Mesh).isMesh) (obj as THREE.Mesh).material = createBoneMaterial();
+  });
+  root.updateMatrixWorld(true);
+  return root;
+}
+
+/** Meshes that belong to `root` itself, not to descendant nodes with their own names. */
+function ownMeshes(root: THREE.Object3D): BoneMesh[] {
+  const out: BoneMesh[] = [];
+  const visit = (obj: THREE.Object3D, isRoot: boolean) => {
+    const name = nodeName(obj);
+    if (!isRoot && name !== undefined && name !== nodeName(root)) return;
+    if ((obj as THREE.Mesh).isMesh) out.push(obj as BoneMesh);
+    for (const child of obj.children) visit(child, false);
+  };
+  visit(root, true);
+  return out;
+}
+
+export class Viewer {
+  private readonly renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  private readonly controls: OrbitControls;
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly loader: GLTFLoader;
+  private readonly models = new Map<string, Promise<THREE.Object3D>>();
+  private current: { name: string; root: THREE.Object3D } | null = null;
+  private nodes = new Map<string, THREE.Object3D>();
+  private meshes = new Map<string, BoneMesh[]>();
+  private glowNode: string | null = null;
+  private flight: Flight | null = null;
+  private observer: ResizeObserver | null = null;
+  private raf = 0;
+
+  constructor() {
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f72, 1.6));
+    const key = new THREE.DirectionalLight(0xffffff, 1.4);
+    key.position.set(1, 1.5, 2);
+    this.camera.add(key);
+    this.scene.add(this.camera);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true;
+    this.controls.enablePan = false;
+    this.controls.autoRotateSpeed = 1.5;
+    this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/draco/'));
+  }
+
+  get canvas(): HTMLCanvasElement {
+    return this.renderer.domElement;
+  }
+
+  mount(container: HTMLElement): void {
+    container.append(this.renderer.domElement);
+    this.observer = new ResizeObserver(() => this.resize(container));
+    this.observer.observe(container);
+    this.resize(container);
+    const tick = (now: number) => {
+      this.raf = requestAnimationFrame(tick);
+      this.step(now);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+
+  unmount(): void {
+    cancelAnimationFrame(this.raf);
+    this.observer?.disconnect();
+    this.observer = null;
+    this.renderer.domElement.remove();
+    this.finishFlight();
+  }
+
+  async loadModel(name: string): Promise<void> {
+    if (this.current?.name === name) return;
+    let pending = this.models.get(name);
+    if (!pending) {
+      pending = this.loader
+        .loadAsync(`/models/${name}.glb`)
+        .then((gltf) => prepare(gltf.scene))
+        .catch((err) => {
+          this.models.delete(name);
+          throw err;
+        });
+      this.models.set(name, pending);
+    }
+    const root = await pending;
+    this.applyGlow(null);
+    if (this.current) this.scene.remove(this.current.root);
+    this.scene.add(root);
+    this.current = { name, root };
+    this.nodes = new Map();
+    root.traverse((obj) => {
+      const n = nodeName(obj);
+      if (n !== undefined && !this.nodes.has(n)) this.nodes.set(n, obj);
+    });
+    this.meshes = new Map([...this.nodes].map(([n, obj]): [string, BoneMesh[]] => [n, ownMeshes(obj)]));
+    this.glowNode = null;
+  }
+
+  hasNode(name: string): boolean {
+    return (this.meshes.get(name)?.length ?? 0) > 0;
+  }
+
+  showInPlace(target: Target): void {
+    this.applyGlow(null);
+    for (const [name, meshes] of this.meshes) {
+      for (const mesh of meshes) {
+        mesh.visible = true;
+        setLook(mesh.material, name === target.node ? 'highlight' : 'faded');
+      }
+    }
+    this.controls.autoRotate = false;
+    const focus = this.sphereOf([target.node]);
+    const whole = this.sphereOf([...this.meshes.keys()]);
+    const radius = Math.max(focus.radius * IN_PLACE_CONTEXT, whole.radius * IN_PLACE_MIN_FRACTION);
+    this.jumpTo(focus.center, radius);
+  }
+
+  isolate(target: Target): Promise<void> {
+    for (const [name, meshes] of this.meshes) {
+      for (const mesh of meshes) {
+        mesh.visible = name === target.node;
+        setLook(mesh.material, 'normal');
+      }
+    }
+    this.applyGlow(target.kind === 'landmark' ? target : null);
+    this.controls.autoRotate = true;
+    const sphere = this.sphereOf([target.node]);
+    return this.flyTo(sphere.center, sphere.radius);
+  }
+
+  previewLandmark(node: string, point: [number, number, number] | null, radius: number): void {
+    this.applyGlow(point ? { kind: 'landmark', node, point, radius } : null);
+  }
+
+  stopRotation(): void {
+    this.controls.autoRotate = false;
+  }
+
+  nodeLocalRadius(name: string): number {
+    const node = this.nodes.get(name);
+    if (!node) return 0;
+    return this.sphereOf([name]).radius / node.matrixWorld.getMaxScaleOnAxis();
+  }
+
+  pick(clientX: number, clientY: number): Pick | null {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const visible = [...this.meshes.values()].flat().filter((m) => m.visible);
+    const hit = this.raycaster.intersectObjects(visible, false)[0];
+    if (!hit) return null;
+    const name = this.ownerOf(hit.object);
+    if (!name) return null;
+    const local = this.nodes.get(name)!.worldToLocal(hit.point.clone());
+    return { node: name, point: [local.x, local.y, local.z] };
+  }
+
+  private ownerOf(obj: THREE.Object3D | null): string | null {
+    for (let o = obj; o; o = o.parent) {
+      const name = nodeName(o);
+      if (name !== undefined && this.nodes.get(name) === o) return name;
+    }
+    return null;
+  }
+
+  private applyGlow(target: LandmarkTarget | null): void {
+    if (this.glowNode) for (const m of this.meshes.get(this.glowNode) ?? []) setGlow(m.material, null, 0);
+    this.glowNode = null;
+    if (!target) return;
+    const node = this.nodes.get(target.node);
+    if (!node) return;
+    const center = node.localToWorld(new THREE.Vector3(...target.point));
+    const radius = target.radius * node.matrixWorld.getMaxScaleOnAxis();
+    for (const m of this.meshes.get(target.node) ?? []) setGlow(m.material, center, radius);
+    this.glowNode = target.node;
+  }
+
+  private sphereOf(names: string[]): THREE.Sphere {
+    const box = new THREE.Box3();
+    for (const name of names) {
+      for (const mesh of this.meshes.get(name) ?? []) {
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+        box.union(mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld));
+      }
+    }
+    return box.getBoundingSphere(new THREE.Sphere());
+  }
+
+  private distanceFor(radius: number): number {
+    const vfov = THREE.MathUtils.degToRad(this.camera.fov);
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * this.camera.aspect);
+    return (radius * 1.1) / Math.sin(Math.min(vfov, hfov) / 2);
+  }
+
+  private setClipping(distance: number): void {
+    this.camera.near = distance / 100;
+    this.camera.far = distance * 100;
+    this.camera.updateProjectionMatrix();
+  }
+
+  private setZoomLimits(distance: number): void {
+    this.controls.minDistance = distance * 0.25;
+    this.controls.maxDistance = distance * 4;
+  }
+
+  private jumpTo(center: THREE.Vector3, radius: number): void {
+    this.finishFlight();
+    const distance = this.distanceFor(radius);
+    this.controls.target.copy(center);
+    this.camera.position.copy(center).addScaledVector(FRONT, distance);
+    this.setClipping(distance);
+    this.setZoomLimits(distance);
+    this.controls.update();
+  }
+
+  private flyTo(center: THREE.Vector3, radius: number): Promise<void> {
+    this.finishFlight();
+    const direction = this.camera.position.clone().sub(this.controls.target).normalize();
+    if (direction.lengthSq() === 0) direction.copy(FRONT);
+    const distance = this.distanceFor(radius);
+    this.setClipping(Math.max(distance, this.camera.position.distanceTo(this.controls.target)));
+    return new Promise((resolve) => {
+      this.flight = {
+        fromPos: this.camera.position.clone(),
+        toPos: center.clone().addScaledVector(direction, distance),
+        fromTarget: this.controls.target.clone(),
+        toTarget: center.clone(),
+        start: performance.now(),
+        distance,
+        done: resolve,
+      };
+    });
+  }
+
+  private finishFlight(): void {
+    const flight = this.flight;
+    this.flight = null;
+    flight?.done();
+  }
+
+  private step(now: number): void {
+    const f = this.flight;
+    if (f) {
+      const t = Math.min(1, Math.max(0, (now - f.start) / FLY_MS));
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      this.camera.position.lerpVectors(f.fromPos, f.toPos, eased);
+      this.controls.target.lerpVectors(f.fromTarget, f.toTarget, eased);
+      this.camera.lookAt(this.controls.target);
+      if (t === 1) {
+        this.setClipping(f.distance);
+        this.setZoomLimits(f.distance);
+        this.finishFlight();
+      }
+    } else {
+      this.controls.update();
+    }
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  private resize(container: HTMLElement): void {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    if (!width || !height) return;
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+  }
+}

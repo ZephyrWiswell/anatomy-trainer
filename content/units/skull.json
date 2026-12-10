@@ -1,0 +1,346 @@
+{
+  "id": "skull",
+  "title": "Skull, Ossicles & Hyoid",
+  "order": 1,
+  "model": "skeletal",
+  "items": [
+    {
+      "id": "ethmoid-bone",
+      "answer": "Ethmoid bone",
+      "aliases": [
+        "ethmoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ethmoid bone"
+      }
+    },
+    {
+      "id": "frontal-bone",
+      "answer": "Frontal bone",
+      "aliases": [
+        "frontal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Frontal bone"
+      }
+    },
+    {
+      "id": "hyoid-bone",
+      "answer": "Hyoid bone",
+      "aliases": [
+        "hyoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hyoid bone"
+      }
+    },
+    {
+      "id": "incus-r",
+      "answer": "Right incus",
+      "side": "right",
+      "aliases": [
+        "anvil"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Incus.r"
+      }
+    },
+    {
+      "id": "incus-l",
+      "answer": "Left incus",
+      "side": "left",
+      "aliases": [
+        "anvil"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Incus.l"
+      }
+    },
+    {
+      "id": "inferior-nasal-concha-bone-r",
+      "answer": "Right inferior nasal concha bone",
+      "side": "right",
+      "aliases": [
+        "inferior turbinate",
+        "inferior nasal concha"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior nasal concha bone.r"
+      }
+    },
+    {
+      "id": "inferior-nasal-concha-bone-l",
+      "answer": "Left inferior nasal concha bone",
+      "side": "left",
+      "aliases": [
+        "inferior turbinate",
+        "inferior nasal concha"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior nasal concha bone.l"
+      }
+    },
+    {
+      "id": "lacrimal-bone-r",
+      "answer": "Right lacrimal bone",
+      "side": "right",
+      "aliases": [
+        "lacrimal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal bone.r"
+      }
+    },
+    {
+      "id": "lacrimal-bone-l",
+      "answer": "Left lacrimal bone",
+      "side": "left",
+      "aliases": [
+        "lacrimal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal bone.l"
+      }
+    },
+    {
+      "id": "malleus-r",
+      "answer": "Right malleus",
+      "side": "right",
+      "aliases": [
+        "hammer"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Malleus.r"
+      }
+    },
+    {
+      "id": "malleus-l",
+      "answer": "Left malleus",
+      "side": "left",
+      "aliases": [
+        "hammer"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Malleus.l"
+      }
+    },
+    {
+      "id": "mandible",
+      "answer": "Mandible",
+      "aliases": [
+        "jaw bone",
+        "lower jaw"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Mandible"
+      }
+    },
+    {
+      "id": "maxilla-r",
+      "answer": "Right maxilla",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Maxilla.r"
+      }
+    },
+    {
+      "id": "maxilla-l",
+      "answer": "Left maxilla",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Maxilla.l"
+      }
+    },
+    {
+      "id": "nasal-bone-r",
+      "answer": "Right nasal bone",
+      "side": "right",
+      "aliases": [
+        "nasal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasal bone.r"
+      }
+    },
+    {
+      "id": "nasal-bone-l",
+      "answer": "Left nasal bone",
+      "side": "left",
+      "aliases": [
+        "nasal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasal bone.l"
+      }
+    },
+    {
+      "id": "occipital-bone",
+      "answer": "Occipital bone",
+      "aliases": [
+        "occipital"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Occipital bone"
+      }
+    },
+    {
+      "id": "palatine-bone-r",
+      "answer": "Right palatine bone",
+      "side": "right",
+      "aliases": [
+        "palatine"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Palatine bone.r"
+      }
+    },
+    {
+      "id": "palatine-bone-l",
+      "answer": "Left palatine bone",
+      "side": "left",
+      "aliases": [
+        "palatine"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Palatine bone.l"
+      }
+    },
+    {
+      "id": "parietal-bone-r",
+      "answer": "Right parietal bone",
+      "side": "right",
+      "aliases": [
+        "parietal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Parietal bone.r"
+      }
+    },
+    {
+      "id": "parietal-bone-l",
+      "answer": "Left parietal bone",
+      "side": "left",
+      "aliases": [
+        "parietal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Parietal bone.l"
+      }
+    },
+    {
+      "id": "sphenoid-bone",
+      "answer": "Sphenoid bone",
+      "aliases": [
+        "sphenoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sphenoid bone"
+      }
+    },
+    {
+      "id": "stapes-r",
+      "answer": "Right stapes",
+      "side": "right",
+      "aliases": [
+        "stirrup"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Stapes.r"
+      }
+    },
+    {
+      "id": "stapes-l",
+      "answer": "Left stapes",
+      "side": "left",
+      "aliases": [
+        "stirrup"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Stapes.l"
+      }
+    },
+    {
+      "id": "temporal-bone-r",
+      "answer": "Right temporal bone",
+      "side": "right",
+      "aliases": [
+        "temporal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Temporal bone.r"
+      }
+    },
+    {
+      "id": "temporal-bone-l",
+      "answer": "Left temporal bone",
+      "side": "left",
+      "aliases": [
+        "temporal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Temporal bone.l"
+      }
+    },
+    {
+      "id": "vomer",
+      "answer": "Vomer",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Vomer"
+      }
+    },
+    {
+      "id": "zygomatic-bone-r",
+      "answer": "Right zygomatic bone",
+      "side": "right",
+      "aliases": [
+        "zygomatic"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zygomatic bone.r"
+      }
+    },
+    {
+      "id": "zygomatic-bone-l",
+      "answer": "Left zygomatic bone",
+      "side": "left",
+      "aliases": [
+        "zygomatic"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zygomatic bone.l"
+      }
+    }
+  ]
+}

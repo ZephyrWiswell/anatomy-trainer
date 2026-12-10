@@ -1,0 +1,236 @@
+import type { Item } from '../content/types.ts';
+import { maskHint } from '../quiz/hint.ts';
+import { checkAnswer, type Mode, type Verdict } from '../quiz/match.ts';
+import { buildQueue, Session } from '../quiz/session.ts';
+import { gradeFor, newCard, review } from '../srs/scheduler.ts';
+import type { ItemProgress, Settings } from '../storage/store.ts';
+import type { App, Cleanup } from './app.ts';
+import { dayKey, h, sleep } from './dom.ts';
+import type { Viewer } from '../viewer/viewer.ts';
+
+const IN_PLACE_MS = 1500;
+const CORRECT_PAUSE_MS = 900;
+const CLOSE_PAUSE_MS = 2200;
+const RETYPE_PAUSE_MS = 500;
+
+type Phase = 'loading' | 'answer' | 'feedback' | 'retype' | 'done';
+
+export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
+  const maybeViewer = app.viewer;
+  if (!maybeViewer) {
+    queueMicrotask(() => app.go({ name: 'home' }));
+    return () => {};
+  }
+  const viewer: Viewer = maybeViewer;
+  let alive = true;
+  let pending: ReturnType<typeof setTimeout> | undefined;
+  let session = new Session([]);
+  let progress = new Map<string, ItemProgress>();
+  let settings: Settings;
+  let phase: Phase = 'loading';
+  let revealed = 1;
+  let skipped = 0;
+  let answered = 0;
+  let requeueOnAdvance = false;
+
+  const units = app.units.filter((u) => unitIds.includes(u.id));
+  const modelOf = new Map<string, string>();
+  for (const u of units) for (const i of u.items) modelOf.set(i.id, u.model);
+  const items = units.flatMap((u) => u.items);
+
+  const counter = h('span', { className: 'muted' });
+  const warning = h('div', { className: 'banner error', hidden: true });
+  const viewerBox = h('div', { className: 'viewer' });
+  const hint = h('div', { className: 'hint', textContent: ' ' });
+  const feedback = h('div', { className: 'feedback' });
+  const input = h('input', { type: 'text', placeholder: 'Type the name…', autocomplete: 'off', spellcheck: false, disabled: true });
+  input.setAttribute('autocapitalize', 'off');
+  const check = h('button', { className: 'primary', textContent: 'Check', disabled: true });
+  const moreHint = h('button', { textContent: 'More hint', disabled: true });
+  const panel = h('div', { className: 'answer-panel' }, hint, feedback, input, h('div', { className: 'row' }, check, moreHint));
+
+  app.root.append(
+    h('div', { className: 'study' },
+      h('div', { className: 'study-top' },
+        h('strong', { textContent: mode === 'strict' ? 'Strict spelling' : 'Lenient spelling' }),
+        counter,
+        h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) }),
+      ),
+      warning,
+      viewerBox,
+      panel,
+    ),
+  );
+  viewer.mount(viewerBox);
+
+  function showWarning(text: string): void {
+    warning.hidden = false;
+    warning.textContent = text;
+  }
+
+  function setFeedback(kind: Verdict, text: string): void {
+    feedback.className = `feedback ${kind}`;
+    feedback.textContent = text;
+  }
+
+  function setInputs(enabled: boolean): void {
+    input.disabled = !enabled;
+    check.disabled = !enabled;
+    moreHint.disabled = !enabled || phase !== 'answer';
+  }
+
+  function finish(message = `Session complete: ${answered} answers.`): void {
+    phase = 'done';
+    counter.textContent = '';
+    panel.replaceChildren(
+      h('p', { textContent: message }),
+      h('button', { className: 'primary', textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) }),
+    );
+  }
+
+  async function showItem(): Promise<void> {
+    if (!alive) return;
+    clearTimeout(pending);
+    const item = session.current();
+    counter.textContent = `${session.remaining()} left`;
+    if (!item) return finish();
+
+    phase = 'loading';
+    setInputs(false);
+    input.value = '';
+    feedback.textContent = '';
+    hint.textContent = ' ';
+
+    try {
+      await viewer.loadModel(modelOf.get(item.id)!);
+    } catch {
+      showWarning('Could not load the 3D model. Make sure the dev server is running, then reload.');
+      return;
+    }
+    if (!alive) return;
+    if (!viewer.hasNode(item.target.node)) {
+      skipped += 1;
+      showWarning(`Skipped ${skipped} item(s) whose model piece is missing. Run "npm run check" for details.`);
+      session.advance(false);
+      return showItem();
+    }
+
+    viewer.showInPlace(item.target);
+    await sleep(IN_PLACE_MS);
+    if (!alive || session.current() !== item) return;
+    await viewer.isolate(item.target);
+    if (!alive) return;
+
+    revealed = 1;
+    hint.textContent = maskHint(item.answer, revealed);
+    phase = 'answer';
+    setInputs(true);
+    input.focus();
+  }
+
+  async function record(item: Item, verdict: Verdict): Promise<void> {
+    const now = new Date();
+    const existing = progress.get(item.id);
+    const entry: ItemProgress = {
+      itemId: item.id,
+      card: review(existing?.card ?? newCard(now), gradeFor(verdict, revealed > 1), now),
+      againCount: (existing?.againCount ?? 0) + (verdict === 'wrong' ? 1 : 0),
+    };
+    progress.set(item.id, entry);
+    answered += 1;
+    try {
+      await app.store.putProgress(entry);
+      if (!existing) {
+        const today = dayKey(now);
+        const count = settings.newToday.date === today ? settings.newToday.count + 1 : 1;
+        settings = { ...settings, newToday: { date: today, count } };
+        await app.store.putSettings(settings);
+      }
+    } catch {
+      showWarning('Progress could not be saved. Export a backup from the home screen.');
+    }
+  }
+
+  function next(requeue: boolean): void {
+    if (!alive) return;
+    clearTimeout(pending);
+    session.advance(requeue);
+    void showItem();
+  }
+
+  async function submit(): Promise<void> {
+    const item = session.current();
+    if (!item) return;
+
+    if (phase === 'feedback') return next(requeueOnAdvance);
+
+    if (phase === 'answer') {
+      if (!input.value.trim()) return;
+      const verdict = checkAnswer(input.value, item, mode);
+      phase = verdict === 'wrong' ? 'retype' : 'feedback';
+      requeueOnAdvance = false;
+      moreHint.disabled = true;
+      hint.textContent = item.answer;
+      await record(item, verdict);
+      if (!alive || session.current() !== item) return;
+      if (verdict === 'wrong') {
+        setFeedback('wrong', `✗ It's "${item.answer}". Type it once to continue.`);
+        input.value = '';
+        return;
+      }
+      if (verdict === 'correct') setFeedback('correct', '✓ Correct');
+      else setFeedback('close', `≈ Close. It's spelled "${item.answer}".`);
+      pending = setTimeout(() => next(false), verdict === 'correct' ? CORRECT_PAUSE_MS : CLOSE_PAUSE_MS);
+      return;
+    }
+
+    if (phase === 'retype') {
+      if (checkAnswer(input.value, item, 'strict') === 'correct') {
+        setFeedback('correct', '✓ Got it');
+        phase = 'feedback';
+        requeueOnAdvance = true;
+        pending = setTimeout(() => next(requeueOnAdvance), RETYPE_PAUSE_MS);
+      } else {
+        input.classList.remove('shake');
+        void input.offsetWidth; // restart the animation
+        input.classList.add('shake');
+      }
+    }
+  }
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      void submit();
+    }
+  });
+  check.onclick = () => void submit();
+  moreHint.onclick = () => {
+    const item = session.current();
+    if (!item || phase !== 'answer') return;
+    const longest = Math.max(...item.answer.split(' ').map((w) => w.replace(/[^a-z0-9]/gi, '').length));
+    revealed = Math.min(revealed + 1, longest);
+    hint.textContent = maskHint(item.answer, revealed);
+    if (revealed >= longest) moreHint.disabled = true;
+    input.focus();
+  };
+
+  void (async () => {
+    [progress, settings] = await Promise.all([app.store.allProgress(), app.store.getSettings()]);
+    if (!alive) return;
+    const now = new Date();
+    const usedToday = settings.newToday.date === dayKey(now) ? settings.newToday.count : 0;
+    session = new Session(buildQueue(items, progress, now, settings.newPerDay - usedToday));
+    if (session.remaining() === 0) {
+      finish('Nothing is due right now. Come back later, or raise "New items per day" on the home screen.');
+      return;
+    }
+    await showItem();
+  })();
+
+  return () => {
+    alive = false;
+    clearTimeout(pending);
+    viewer.unmount();
+  };
+}

@@ -1,0 +1,666 @@
+{
+  "id": "vertebral-column-thorax",
+  "title": "Vertebral Column & Thoracic Cage",
+  "order": 2,
+  "model": "skeletal",
+  "items": [
+    {
+      "id": "atlas-c1",
+      "answer": "Atlas (C1)",
+      "aliases": [
+        "atlas",
+        "c1",
+        "c1 vertebra",
+        "vertebra c1",
+        "first cervical vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Atlas (C1)"
+      }
+    },
+    {
+      "id": "axis-c2",
+      "answer": "Axis (C2)",
+      "aliases": [
+        "axis",
+        "c2",
+        "c2 vertebra",
+        "vertebra c2",
+        "second cervical vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Axis (C2)"
+      }
+    },
+    {
+      "id": "body-of-sternum",
+      "answer": "Body of sternum",
+      "aliases": [
+        "sternal body",
+        "gladiolus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Body of sternum"
+      }
+    },
+    {
+      "id": "coccyx",
+      "answer": "Coccyx",
+      "aliases": [
+        "tailbone"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Coccyx"
+      }
+    },
+    {
+      "id": "eighth-rib-r",
+      "answer": "Right eighth rib",
+      "side": "right",
+      "aliases": [
+        "rib 8"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Eighth rib.r"
+      }
+    },
+    {
+      "id": "eighth-rib-l",
+      "answer": "Left eighth rib",
+      "side": "left",
+      "aliases": [
+        "rib 8"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Eighth rib.l"
+      }
+    },
+    {
+      "id": "eleventh-rib-r",
+      "answer": "Right eleventh rib",
+      "side": "right",
+      "aliases": [
+        "rib 11"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Eleventh rib.r"
+      }
+    },
+    {
+      "id": "eleventh-rib-l",
+      "answer": "Left eleventh rib",
+      "side": "left",
+      "aliases": [
+        "rib 11"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Eleventh rib.l"
+      }
+    },
+    {
+      "id": "fifth-rib-r",
+      "answer": "Right fifth rib",
+      "side": "right",
+      "aliases": [
+        "rib 5"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fifth rib.r"
+      }
+    },
+    {
+      "id": "fifth-rib-l",
+      "answer": "Left fifth rib",
+      "side": "left",
+      "aliases": [
+        "rib 5"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fifth rib.l"
+      }
+    },
+    {
+      "id": "first-rib-r",
+      "answer": "Right first rib",
+      "side": "right",
+      "aliases": [
+        "rib 1"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "First rib.r"
+      }
+    },
+    {
+      "id": "first-rib-l",
+      "answer": "Left first rib",
+      "side": "left",
+      "aliases": [
+        "rib 1"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "First rib.l"
+      }
+    },
+    {
+      "id": "fourth-rib-r",
+      "answer": "Right fourth rib",
+      "side": "right",
+      "aliases": [
+        "rib 4"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fourth rib.r"
+      }
+    },
+    {
+      "id": "fourth-rib-l",
+      "answer": "Left fourth rib",
+      "side": "left",
+      "aliases": [
+        "rib 4"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fourth rib.l"
+      }
+    },
+    {
+      "id": "manubrium-of-sternum",
+      "answer": "Manubrium of sternum",
+      "aliases": [
+        "manubrium"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Manubrium of sternum"
+      }
+    },
+    {
+      "id": "ninth-rib-r",
+      "answer": "Right ninth rib",
+      "side": "right",
+      "aliases": [
+        "rib 9"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ninth rib.r"
+      }
+    },
+    {
+      "id": "ninth-rib-l",
+      "answer": "Left ninth rib",
+      "side": "left",
+      "aliases": [
+        "rib 9"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ninth rib.l"
+      }
+    },
+    {
+      "id": "sacrum",
+      "answer": "Sacrum",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sacrum"
+      }
+    },
+    {
+      "id": "second-rib-r",
+      "answer": "Right second rib",
+      "side": "right",
+      "aliases": [
+        "rib 2"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Second rib.r"
+      }
+    },
+    {
+      "id": "second-rib-l",
+      "answer": "Left second rib",
+      "side": "left",
+      "aliases": [
+        "rib 2"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Second rib.l"
+      }
+    },
+    {
+      "id": "seventh-rib-r",
+      "answer": "Right seventh rib",
+      "side": "right",
+      "aliases": [
+        "rib 7"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Seventh rib.r"
+      }
+    },
+    {
+      "id": "seventh-rib-l",
+      "answer": "Left seventh rib",
+      "side": "left",
+      "aliases": [
+        "rib 7"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Seventh rib.l"
+      }
+    },
+    {
+      "id": "sixth-rib-r",
+      "answer": "Right sixth rib",
+      "side": "right",
+      "aliases": [
+        "rib 6"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sixth rib.r"
+      }
+    },
+    {
+      "id": "sixth-rib-l",
+      "answer": "Left sixth rib",
+      "side": "left",
+      "aliases": [
+        "rib 6"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sixth rib.l"
+      }
+    },
+    {
+      "id": "tenth-rib-r",
+      "answer": "Right tenth rib",
+      "side": "right",
+      "aliases": [
+        "rib 10"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tenth rib.r"
+      }
+    },
+    {
+      "id": "tenth-rib-l",
+      "answer": "Left tenth rib",
+      "side": "left",
+      "aliases": [
+        "rib 10"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tenth rib.l"
+      }
+    },
+    {
+      "id": "third-rib-r",
+      "answer": "Right third rib",
+      "side": "right",
+      "aliases": [
+        "rib 3"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Third rib.r"
+      }
+    },
+    {
+      "id": "third-rib-l",
+      "answer": "Left third rib",
+      "side": "left",
+      "aliases": [
+        "rib 3"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Third rib.l"
+      }
+    },
+    {
+      "id": "twelfth-rib-r",
+      "answer": "Right twelfth rib",
+      "side": "right",
+      "aliases": [
+        "rib 12"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Twelfth rib.r"
+      }
+    },
+    {
+      "id": "twelfth-rib-l",
+      "answer": "Left twelfth rib",
+      "side": "left",
+      "aliases": [
+        "rib 12"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Twelfth rib.l"
+      }
+    },
+    {
+      "id": "vertebra-c3",
+      "answer": "Vertebra C3",
+      "aliases": [
+        "c3",
+        "c3 vertebra",
+        "third cervical vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra C3"
+      }
+    },
+    {
+      "id": "vertebra-c4",
+      "answer": "Vertebra C4",
+      "aliases": [
+        "c4",
+        "c4 vertebra",
+        "fourth cervical vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra C4"
+      }
+    },
+    {
+      "id": "vertebra-c5",
+      "answer": "Vertebra C5",
+      "aliases": [
+        "c5",
+        "c5 vertebra",
+        "fifth cervical vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra C5"
+      }
+    },
+    {
+      "id": "vertebra-c6",
+      "answer": "Vertebra C6",
+      "aliases": [
+        "c6",
+        "c6 vertebra",
+        "sixth cervical vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra C6"
+      }
+    },
+    {
+      "id": "vertebra-c7",
+      "answer": "Vertebra C7",
+      "aliases": [
+        "c7",
+        "c7 vertebra",
+        "seventh cervical vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra C7"
+      }
+    },
+    {
+      "id": "vertebra-l1",
+      "answer": "Vertebra L1",
+      "aliases": [
+        "l1",
+        "l1 vertebra",
+        "first lumbar vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra L1"
+      }
+    },
+    {
+      "id": "vertebra-l2",
+      "answer": "Vertebra L2",
+      "aliases": [
+        "l2",
+        "l2 vertebra",
+        "second lumbar vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra L2"
+      }
+    },
+    {
+      "id": "vertebra-l3",
+      "answer": "Vertebra L3",
+      "aliases": [
+        "l3",
+        "l3 vertebra",
+        "third lumbar vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra L3"
+      }
+    },
+    {
+      "id": "vertebra-l4",
+      "answer": "Vertebra L4",
+      "aliases": [
+        "l4",
+        "l4 vertebra",
+        "fourth lumbar vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra L4"
+      }
+    },
+    {
+      "id": "vertebra-l5",
+      "answer": "Vertebra L5",
+      "aliases": [
+        "l5",
+        "l5 vertebra",
+        "fifth lumbar vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra L5"
+      }
+    },
+    {
+      "id": "vertebra-t1",
+      "answer": "Vertebra T1",
+      "aliases": [
+        "t1",
+        "t1 vertebra",
+        "first thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T1"
+      }
+    },
+    {
+      "id": "vertebra-t2",
+      "answer": "Vertebra T2",
+      "aliases": [
+        "t2",
+        "t2 vertebra",
+        "second thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T2"
+      }
+    },
+    {
+      "id": "vertebra-t3",
+      "answer": "Vertebra T3",
+      "aliases": [
+        "t3",
+        "t3 vertebra",
+        "third thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T3"
+      }
+    },
+    {
+      "id": "vertebra-t4",
+      "answer": "Vertebra T4",
+      "aliases": [
+        "t4",
+        "t4 vertebra",
+        "fourth thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T4"
+      }
+    },
+    {
+      "id": "vertebra-t5",
+      "answer": "Vertebra T5",
+      "aliases": [
+        "t5",
+        "t5 vertebra",
+        "fifth thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T5"
+      }
+    },
+    {
+      "id": "vertebra-t6",
+      "answer": "Vertebra T6",
+      "aliases": [
+        "t6",
+        "t6 vertebra",
+        "sixth thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T6"
+      }
+    },
+    {
+      "id": "vertebra-t7",
+      "answer": "Vertebra T7",
+      "aliases": [
+        "t7",
+        "t7 vertebra",
+        "seventh thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T7"
+      }
+    },
+    {
+      "id": "vertebra-t8",
+      "answer": "Vertebra T8",
+      "aliases": [
+        "t8",
+        "t8 vertebra",
+        "eighth thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T8"
+      }
+    },
+    {
+      "id": "vertebra-t9",
+      "answer": "Vertebra T9",
+      "aliases": [
+        "t9",
+        "t9 vertebra",
+        "ninth thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T9"
+      }
+    },
+    {
+      "id": "vertebra-t10",
+      "answer": "Vertebra T10",
+      "aliases": [
+        "t10",
+        "t10 vertebra",
+        "tenth thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T10"
+      }
+    },
+    {
+      "id": "vertebra-t11",
+      "answer": "Vertebra T11",
+      "aliases": [
+        "t11",
+        "t11 vertebra",
+        "eleventh thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T11"
+      }
+    },
+    {
+      "id": "vertebra-t12",
+      "answer": "Vertebra T12",
+      "aliases": [
+        "t12",
+        "t12 vertebra",
+        "twelfth thoracic vertebra"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebra T12"
+      }
+    },
+    {
+      "id": "xiphoid-process",
+      "answer": "Xiphoid process",
+      "aliases": [
+        "xiphoid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Xiphoid process"
+      }
+    }
+  ]
+}

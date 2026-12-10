@@ -1,0 +1,46 @@
+# Anatomy Trainer
+
+Personal study tool for human anatomy. It shows each structure as a rotating 3D model,
+you type its name, and a spaced-repetition schedule (FSRS) decides what to review next.
+
+## Run it
+
+Requires Node 24 or newer (the check and draft scripts run TypeScript directly).
+
+```bash
+npm install   # first time only
+npm run dev   # opens http://localhost:5173
+```
+
+## Study
+
+- Pick units on the home screen and choose lenient or strict spelling.
+- Left/right is always required for paired structures.
+- Wrong answers must be retyped once and come back a few items later.
+- **Export your progress regularly** (home → Export backup). Browsers can clear saved data.
+  Import restores it, and also moves progress to another browser or device.
+
+## Add content
+
+- Course units live in `content/units/*.json`. Edit names, aliases, or order there.
+  Aliases are written without left/right.
+- Add bone markings with **Landmark editor** on the home screen (dev server only).
+- After any edit, run `npm run check` to catch typos and missing model pieces.
+- `npm run draft` regenerates the skeletal units from the model. It skips existing files;
+  `npm run draft -- --force` overwrites them, which loses hand edits.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the app |
+| `npm test` | Run unit tests |
+| `npm run check` | Validate course content against the 3D models |
+| `npm run build` | Type-check and build a static copy in `dist/` |
+
+## Credits
+
+3D models: BodyParts3D (The Database Center for Life Science, CC-BY-SA 2.1 Japan) and
+Z-Anatomy (the open source atlas of anatomy, CC-BY-SA 4.0), prepared for the web by
+[3d-anatomy](https://github.com/nqwrc/3d-anatomy) (CC BY-NC-SA 4.0). See `licenses/`.
+For personal, non-commercial use.
