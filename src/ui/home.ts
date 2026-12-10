@@ -29,6 +29,21 @@ export function renderHome(app: App): Cleanup {
     });
   }
 
+  /** Shuts down the local server that the Anatomy Trainer launcher started. Progress is already saved. */
+  async function quit(): Promise<void> {
+    try {
+      const res = await fetch('/__api/quit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch {
+      showNotice("Couldn't stop the app. Close this tab and run \"npm run stop\" instead.");
+      return;
+    }
+    page.replaceChildren(
+      h('h1', { textContent: 'Anatomy Trainer has stopped' }),
+      h('p', { className: 'muted', textContent: 'Your progress is saved. You can close this tab. Open Anatomy Trainer again to keep studying.' }),
+    );
+  }
+
   function importControls(): HTMLElement {
     const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true });
     const status = h('span', { className: 'muted' });
@@ -139,7 +154,10 @@ export function renderHome(app: App): Cleanup {
       h('button', { textContent: 'About & credits', onclick: () => app.go({ name: 'about' }) }),
     );
     if (import.meta.env.DEV) {
-      more.append(h('button', { textContent: 'Landmark editor', onclick: () => app.go({ name: 'editor' }) }));
+      more.append(
+        h('button', { textContent: 'Landmark editor', onclick: () => app.go({ name: 'editor' }) }),
+        h('button', { textContent: 'Quit', onclick: () => void quit() }),
+      );
     }
 
     page.append(
