@@ -27,12 +27,14 @@ async function start(): Promise<void> {
   }
 
   let cleanup: Cleanup | undefined;
+  let currentScreen: Screen = { name: 'home' };
   const app: App = {
     units: loadUnits(),
     store,
     viewer: new Viewer(),
     root,
     go(screen: Screen) {
+      currentScreen = screen;
       cleanup?.();
       cleanup = undefined;
       root.replaceChildren();
@@ -51,7 +53,7 @@ async function start(): Promise<void> {
           break;
         case 'editor':
           void import('./ui/editor.ts').then((m) => {
-            cleanup = m.renderEditor(app);
+            if (currentScreen.name === 'editor') cleanup = m.renderEditor(app);
           });
           break;
       }

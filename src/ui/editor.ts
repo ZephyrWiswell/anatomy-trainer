@@ -145,14 +145,18 @@ export function renderEditor(app: App): Cleanup {
         radius: Number(localRadius().toFixed(5)),
       },
     };
-    const res = await fetch('/__api/landmark', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ unitId: unit().id, item }),
-    });
-    status.textContent = res.ok
-      ? `Saved "${item.answer}". The page reloads to include it.`
-      : `Save failed: ${((await res.json()) as { error: string }).error}`;
+    try {
+      const res = await fetch('/__api/landmark', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ unitId: unit().id, item }),
+      });
+      status.textContent = res.ok
+        ? `Saved "${item.answer}". The page reloads to include it.`
+        : `Save failed: ${((await res.json()) as { error: string }).error}`;
+    } catch {
+      status.textContent = 'Save failed: is the dev server running?';
+    }
   };
 
   if (saved && app.units.some((u) => u.id === saved.unitId)) unitSelect.value = saved.unitId;

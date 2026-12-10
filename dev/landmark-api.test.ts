@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Item, Unit } from '../src/content/types.ts';
-import { upsertItem } from './landmark-api.ts';
+import { checkRequest, upsertItem } from './landmark-api.ts';
 
 const mark = (id: string, radius: number): Item => ({
   id,
@@ -24,5 +24,16 @@ describe('upsertItem', () => {
   it('does not mutate the input', () => {
     upsertItem(unit, mark('b', 1));
     expect(unit.items).toHaveLength(1);
+  });
+});
+
+describe('checkRequest', () => {
+  it('accepts application/json, with or without charset', () => {
+    expect(checkRequest('application/json')).toBeNull();
+    expect(checkRequest('application/json; charset=utf-8')).toBeNull();
+  });
+  it('rejects other or missing content types', () => {
+    expect(checkRequest('text/plain')).toBe('expected application/json');
+    expect(checkRequest(undefined)).toBe('expected application/json');
   });
 });
