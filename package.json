@@ -3,14 +3,18 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "vite --open",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "check": "node scripts/check-content.ts",
-    "draft": "node scripts/draft-skeleton.ts"
+    "draft": "node scripts/draft-skeleton.ts",
+    "app": "zsh scripts/make-mac-app.sh",
+    "stop": "lsof -ti:5173 -sTCP:LISTEN | xargs kill 2>/dev/null; echo stopped"
   },
   "dependencies": {
     "idb": "^8.0.4",
