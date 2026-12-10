@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { newCard } from '../srs/scheduler.ts';
+import { Rating } from 'ts-fsrs';
+import { newCard, review } from '../srs/scheduler.ts';
 import { backupOverdue, exportBackup, importBackup } from './backup.ts';
 import { DEFAULT_SETTINGS, memoryStore, openStore, type Store } from './store.ts';
 
@@ -55,5 +56,61 @@ describe('backup', () => {
     expect(backupOverdue(DEFAULT_SETTINGS, now)).toBe(true);
     expect(backupOverdue({ ...DEFAULT_SETTINGS, lastExport: '2027-01-05T12:00:00Z' }, now)).toBe(false);
     expect(backupOverdue({ ...DEFAULT_SETTINGS, lastExport: '2027-01-03T12:00:00Z' }, now)).toBe(true);
+    expect(backupOverdue({ ...DEFAULT_SETTINGS, lastExport: 'not a date' }, now)).toBe(true);
+  });
+
+  it('rejects malformed JSON and null with the friendly message', async () => {
+    const store = await freshDb();
+    await expect(importBackup(store, '{not json')).rejects.toThrow('not an Anatomy Trainer backup');
+    await expect(importBackup(store, 'null')).rejects.toThrow('not an Anatomy Trainer backup');
+  });
+
+  it('rejects a backup with an invalid date and keeps existing progress', async () => {
+    const target = await freshDb();
+    await target.putProgress({ itemId: 'keep-me', card: newCard(now), againCount: 7 });
+    const source = await freshDb();
+    await source.putProgress({ itemId: 'femur-r', card: newCard(now), againCount: 1 });
+    const data = JSON.parse(await exportBackup(source, now));
+    data.progress[0].card.due = 'garbage';
+    await expect(importBackup(target, JSON.stringify(data))).rejects.toThrow('not an Anatomy Trainer backup');
+    const all = await target.allProgress();
+    expect(all.get('keep-me')?.againCount).toBe(7);
+    expect(all.has('femur-r')).toBe(false);
+  });
+
+  it('replaces existing rows instead of merging', async () => {
+    const source = await freshDb();
+    await source.putProgress({ itemId: 'femur-r', card: newCard(now), againCount: 0 });
+    const json = await exportBackup(source, now);
+    const target = await freshDb();
+    await target.putProgress({ itemId: 'stale-item', card: newCard(now), againCount: 0 });
+    await importBackup(target, json);
+    const all = await target.allProgress();
+    expect(all.has('stale-item')).toBe(false);
+    expect(all.has('femur-r')).toBe(true);
+  });
+
+  it('revives last_review dates', async () => {
+    const source = await freshDb();
+    const card = review(newCard(now), Rating.Good, now);
+    await source.putProgress({ itemId: 'femur-r', card, againCount: 0 });
+    const json = await exportBackup(source, now);
+    const target = await freshDb();
+    await importBackup(target, json);
+    expect((await target.allProgress()).get('femur-r')?.card.last_review).toBeInstanceOf(Date);
+  });
+
+  it('falls back to defaults for invalid settings fields', async () => {
+    const source = await freshDb();
+    const data = JSON.parse(await exportBackup(source, now));
+    data.settings.mode = 'chaos';
+    data.settings.newPerDay = 'lots';
+    data.settings.newToday = {};
+    const target = await freshDb();
+    await importBackup(target, JSON.stringify(data));
+    const settings = await target.getSettings();
+    expect(settings.mode).toBe('lenient');
+    expect(settings.newPerDay).toBe(20);
+    expect(settings.newToday).toEqual({ date: '', count: 0 });
   });
 });

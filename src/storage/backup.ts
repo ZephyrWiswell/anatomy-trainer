@@ -25,25 +25,71 @@ export async function exportBackup(store: Store, now: Date): Promise<string> {
   return JSON.stringify(backup, null, 2);
 }
 
+const NOT_A_BACKUP = 'This file is not an Anatomy Trainer backup.';
+
+type Obj = Record<string, unknown>;
+
+const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+function reviveDate(value: unknown): Date | null {
+  if (typeof value !== 'string' && typeof value !== 'number' && !(value instanceof Date)) return null;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function parseEntry(raw: unknown): ItemProgress | null {
+  if (!isObj(raw) || typeof raw.itemId !== 'string' || raw.itemId === '') return null;
+  if (!isNum(raw.againCount) || !isObj(raw.card)) return null;
+  const c = raw.card;
+  const due = reviveDate(c.due);
+  if (!due) return null;
+  let lastReview: Date | undefined;
+  if (c.last_review !== undefined && c.last_review !== null) {
+    const d = reviveDate(c.last_review);
+    if (!d) return null;
+    lastReview = d;
+  }
+  if (![c.stability, c.difficulty, c.reps, c.lapses, c.state].every(isNum)) return null;
+  const card = { ...c, due, last_review: lastReview } as unknown as ItemProgress['card'];
+  return { itemId: raw.itemId, againCount: raw.againCount, card };
+}
+
+function sanitizeSettings(raw: unknown): Settings {
+  const s: Settings = { ...DEFAULT_SETTINGS, newToday: { ...DEFAULT_SETTINGS.newToday } };
+  if (!isObj(raw)) return s;
+  if (isNum(raw.newPerDay) && raw.newPerDay >= 0) s.newPerDay = raw.newPerDay;
+  if (raw.mode === 'lenient' || raw.mode === 'strict') s.mode = raw.mode;
+  if (typeof raw.lastExport === 'string' || raw.lastExport === null) s.lastExport = raw.lastExport;
+  if (isObj(raw.newToday) && typeof raw.newToday.date === 'string' && isNum(raw.newToday.count)) {
+    s.newToday = { date: raw.newToday.date, count: raw.newToday.count };
+  }
+  return s;
+}
+
 /** Replaces all progress and settings with the backup. Returns the number of items restored. */
 export async function importBackup(store: Store, json: string): Promise<number> {
-  const data = JSON.parse(json) as Partial<Backup>;
-  if (data.app !== 'anatomy-trainer' || data.version !== BACKUP_VERSION || !Array.isArray(data.progress)) {
-    throw new Error('This file is not an Anatomy Trainer backup.');
+  let data: unknown;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    throw new Error(NOT_A_BACKUP);
   }
-  const progress: ItemProgress[] = data.progress.map((p) => ({
-    ...p,
-    card: {
-      ...p.card,
-      due: new Date(p.card.due),
-      last_review: p.card.last_review ? new Date(p.card.last_review) : undefined,
-    },
-  }));
-  await store.replaceAll(progress, { ...DEFAULT_SETTINGS, ...data.settings });
+  if (!isObj(data) || data.app !== 'anatomy-trainer' || data.version !== BACKUP_VERSION || !Array.isArray(data.progress)) {
+    throw new Error(NOT_A_BACKUP);
+  }
+  const progress: ItemProgress[] = [];
+  for (const raw of data.progress) {
+    const entry = parseEntry(raw);
+    if (!entry) throw new Error(NOT_A_BACKUP);
+    progress.push(entry);
+  }
+  await store.replaceAll(progress, sanitizeSettings(data.settings));
   return progress.length;
 }
 
 export function backupOverdue(settings: Settings, now: Date): boolean {
   if (!settings.lastExport) return true;
-  return now.getTime() - new Date(settings.lastExport).getTime() >= WEEK_MS;
+  const last = new Date(settings.lastExport).getTime();
+  return Number.isNaN(last) || now.getTime() - last >= WEEK_MS;
 }
