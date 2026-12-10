@@ -13,6 +13,7 @@ const CORRECT_PAUSE_MS = 900;
 const CLOSE_PAUSE_MS = 2200;
 const RETYPE_PAUSE_MS = 500;
 const TYPE_MS_PER_CHAR = 28;
+const COMPACT_HEIGHT_PX = 520; // below this visible height (e.g. phone keyboard open), hide the locator
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'retype' | 'done';
 
@@ -55,20 +56,33 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const moreHint = h('button', { textContent: 'More hint', disabled: true });
   const panel = h('div', { className: 'answer-panel' }, entry, feedback, h('div', { className: 'row' }, check, moreHint));
 
-  app.root.append(
-    h('div', { className: 'study' },
-      viewerBox,
-      locatorBox,
-      h('div', { className: 'study-top' },
-        h('strong', { textContent: mode === 'strict' ? 'Strict spelling' : 'Lenient spelling' }),
-        counter,
-        h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) }),
-      ),
-      warning,
-      panel,
+  const studyEl = h('div', { className: 'study' },
+    viewerBox,
+    locatorBox,
+    h('div', { className: 'study-top' },
+      h('strong', { textContent: mode === 'strict' ? 'Strict spelling' : 'Lenient spelling' }),
+      counter,
+      h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) }),
     ),
+    warning,
+    panel,
   );
+  app.root.append(studyEl);
   viewer.mount(viewerBox, locatorBox);
+
+  // Phone keyboards cover the bottom of the page (iOS keeps the page full-height underneath them),
+  // so size the study screen to the area that's actually visible above the keyboard.
+  const visible = window.visualViewport;
+  function fitToVisibleArea(): void {
+    if (!visible) return;
+    studyEl.style.height = `${visible.height}px`;
+    studyEl.style.bottom = 'auto';
+    studyEl.style.transform = `translateY(${visible.offsetTop}px)`;
+    studyEl.classList.toggle('compact', visible.height < COMPACT_HEIGHT_PX);
+  }
+  visible?.addEventListener('resize', fitToVisibleArea);
+  visible?.addEventListener('scroll', fitToVisibleArea);
+  fitToVisibleArea();
 
   // Each element's latest run wins, so a new message cancels one still typing.
   const typingRuns = new WeakMap<HTMLElement, number>();
@@ -310,6 +324,8 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   return () => {
     alive = false;
     clearTimeout(pending);
+    visible?.removeEventListener('resize', fitToVisibleArea);
+    visible?.removeEventListener('scroll', fitToVisibleArea);
     viewer.unmount();
   };
 }
