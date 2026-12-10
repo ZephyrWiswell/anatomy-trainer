@@ -127,6 +127,10 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   background: var(--accent); animation: caret 1s steps(1) infinite;
 }
 .answer-panel .row { justify-content: center; gap: 4px; }
+/* Short visible area (phone keyboard open): give the bone the space. */
+.study.compact .locator { display: none; }
+.study.compact .answer-panel { bottom: 8px; gap: 2px; }
+.study.compact .type-line { font-size: 1.5rem; }
 .answer-panel .row button { padding: 4px 10px; border: 0; background: transparent; color: var(--muted); font-size: 0.9rem; }
 .answer-panel .row button:hover:not(:disabled) { color: var(--text); }
 .typing::after { content: '▍'; margin-left: 2px; opacity: 0.6; animation: caret 0.8s steps(1) infinite; }
