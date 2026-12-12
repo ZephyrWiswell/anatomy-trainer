@@ -1,0 +1,374 @@
+{
+  "id": "p4-eye-ear",
+  "title": "Practical 4 · Eye & Ear",
+  "order": 26,
+  "model": "nervous",
+  "items": [
+    {
+      "id": "cornea-r",
+      "answer": "Right cornea",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cornea.r"
+      }
+    },
+    {
+      "id": "cornea-l",
+      "answer": "Left cornea",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cornea.l"
+      }
+    },
+    {
+      "id": "sclera-r",
+      "answer": "Right sclera",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sclera.r"
+      }
+    },
+    {
+      "id": "sclera-l",
+      "answer": "Left sclera",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sclera.l"
+      }
+    },
+    {
+      "id": "iris-r",
+      "answer": "Right iris",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Iris.r"
+      }
+    },
+    {
+      "id": "iris-l",
+      "answer": "Left iris",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Iris.l"
+      }
+    },
+    {
+      "id": "lens-r",
+      "answer": "Right lens",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lens.r"
+      }
+    },
+    {
+      "id": "lens-l",
+      "answer": "Left lens",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lens.l"
+      }
+    },
+    {
+      "id": "suspensory-ligament-of-lens-r",
+      "answer": "Right suspensory ligament of lens",
+      "side": "right",
+      "aliases": [
+        "suspensory ligaments",
+        "zonular fibers",
+        "ciliary zonule"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zonular fibres.r"
+      }
+    },
+    {
+      "id": "suspensory-ligament-of-lens-l",
+      "answer": "Left suspensory ligament of lens",
+      "side": "left",
+      "aliases": [
+        "suspensory ligaments",
+        "zonular fibers",
+        "ciliary zonule"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zonular fibres.l"
+      }
+    },
+    {
+      "id": "retina-r",
+      "answer": "Right retina",
+      "side": "right",
+      "aliases": [
+        "retinal tunic"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Retina.r"
+      }
+    },
+    {
+      "id": "retina-l",
+      "answer": "Left retina",
+      "side": "left",
+      "aliases": [
+        "retinal tunic"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Retina.l"
+      }
+    },
+    {
+      "id": "vitreous-body-r",
+      "answer": "Right vitreous body",
+      "side": "right",
+      "aliases": [
+        "vitreous humor",
+        "vitreous chamber"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vitreous body.r"
+      }
+    },
+    {
+      "id": "vitreous-body-l",
+      "answer": "Left vitreous body",
+      "side": "left",
+      "aliases": [
+        "vitreous humor",
+        "vitreous chamber"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vitreous body.l"
+      }
+    },
+    {
+      "id": "anterior-chamber-r",
+      "answer": "Right anterior chamber",
+      "side": "right",
+      "aliases": [
+        "anterior chamber of eye"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior chamber of eyeball.r"
+      }
+    },
+    {
+      "id": "anterior-chamber-l",
+      "answer": "Left anterior chamber",
+      "side": "left",
+      "aliases": [
+        "anterior chamber of eye"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior chamber of eyeball.l"
+      }
+    },
+    {
+      "id": "lacrimal-gland-r",
+      "answer": "Right lacrimal gland",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal gland.r"
+      }
+    },
+    {
+      "id": "lacrimal-gland-l",
+      "answer": "Left lacrimal gland",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal gland.l"
+      }
+    },
+    {
+      "id": "lacrimal-canaliculus-r",
+      "answer": "Right lacrimal canaliculus",
+      "side": "right",
+      "aliases": [
+        "lacrimal canaliculi"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal canaliculus.r",
+        "parts": [
+          "Ampulla of lacrimal canaliculus.r"
+        ]
+      }
+    },
+    {
+      "id": "lacrimal-canaliculus-l",
+      "answer": "Left lacrimal canaliculus",
+      "side": "left",
+      "aliases": [
+        "lacrimal canaliculi"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal canaliculus.l",
+        "parts": [
+          "Ampulla of lacrimal canaliculus.l"
+        ]
+      }
+    },
+    {
+      "id": "lacrimal-sac-r",
+      "answer": "Right lacrimal sac",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal sac.r"
+      }
+    },
+    {
+      "id": "lacrimal-sac-l",
+      "answer": "Left lacrimal sac",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lacrimal sac.l"
+      }
+    },
+    {
+      "id": "nasolacrimal-duct-r",
+      "answer": "Right nasolacrimal duct",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasolacrimal duct.r"
+      }
+    },
+    {
+      "id": "nasolacrimal-duct-l",
+      "answer": "Left nasolacrimal duct",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasolacrimal duct.l"
+      }
+    },
+    {
+      "id": "tympanic-membrane-r",
+      "answer": "Right tympanic membrane",
+      "side": "right",
+      "aliases": [
+        "eardrum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tympanic membrane.r"
+      }
+    },
+    {
+      "id": "tympanic-membrane-l",
+      "answer": "Left tympanic membrane",
+      "side": "left",
+      "aliases": [
+        "eardrum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tympanic membrane.l"
+      }
+    },
+    {
+      "id": "cochlea-r",
+      "answer": "Right cochlea",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cochlea.r"
+      }
+    },
+    {
+      "id": "cochlea-l",
+      "answer": "Left cochlea",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cochlea.l"
+      }
+    },
+    {
+      "id": "vestibule-r",
+      "answer": "Right vestibule",
+      "side": "right",
+      "aliases": [
+        "vestibule of inner ear"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vestibule.r"
+      }
+    },
+    {
+      "id": "vestibule-l",
+      "answer": "Left vestibule",
+      "side": "left",
+      "aliases": [
+        "vestibule of inner ear"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vestibule.l"
+      }
+    },
+    {
+      "id": "pharyngotympanic-tube-r",
+      "answer": "Right pharyngotympanic tube",
+      "side": "right",
+      "aliases": [
+        "auditory tube",
+        "eustachian tube"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Auditory tube.r"
+      }
+    },
+    {
+      "id": "pharyngotympanic-tube-l",
+      "answer": "Left pharyngotympanic tube",
+      "side": "left",
+      "aliases": [
+        "auditory tube",
+        "eustachian tube"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Auditory tube.l"
+      }
+    }
+  ]
+}

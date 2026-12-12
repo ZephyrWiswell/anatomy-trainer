@@ -41,6 +41,16 @@ describe('validateUnits: multi-piece targets', () => {
     expect(errors.some((e) => e.includes('part "Fibula.r" not found'))).toBe(true);
     expect(errors.some((e) => e.includes('part "Femur.l" is on a different side'))).toBe(true);
   });
+
+  it('accepts an unsided item that shows both sides (e.g. the thalamus)', () => {
+    const both = { id: 'femurs', answer: 'Femurs', aliases: [], target: { kind: 'mesh' as const, node: 'Femur.r', parts: ['Femur.l', 'Tibia.r'] } };
+    expect(validateUnits([unit([both])], multi)).toEqual([]);
+  });
+
+  it('still requires a side when an unsided item shows only one side', () => {
+    const one = { id: 'femur', answer: 'Femur', aliases: [], target: { kind: 'mesh' as const, node: 'Femur.r', parts: ['Tibia.r'] } };
+    expect(validateUnits([unit([one])], multi).join('\n')).toContain('implies "right"');
+  });
 });
 
 describe('validateUnits', () => {

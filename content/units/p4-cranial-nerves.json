@@ -1,0 +1,253 @@
+{
+  "id": "p4-cranial-nerves",
+  "title": "Practical 4 · Cranial Nerves",
+  "order": 25,
+  "model": "nervous",
+  "items": [
+    {
+      "id": "olfactory-nerve",
+      "answer": "Olfactory nerve",
+      "aliases": [
+        "cn i",
+        "cranial nerve i",
+        "cn 1"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Olfactory nerve (I).r",
+        "parts": [
+          "Olfactory nerve (I).l"
+        ]
+      }
+    },
+    {
+      "id": "optic-nerve",
+      "answer": "Optic nerve",
+      "aliases": [
+        "cn ii",
+        "cranial nerve ii",
+        "cn 2"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Optic nerve (II).r",
+        "parts": [
+          "Optic nerve (II).l"
+        ]
+      }
+    },
+    {
+      "id": "oculomotor-nerve",
+      "answer": "Oculomotor nerve",
+      "aliases": [
+        "cn iii",
+        "cranial nerve iii",
+        "cn 3"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Oculomotor nerve (III).r",
+        "parts": [
+          "Oculomotor nerve (III).l"
+        ]
+      }
+    },
+    {
+      "id": "trochlear-nerve",
+      "answer": "Trochlear nerve",
+      "aliases": [
+        "cn iv",
+        "cranial nerve iv",
+        "cn 4"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Trochlear nerve (IV).r",
+        "parts": [
+          "Trochlear nerve (IV).l"
+        ]
+      }
+    },
+    {
+      "id": "trigeminal-nerve",
+      "answer": "Trigeminal nerve",
+      "aliases": [
+        "cn v",
+        "cranial nerve v",
+        "cn 5"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Trigeminal nerve (V).r",
+        "parts": [
+          "Trigeminal nerve (V).l",
+          "Sensory root of trigeminal nerve.r",
+          "Sensory root of trigeminal nerve.l",
+          "Motor root of trigeminal nerve.r",
+          "Motor root of trigeminal nerve.l"
+        ]
+      }
+    },
+    {
+      "id": "ophthalmic-nerve",
+      "answer": "Ophthalmic nerve",
+      "aliases": [
+        "ophthalmic division",
+        "v1"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ophthalmic nerve.r",
+        "parts": [
+          "Ophthalmic nerve.l"
+        ]
+      }
+    },
+    {
+      "id": "maxillary-nerve",
+      "answer": "Maxillary nerve",
+      "aliases": [
+        "maxillary division",
+        "v2"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Maxillary nerve.r",
+        "parts": [
+          "Maxillary nerve.l"
+        ]
+      }
+    },
+    {
+      "id": "mandibular-nerve",
+      "answer": "Mandibular nerve",
+      "aliases": [
+        "mandibular division",
+        "v3"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior division of mandibular nerve.r",
+        "parts": [
+          "Anterior division of mandibular nerve.l",
+          "Posterior division of mandibular nerve.r",
+          "Posterior division of mandibular nerve.l"
+        ]
+      }
+    },
+    {
+      "id": "abducens-nerve",
+      "answer": "Abducens nerve",
+      "aliases": [
+        "cn vi",
+        "cranial nerve vi",
+        "cn 6"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abducens nerve (VI).r",
+        "parts": [
+          "Abducens nerve (VI).l"
+        ]
+      }
+    },
+    {
+      "id": "facial-nerve",
+      "answer": "Facial nerve",
+      "aliases": [
+        "cn vii",
+        "cranial nerve vii",
+        "cn 7"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Facial nerve (VII).r",
+        "parts": [
+          "Facial nerve (VII).l"
+        ]
+      }
+    },
+    {
+      "id": "vestibulocochlear-nerve",
+      "answer": "Vestibulocochlear nerve",
+      "aliases": [
+        "cn viii",
+        "cranial nerve viii",
+        "cn 8",
+        "auditory nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vestibulocochlear nerve (VIII).r",
+        "parts": [
+          "Vestibulocochlear nerve (VIII).l"
+        ]
+      }
+    },
+    {
+      "id": "glossopharyngeal-nerve",
+      "answer": "Glossopharyngeal nerve",
+      "aliases": [
+        "cn ix",
+        "cranial nerve ix",
+        "cn 9"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Glossopharyngeal nerve (IX).r",
+        "parts": [
+          "Glossopharyngeal nerve (IX).l"
+        ]
+      }
+    },
+    {
+      "id": "vagus-nerve",
+      "answer": "Vagus nerve",
+      "aliases": [
+        "cn x",
+        "cranial nerve x",
+        "cn 10"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vagus nerve (X).r",
+        "parts": [
+          "Vagus nerve (X).l"
+        ]
+      }
+    },
+    {
+      "id": "accessory-nerve",
+      "answer": "Accessory nerve",
+      "aliases": [
+        "spinal accessory nerve",
+        "cn xi",
+        "cranial nerve xi",
+        "cn 11"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Accessory nerve (XI).r",
+        "parts": [
+          "Accessory nerve (XI).l"
+        ]
+      }
+    },
+    {
+      "id": "hypoglossal-nerve",
+      "answer": "Hypoglossal nerve",
+      "aliases": [
+        "cn xii",
+        "cranial nerve xii",
+        "cn 12"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hypoglossal nerve (XII).r",
+        "parts": [
+          "Hypoglossal nerve (XII).l"
+        ]
+      }
+    }
+  ]
+}

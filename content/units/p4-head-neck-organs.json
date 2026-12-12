@@ -1,0 +1,209 @@
+{
+  "id": "p4-head-neck-organs",
+  "title": "Practical 4 · Head & Neck Glands and Organs",
+  "order": 28,
+  "model": "visceral",
+  "items": [
+    {
+      "id": "pituitary-gland",
+      "answer": "Pituitary gland",
+      "aliases": [
+        "pituitary",
+        "hypophysis"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Adenohypophysis",
+        "parts": [
+          "Neurohypophysis"
+        ]
+      }
+    },
+    {
+      "id": "pineal-gland",
+      "answer": "Pineal gland",
+      "aliases": [
+        "pineal body"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pineal gland"
+      }
+    },
+    {
+      "id": "thyroid-gland",
+      "answer": "Thyroid gland",
+      "aliases": [
+        "thyroid"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Thyroid gland"
+      }
+    },
+    {
+      "id": "parathyroid-glands",
+      "answer": "Parathyroid glands",
+      "aliases": [
+        "parathyroid gland",
+        "parathyroids"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior parathyroid gland.r",
+        "parts": [
+          "Superior parathyroid gland.l",
+          "Inferior parathyroid gland.r",
+          "Inferior parathyroid gland.l"
+        ]
+      }
+    },
+    {
+      "id": "parotid-gland-r",
+      "answer": "Right parotid gland",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Parotid gland.r"
+      }
+    },
+    {
+      "id": "parotid-gland-l",
+      "answer": "Left parotid gland",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Parotid gland.l"
+      }
+    },
+    {
+      "id": "parotid-duct-r",
+      "answer": "Right parotid duct",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Parotid duct.r"
+      }
+    },
+    {
+      "id": "parotid-duct-l",
+      "answer": "Left parotid duct",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Parotid duct.l"
+      }
+    },
+    {
+      "id": "submandibular-gland-r",
+      "answer": "Right submandibular gland",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Submandibular gland.r"
+      }
+    },
+    {
+      "id": "submandibular-gland-l",
+      "answer": "Left submandibular gland",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Submandibular gland.l"
+      }
+    },
+    {
+      "id": "sublingual-gland-r",
+      "answer": "Right sublingual gland",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sublingual gland.r"
+      }
+    },
+    {
+      "id": "sublingual-gland-l",
+      "answer": "Left sublingual gland",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sublingual gland.l"
+      }
+    },
+    {
+      "id": "tongue",
+      "answer": "Tongue",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Tongue"
+      }
+    },
+    {
+      "id": "soft-palate",
+      "answer": "Soft palate",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Soft palate"
+      }
+    },
+    {
+      "id": "uvula",
+      "answer": "Uvula",
+      "aliases": [
+        "uvula of palate"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Uvula of palate"
+      }
+    },
+    {
+      "id": "epiglottis",
+      "answer": "Epiglottis",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Epiglottis"
+      }
+    },
+    {
+      "id": "nasopharynx",
+      "answer": "Nasopharynx",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasopharynx"
+      }
+    },
+    {
+      "id": "oropharynx",
+      "answer": "Oropharynx",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Oropharynx"
+      }
+    },
+    {
+      "id": "laryngopharynx",
+      "answer": "Laryngopharynx",
+      "aliases": [
+        "hypopharynx"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Laryngopharynx"
+      }
+    }
+  ]
+}

@@ -9,6 +9,11 @@ const CNS = 0xe3c2b4; // brain and spinal cord
 const ORGAN = 0xd98f8a;
 const LYMPH = 0x8cbf6e;
 const LIGAMENT = 0xd8d5c6;
+// Eye parts, so the layers of the eyeball read apart from each other and from nerves.
+const SCLERA = 0xf1ede4;
+const IRIS = 0x5f86b3;
+const RETINA = 0xd9776c;
+const CLEAR = 0xc9dbe6; // cornea, lens, vitreous body, chambers
 
 /** The display color for a piece of a model, from the model it belongs to and its name. */
 export function colorFor(model: string, name = ''): number {
@@ -20,7 +25,12 @@ export function colorFor(model: string, name = ''): number {
     case 'cardiovascular':
       return /vein|venous|sinus|vena/i.test(name) ? VEIN : ARTERY;
     case 'nervous':
-      return /brain|cerebr|cerebell|gyrus|sulcus|lobe|cortex|spinal cord|horn of|white matter|gray matter|grey matter|nucleus|thalam|pons|medulla|midbrain|ventricle|dura|arachnoid|pia/i.test(name)
+      if (/sclera/i.test(name)) return SCLERA;
+      if (/iris/i.test(name)) return IRIS;
+      if (/retina/i.test(name)) return RETINA;
+      if (/cornea|lens|vitreous|chamber of eyeball|zonular|segment of eyeball/i.test(name)) return CLEAR;
+      if (/lacrimal|tympanic|cochlea\b|vestibule\b|auditory tube|suspensory ligament of eyeball/i.test(name)) return ORGAN;
+      return /brain|cerebr|cerebell|gyr|sulc|lobe|lobule|cortex|spinal cord|horn of|white matter|gray matter|grey matter|nucle|thalam|pons|medulla|midbrain|ventricle|dura|arachnoid|pia|lat_fis|insula|pole|cuneus|callosum|commissure|fornix|septum pellucidum|stria|hippocamp|amygdal|putamen|pallidus|caudate|habenula|geniculate|colliculus|chiasm|optic tract|peduncle|olive|pyramid|vermis|culmen|declive|lingula|flocculus|tonsil of cerebellum|aqueduct|central canal|choroid plexus|falx|tentorium|mamillary|fasciculus|tract\b|interpeduncular|temporal plane|substance|reticular/i.test(name)
         ? CNS
         : NERVE;
     case 'visceral':

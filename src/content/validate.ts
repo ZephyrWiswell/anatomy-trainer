@@ -24,6 +24,17 @@ export function validateUnits(units: Unit[], nodesByModel: Record<string, Set<st
       const node = item.target?.node;
       if (!nodes.has(node)) errors.push(`${at}: node "${node}" not found in model "${unit.model}"`);
       const expected = node ? sideOfNode(node) : undefined;
+      // An unsided item may light up both halves of a paired structure (e.g. the thalamus) when its parts
+      // include the other side's copy of the main node.
+      const bothSides =
+        !item.side && expected !== undefined && item.target?.kind === 'mesh' &&
+        Array.isArray(item.target.parts) && item.target.parts.includes(`${node.slice(0, -2)}.${expected === 'right' ? 'l' : 'r'}`);
+      if (bothSides) {
+        for (const part of (item.target as { parts: string[] }).parts) {
+          if (!nodes.has(part)) errors.push(`${at}: part "${part}" not found in model "${unit.model}"`);
+        }
+        continue;
+      }
       if (item.side !== expected) {
         errors.push(`${at}: side is "${item.side ?? 'none'}" but node "${node}" implies "${expected ?? 'none'}"`);
       } else if (item.side && !item.answer.toLowerCase().startsWith(item.side)) {

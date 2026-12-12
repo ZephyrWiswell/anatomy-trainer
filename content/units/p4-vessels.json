@@ -1,0 +1,461 @@
+{
+  "id": "p4-vessels",
+  "title": "Practical 4 · Head & Neck Vessels",
+  "order": 27,
+  "model": "cardiovascular",
+  "items": [
+    {
+      "id": "internal-carotid-artery-r",
+      "answer": "Right internal carotid artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal carotid artery.r"
+      }
+    },
+    {
+      "id": "internal-carotid-artery-l",
+      "answer": "Left internal carotid artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal carotid artery.l"
+      }
+    },
+    {
+      "id": "external-carotid-artery-r",
+      "answer": "Right external carotid artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External carotid artery.r"
+      }
+    },
+    {
+      "id": "external-carotid-artery-l",
+      "answer": "Left external carotid artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External carotid artery.l"
+      }
+    },
+    {
+      "id": "facial-artery-r",
+      "answer": "Right facial artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Facial artery.r"
+      }
+    },
+    {
+      "id": "facial-artery-l",
+      "answer": "Left facial artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Facial artery.l"
+      }
+    },
+    {
+      "id": "superficial-temporal-artery-r",
+      "answer": "Right superficial temporal artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial temporal artery.r"
+      }
+    },
+    {
+      "id": "superficial-temporal-artery-l",
+      "answer": "Left superficial temporal artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial temporal artery.l"
+      }
+    },
+    {
+      "id": "supratrochlear-artery-r",
+      "answer": "Right supratrochlear artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Supratrochlear artery.r"
+      }
+    },
+    {
+      "id": "supratrochlear-artery-l",
+      "answer": "Left supratrochlear artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Supratrochlear artery.l"
+      }
+    },
+    {
+      "id": "maxillary-artery-r",
+      "answer": "Right maxillary artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Maxillary artery.r"
+      }
+    },
+    {
+      "id": "maxillary-artery-l",
+      "answer": "Left maxillary artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Maxillary artery.l"
+      }
+    },
+    {
+      "id": "occipital-artery-r",
+      "answer": "Right occipital artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Occipital artery.r"
+      }
+    },
+    {
+      "id": "occipital-artery-l",
+      "answer": "Left occipital artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Occipital artery.l"
+      }
+    },
+    {
+      "id": "anterior-communicating-artery",
+      "answer": "Anterior communicating artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior communicating artery"
+      }
+    },
+    {
+      "id": "anterior-cerebral-artery-r",
+      "answer": "Right anterior cerebral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior cerebral artery.r"
+      }
+    },
+    {
+      "id": "anterior-cerebral-artery-l",
+      "answer": "Left anterior cerebral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior cerebral artery.l"
+      }
+    },
+    {
+      "id": "middle-cerebral-artery-r",
+      "answer": "Right middle cerebral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle cerebral artery (M1-segment).r"
+      }
+    },
+    {
+      "id": "middle-cerebral-artery-l",
+      "answer": "Left middle cerebral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Middle cerebral artery (M1-segment).l"
+      }
+    },
+    {
+      "id": "posterior-communicating-artery-r",
+      "answer": "Right posterior communicating artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior communicating artery.r"
+      }
+    },
+    {
+      "id": "posterior-communicating-artery-l",
+      "answer": "Left posterior communicating artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior communicating artery.l"
+      }
+    },
+    {
+      "id": "posterior-cerebral-artery-r",
+      "answer": "Right posterior cerebral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior cerebral artery.r"
+      }
+    },
+    {
+      "id": "posterior-cerebral-artery-l",
+      "answer": "Left posterior cerebral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior cerebral artery.l"
+      }
+    },
+    {
+      "id": "superior-cerebellar-artery-r",
+      "answer": "Right superior cerebellar artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior cerebellar artery.r"
+      }
+    },
+    {
+      "id": "superior-cerebellar-artery-l",
+      "answer": "Left superior cerebellar artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior cerebellar artery.l"
+      }
+    },
+    {
+      "id": "anterior-inferior-cerebellar-artery-r",
+      "answer": "Right anterior inferior cerebellar artery",
+      "side": "right",
+      "aliases": [
+        "aica"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior inferior cerebellar artery.r"
+      }
+    },
+    {
+      "id": "anterior-inferior-cerebellar-artery-l",
+      "answer": "Left anterior inferior cerebellar artery",
+      "side": "left",
+      "aliases": [
+        "aica"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior inferior cerebellar artery.l"
+      }
+    },
+    {
+      "id": "posterior-inferior-cerebellar-artery-r",
+      "answer": "Right posterior inferior cerebellar artery",
+      "side": "right",
+      "aliases": [
+        "pica"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior inferior cerebellar artery.r"
+      }
+    },
+    {
+      "id": "posterior-inferior-cerebellar-artery-l",
+      "answer": "Left posterior inferior cerebellar artery",
+      "side": "left",
+      "aliases": [
+        "pica"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior inferior cerebellar artery.l"
+      }
+    },
+    {
+      "id": "basilar-artery",
+      "answer": "Basilar artery",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Basilar artery"
+      }
+    },
+    {
+      "id": "p4-vertebral-artery-r",
+      "answer": "Right vertebral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebral artery.r"
+      }
+    },
+    {
+      "id": "p4-vertebral-artery-l",
+      "answer": "Left vertebral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebral artery.l"
+      }
+    },
+    {
+      "id": "internal-jugular-vein-r",
+      "answer": "Right internal jugular vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal jugular vein.r"
+      }
+    },
+    {
+      "id": "internal-jugular-vein-l",
+      "answer": "Left internal jugular vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal jugular vein.l"
+      }
+    },
+    {
+      "id": "external-jugular-vein-r",
+      "answer": "Right external jugular vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External jugular vein.r"
+      }
+    },
+    {
+      "id": "external-jugular-vein-l",
+      "answer": "Left external jugular vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External jugular vein.l"
+      }
+    },
+    {
+      "id": "superior-sagittal-sinus",
+      "answer": "Superior sagittal sinus",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior sagittal sinus"
+      }
+    },
+    {
+      "id": "inferior-sagittal-sinus",
+      "answer": "Inferior sagittal sinus",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior sagittal sinus"
+      }
+    },
+    {
+      "id": "straight-sinus",
+      "answer": "Straight sinus",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Straight sinus"
+      }
+    },
+    {
+      "id": "transverse-sinus-r",
+      "answer": "Right transverse sinus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Transverse sinus.r"
+      }
+    },
+    {
+      "id": "transverse-sinus-l",
+      "answer": "Left transverse sinus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Transverse sinus.l"
+      }
+    },
+    {
+      "id": "sigmoid-sinus-r",
+      "answer": "Right sigmoid sinus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sigmoid sinus.r"
+      }
+    },
+    {
+      "id": "sigmoid-sinus-l",
+      "answer": "Left sigmoid sinus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sigmoid sinus.l"
+      }
+    },
+    {
+      "id": "cavernous-sinus-r",
+      "answer": "Right cavernous sinus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cavernous sinus.r"
+      }
+    },
+    {
+      "id": "cavernous-sinus-l",
+      "answer": "Left cavernous sinus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cavernous sinus.l"
+      }
+    }
+  ]
+}
