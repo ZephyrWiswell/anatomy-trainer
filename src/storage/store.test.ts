@@ -25,6 +25,25 @@ describe.each([
   it('returns defaults before settings are saved', async () => {
     expect(await (await make()).getSettings()).toEqual(DEFAULT_SETTINGS);
   });
+
+  it('logs practice per day', async () => {
+    const store = await make();
+    await store.addActivity('2027-01-10', true);
+    await store.addActivity('2027-01-10', false);
+    await store.addActivity('2027-01-11', true);
+    const all = await store.allActivity();
+    expect(all.get('2027-01-10')).toEqual({ date: '2027-01-10', reviews: 2, correct: 1 });
+    expect(all.get('2027-01-11')).toEqual({ date: '2027-01-11', reviews: 1, correct: 1 });
+  });
+
+  it('replaces the practice log with replaceAll', async () => {
+    const store = await make();
+    await store.addActivity('2027-01-10', true);
+    await store.replaceAll([], DEFAULT_SETTINGS, [{ date: '2027-01-02', reviews: 4, correct: 3 }]);
+    expect([...(await store.allActivity()).keys()]).toEqual(['2027-01-02']);
+    await store.replaceAll([], DEFAULT_SETTINGS);
+    expect((await store.allActivity()).size).toBe(0);
+  });
 });
 
 describe('backup', () => {
@@ -40,6 +59,24 @@ describe('backup', () => {
     expect(restored?.card.due).toBeInstanceOf(Date);
     expect(restored?.card.due.getTime()).toBe(now.getTime());
     expect((await target.getSettings()).newPerDay).toBe(35);
+  });
+
+  it('round-trips the practice log and unit selection', async () => {
+    const source = await freshDb();
+    await source.addActivity('2027-01-09', true);
+    await source.putSettings({ ...DEFAULT_SETTINGS, unitSelection: ['skull'] });
+    const target = await freshDb();
+    await importBackup(target, await exportBackup(source, now));
+    expect((await target.allActivity()).get('2027-01-09')?.reviews).toBe(1);
+    expect((await target.getSettings()).unitSelection).toEqual(['skull']);
+  });
+
+  it('imports older backups that have no practice log', async () => {
+    const old = JSON.stringify({ app: 'anatomy-trainer', version: 1, exportedAt: now.toISOString(), progress: [], settings: {} });
+    const target = await freshDb();
+    await target.addActivity('2027-01-09', true);
+    await importBackup(target, old);
+    expect((await target.allActivity()).size).toBe(0);
   });
 
   it('records the export date', async () => {
