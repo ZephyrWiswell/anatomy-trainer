@@ -1,0 +1,440 @@
+{
+  "id": "p3-nerves",
+  "title": "Practical 3 · Lumbar & Sacral Plexus Nerves",
+  "order": 17,
+  "model": "nervous",
+  "items": [
+    {
+      "id": "iliohypogastric-nerve-r",
+      "answer": "Right iliohypogastric nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliohypogastric nerve.r"
+      }
+    },
+    {
+      "id": "iliohypogastric-nerve-l",
+      "answer": "Left iliohypogastric nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliohypogastric nerve.l"
+      }
+    },
+    {
+      "id": "ilioinguinal-nerve-r",
+      "answer": "Right ilioinguinal nerve",
+      "side": "right",
+      "aliases": [
+        "ilio-inguinal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ilio-inguinal nerve.r"
+      }
+    },
+    {
+      "id": "ilioinguinal-nerve-l",
+      "answer": "Left ilioinguinal nerve",
+      "side": "left",
+      "aliases": [
+        "ilio-inguinal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ilio-inguinal nerve.l"
+      }
+    },
+    {
+      "id": "genitofemoral-nerve-r",
+      "answer": "Right genitofemoral nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Genitofemoral nerve.r"
+      }
+    },
+    {
+      "id": "genitofemoral-nerve-l",
+      "answer": "Left genitofemoral nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Genitofemoral nerve.l"
+      }
+    },
+    {
+      "id": "femoral-branch-of-genitofemoral-nerve-r",
+      "answer": "Right femoral branch of genitofemoral nerve",
+      "side": "right",
+      "aliases": [
+        "femoral branch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral branch of genitofemoral nerve.r"
+      }
+    },
+    {
+      "id": "femoral-branch-of-genitofemoral-nerve-l",
+      "answer": "Left femoral branch of genitofemoral nerve",
+      "side": "left",
+      "aliases": [
+        "femoral branch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral branch of genitofemoral nerve.l"
+      }
+    },
+    {
+      "id": "genital-branch-of-genitofemoral-nerve-r",
+      "answer": "Right genital branch of genitofemoral nerve",
+      "side": "right",
+      "aliases": [
+        "genital branch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Genital branch of genitofemoral nerve.r"
+      }
+    },
+    {
+      "id": "genital-branch-of-genitofemoral-nerve-l",
+      "answer": "Left genital branch of genitofemoral nerve",
+      "side": "left",
+      "aliases": [
+        "genital branch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Genital branch of genitofemoral nerve.l"
+      }
+    },
+    {
+      "id": "lateral-femoral-cutaneous-nerve-r",
+      "answer": "Right lateral femoral cutaneous nerve",
+      "side": "right",
+      "aliases": [
+        "lateral cutaneous nerve of thigh"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral femoral cutaneous nerve.r"
+      }
+    },
+    {
+      "id": "lateral-femoral-cutaneous-nerve-l",
+      "answer": "Left lateral femoral cutaneous nerve",
+      "side": "left",
+      "aliases": [
+        "lateral cutaneous nerve of thigh"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral femoral cutaneous nerve.l"
+      }
+    },
+    {
+      "id": "femoral-nerve-r",
+      "answer": "Right femoral nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral nerve.r"
+      }
+    },
+    {
+      "id": "femoral-nerve-l",
+      "answer": "Left femoral nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral nerve.l"
+      }
+    },
+    {
+      "id": "saphenous-nerve-r",
+      "answer": "Right saphenous nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Saphenous nerve.r"
+      }
+    },
+    {
+      "id": "saphenous-nerve-l",
+      "answer": "Left saphenous nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Saphenous nerve.l"
+      }
+    },
+    {
+      "id": "obturator-nerve-r",
+      "answer": "Right obturator nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator nerve.r"
+      }
+    },
+    {
+      "id": "obturator-nerve-l",
+      "answer": "Left obturator nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator nerve.l"
+      }
+    },
+    {
+      "id": "superior-gluteal-nerve-r",
+      "answer": "Right superior gluteal nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior gluteal nerve.r"
+      }
+    },
+    {
+      "id": "superior-gluteal-nerve-l",
+      "answer": "Left superior gluteal nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior gluteal nerve.l"
+      }
+    },
+    {
+      "id": "posterior-femoral-cutaneous-nerve-r",
+      "answer": "Right posterior femoral cutaneous nerve",
+      "side": "right",
+      "aliases": [
+        "posterior cutaneous nerve of thigh"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior femoral cutaneous nerve.r"
+      }
+    },
+    {
+      "id": "posterior-femoral-cutaneous-nerve-l",
+      "answer": "Left posterior femoral cutaneous nerve",
+      "side": "left",
+      "aliases": [
+        "posterior cutaneous nerve of thigh"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior femoral cutaneous nerve.l"
+      }
+    },
+    {
+      "id": "pudendal-nerve-r",
+      "answer": "Right pudendal nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Pudendal nerve.r"
+      }
+    },
+    {
+      "id": "pudendal-nerve-l",
+      "answer": "Left pudendal nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Pudendal nerve.l"
+      }
+    },
+    {
+      "id": "sciatic-nerve-r",
+      "answer": "Right sciatic nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sciatic nerve.r"
+      }
+    },
+    {
+      "id": "sciatic-nerve-l",
+      "answer": "Left sciatic nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sciatic nerve.l"
+      }
+    },
+    {
+      "id": "tibial-nerve-r",
+      "answer": "Right tibial nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Tibial nerve.r"
+      }
+    },
+    {
+      "id": "tibial-nerve-l",
+      "answer": "Left tibial nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Tibial nerve.l"
+      }
+    },
+    {
+      "id": "common-fibular-nerve-r",
+      "answer": "Right common fibular nerve",
+      "side": "right",
+      "aliases": [
+        "common peroneal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Common fibular nerve.r"
+      }
+    },
+    {
+      "id": "common-fibular-nerve-l",
+      "answer": "Left common fibular nerve",
+      "side": "left",
+      "aliases": [
+        "common peroneal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Common fibular nerve.l"
+      }
+    },
+    {
+      "id": "superficial-fibular-nerve-r",
+      "answer": "Right superficial fibular nerve",
+      "side": "right",
+      "aliases": [
+        "superficial peroneal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial fibular nerve.r"
+      }
+    },
+    {
+      "id": "superficial-fibular-nerve-l",
+      "answer": "Left superficial fibular nerve",
+      "side": "left",
+      "aliases": [
+        "superficial peroneal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial fibular nerve.l"
+      }
+    },
+    {
+      "id": "deep-fibular-nerve-r",
+      "answer": "Right deep fibular nerve",
+      "side": "right",
+      "aliases": [
+        "deep peroneal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Deep fibular nerve.r"
+      }
+    },
+    {
+      "id": "deep-fibular-nerve-l",
+      "answer": "Left deep fibular nerve",
+      "side": "left",
+      "aliases": [
+        "deep peroneal nerve"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Deep fibular nerve.l"
+      }
+    },
+    {
+      "id": "sural-nerve-r",
+      "answer": "Right sural nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sural nerve.r"
+      }
+    },
+    {
+      "id": "sural-nerve-l",
+      "answer": "Left sural nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Sural nerve.l"
+      }
+    },
+    {
+      "id": "medial-plantar-nerve-r",
+      "answer": "Right medial plantar nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial plantar nerve.r"
+      }
+    },
+    {
+      "id": "medial-plantar-nerve-l",
+      "answer": "Left medial plantar nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial plantar nerve.l"
+      }
+    },
+    {
+      "id": "lateral-plantar-nerve-r",
+      "answer": "Right lateral plantar nerve",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral plantar nerve.r"
+      }
+    },
+    {
+      "id": "lateral-plantar-nerve-l",
+      "answer": "Left lateral plantar nerve",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral plantar nerve.l"
+      }
+    }
+  ]
+}

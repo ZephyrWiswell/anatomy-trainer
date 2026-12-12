@@ -1,0 +1,187 @@
+{
+  "id": "p3-knee-ligaments",
+  "title": "Practical 3 · Knee & Pelvic Joints",
+  "order": 20,
+  "model": "joints",
+  "items": [
+    {
+      "id": "anterior-cruciate-ligament-r",
+      "answer": "Right anterior cruciate ligament",
+      "side": "right",
+      "aliases": [
+        "acl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior cruciate ligament.r"
+      }
+    },
+    {
+      "id": "anterior-cruciate-ligament-l",
+      "answer": "Left anterior cruciate ligament",
+      "side": "left",
+      "aliases": [
+        "acl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior cruciate ligament.l"
+      }
+    },
+    {
+      "id": "posterior-cruciate-ligament-r",
+      "answer": "Right posterior cruciate ligament",
+      "side": "right",
+      "aliases": [
+        "pcl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior cruciate ligament.r"
+      }
+    },
+    {
+      "id": "posterior-cruciate-ligament-l",
+      "answer": "Left posterior cruciate ligament",
+      "side": "left",
+      "aliases": [
+        "pcl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior cruciate ligament.l"
+      }
+    },
+    {
+      "id": "medial-meniscus-r",
+      "answer": "Right medial meniscus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial meniscus.r"
+      }
+    },
+    {
+      "id": "medial-meniscus-l",
+      "answer": "Left medial meniscus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial meniscus.l"
+      }
+    },
+    {
+      "id": "lateral-meniscus-r",
+      "answer": "Right lateral meniscus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral meniscus.r"
+      }
+    },
+    {
+      "id": "lateral-meniscus-l",
+      "answer": "Left lateral meniscus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral meniscus.l"
+      }
+    },
+    {
+      "id": "tibial-collateral-ligament-r",
+      "answer": "Right tibial collateral ligament",
+      "side": "right",
+      "aliases": [
+        "medial collateral ligament",
+        "mcl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial part of tibial collateral ligament.r",
+        "parts": [
+          "Deep part of tibial collateral ligament.r"
+        ]
+      }
+    },
+    {
+      "id": "tibial-collateral-ligament-l",
+      "answer": "Left tibial collateral ligament",
+      "side": "left",
+      "aliases": [
+        "medial collateral ligament",
+        "mcl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial part of tibial collateral ligament.l",
+        "parts": [
+          "Deep part of tibial collateral ligament.l"
+        ]
+      }
+    },
+    {
+      "id": "fibular-collateral-ligament-r",
+      "answer": "Right fibular collateral ligament",
+      "side": "right",
+      "aliases": [
+        "lateral collateral ligament",
+        "lcl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibular collateral ligament.r"
+      }
+    },
+    {
+      "id": "fibular-collateral-ligament-l",
+      "answer": "Left fibular collateral ligament",
+      "side": "left",
+      "aliases": [
+        "lateral collateral ligament",
+        "lcl"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibular collateral ligament.l"
+      }
+    },
+    {
+      "id": "transverse-ligament-of-knee-r",
+      "answer": "Right transverse ligament of knee",
+      "side": "right",
+      "aliases": [
+        "transverse genicular ligament"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transverse ligament of knee.r"
+      }
+    },
+    {
+      "id": "transverse-ligament-of-knee-l",
+      "answer": "Left transverse ligament of knee",
+      "side": "left",
+      "aliases": [
+        "transverse genicular ligament"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transverse ligament of knee.l"
+      }
+    },
+    {
+      "id": "pubic-symphysis",
+      "answer": "Pubic symphysis",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Pubic symphysis"
+      }
+    }
+  ]
+}

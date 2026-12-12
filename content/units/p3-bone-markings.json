@@ -1,0 +1,1728 @@
+{
+  "id": "p3-bone-markings",
+  "title": "Practical 3 · Bone Markings",
+  "order": 21,
+  "model": "skeletal",
+  "items": [
+    {
+      "id": "iliac-crest-r",
+      "answer": "Right iliac crest",
+      "side": "right",
+      "aliases": [
+        "crest of ilium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          -0.0296,
+          0.11422,
+          -0.01549
+        ],
+        "radius": 0.01448
+      }
+    },
+    {
+      "id": "iliac-crest-l",
+      "answer": "Left iliac crest",
+      "side": "left",
+      "aliases": [
+        "crest of ilium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          -0.0296,
+          0.11422,
+          -0.01549
+        ],
+        "radius": 0.01448
+      }
+    },
+    {
+      "id": "iliac-fossa-r",
+      "answer": "Right iliac fossa",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          -0.04097,
+          0.0713,
+          0.01105
+        ],
+        "radius": 0.01882,
+        "facing": [
+          0.8496,
+          0.1205,
+          0.5135
+        ]
+      }
+    },
+    {
+      "id": "iliac-fossa-l",
+      "answer": "Left iliac fossa",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          -0.04097,
+          0.0713,
+          0.01105
+        ],
+        "radius": 0.01882,
+        "facing": [
+          0.8496,
+          0.1205,
+          0.5135
+        ]
+      }
+    },
+    {
+      "id": "anterior-superior-iliac-spine-r",
+      "answer": "Right anterior superior iliac spine",
+      "side": "right",
+      "aliases": [
+        "asis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          -0.05532,
+          0.07559,
+          0.04934
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "anterior-superior-iliac-spine-l",
+      "answer": "Left anterior superior iliac spine",
+      "side": "left",
+      "aliases": [
+        "asis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          -0.05532,
+          0.07559,
+          0.04934
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "anterior-inferior-iliac-spine-r",
+      "answer": "Right anterior inferior iliac spine",
+      "side": "right",
+      "aliases": [
+        "aiis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          -0.04872,
+          0.04126,
+          0.0631
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "anterior-inferior-iliac-spine-l",
+      "answer": "Left anterior inferior iliac spine",
+      "side": "left",
+      "aliases": [
+        "aiis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          -0.04872,
+          0.04126,
+          0.0631
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "posterior-superior-iliac-spine-r",
+      "answer": "Right posterior superior iliac spine",
+      "side": "right",
+      "aliases": [
+        "psis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.0229,
+          0.06352,
+          -0.07357
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "posterior-superior-iliac-spine-l",
+      "answer": "Left posterior superior iliac spine",
+      "side": "left",
+      "aliases": [
+        "psis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.0229,
+          0.06352,
+          -0.07357
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "greater-sciatic-notch-r",
+      "answer": "Right greater sciatic notch",
+      "side": "right",
+      "aliases": [
+        "greater sciatic notch of ilium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.01765,
+          0.02188,
+          -0.04841
+        ],
+        "radius": 0.01014
+      }
+    },
+    {
+      "id": "greater-sciatic-notch-l",
+      "answer": "Left greater sciatic notch",
+      "side": "left",
+      "aliases": [
+        "greater sciatic notch of ilium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.01765,
+          0.02188,
+          -0.04841
+        ],
+        "radius": 0.01014
+      }
+    },
+    {
+      "id": "ischial-spine-r",
+      "answer": "Right ischial spine",
+      "side": "right",
+      "aliases": [
+        "spine of ischium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.02259,
+          -0.0314,
+          -0.04059
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "ischial-spine-l",
+      "answer": "Left ischial spine",
+      "side": "left",
+      "aliases": [
+        "spine of ischium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.02259,
+          -0.0314,
+          -0.04059
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "ischial-tuberosity-r",
+      "answer": "Right ischial tuberosity",
+      "side": "right",
+      "aliases": [
+        "tuberosity of ischium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.00406,
+          -0.0875,
+          -0.03765
+        ],
+        "radius": 0.01158
+      }
+    },
+    {
+      "id": "ischial-tuberosity-l",
+      "answer": "Left ischial tuberosity",
+      "side": "left",
+      "aliases": [
+        "tuberosity of ischium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.00406,
+          -0.0875,
+          -0.03765
+        ],
+        "radius": 0.01158
+      }
+    },
+    {
+      "id": "acetabulum-r",
+      "answer": "Right acetabulum",
+      "side": "right",
+      "aliases": [
+        "acetabular fossa"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.01178,
+          -0.04244,
+          0.00391
+        ],
+        "radius": 0.01593,
+        "facing": [
+          -0.9984,
+          -0.0138,
+          -0.0546
+        ]
+      }
+    },
+    {
+      "id": "acetabulum-l",
+      "answer": "Left acetabulum",
+      "side": "left",
+      "aliases": [
+        "acetabular fossa"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.01178,
+          -0.04244,
+          0.00391
+        ],
+        "radius": 0.01593,
+        "facing": [
+          -0.9984,
+          -0.0138,
+          -0.0546
+        ]
+      }
+    },
+    {
+      "id": "obturator-foramen-r",
+      "answer": "Right obturator foramen",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.03717,
+          -0.07463,
+          0.01105
+        ],
+        "radius": 0.01158
+      }
+    },
+    {
+      "id": "obturator-foramen-l",
+      "answer": "Left obturator foramen",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.03717,
+          -0.07463,
+          0.01105
+        ],
+        "radius": 0.01158
+      }
+    },
+    {
+      "id": "superior-pubic-ramus-r",
+      "answer": "Right superior pubic ramus",
+      "side": "right",
+      "aliases": [
+        "superior ramus of pubis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.00406,
+          -0.01883,
+          0.03514
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "superior-pubic-ramus-l",
+      "answer": "Left superior pubic ramus",
+      "side": "left",
+      "aliases": [
+        "superior ramus of pubis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.00406,
+          -0.01883,
+          0.03514
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "ischiopubic-ramus-r",
+      "answer": "Right ischiopubic ramus",
+      "side": "right",
+      "aliases": [
+        "inferior pubic ramus",
+        "ramus of ischium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.03944,
+          -0.09326,
+          0.00694
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "ischiopubic-ramus-l",
+      "answer": "Left ischiopubic ramus",
+      "side": "left",
+      "aliases": [
+        "inferior pubic ramus",
+        "ramus of ischium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.03944,
+          -0.09326,
+          0.00694
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "body-of-pubis-r",
+      "answer": "Right body of pubis",
+      "side": "right",
+      "aliases": [
+        "pubic body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.05135,
+          -0.0485,
+          0.06738
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "body-of-pubis-l",
+      "answer": "Left body of pubis",
+      "side": "left",
+      "aliases": [
+        "pubic body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.05135,
+          -0.0485,
+          0.06738
+        ],
+        "radius": 0.00869
+      }
+    },
+    {
+      "id": "pubic-crest-r",
+      "answer": "Right pubic crest",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.05024,
+          -0.04392,
+          0.05676
+        ],
+        "radius": 0.00579
+      }
+    },
+    {
+      "id": "pubic-crest-l",
+      "answer": "Left pubic crest",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.05024,
+          -0.04392,
+          0.05676
+        ],
+        "radius": 0.00579
+      }
+    },
+    {
+      "id": "pubic-tubercle-r",
+      "answer": "Right pubic tubercle",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.03523,
+          -0.0433,
+          0.05398
+        ],
+        "radius": 0.00579
+      }
+    },
+    {
+      "id": "pubic-tubercle-l",
+      "answer": "Left pubic tubercle",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.03523,
+          -0.0433,
+          0.05398
+        ],
+        "radius": 0.00579
+      }
+    },
+    {
+      "id": "auricular-surface-of-ilium-r",
+      "answer": "Right auricular surface of ilium",
+      "side": "right",
+      "aliases": [
+        "auricular surface",
+        "area of sacroiliac joint",
+        "sacroiliac joint surface"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.01067,
+          0.05413,
+          -0.03181
+        ],
+        "radius": 0.01158,
+        "facing": [
+          0.855,
+          0.2556,
+          0.4513
+        ]
+      }
+    },
+    {
+      "id": "auricular-surface-of-ilium-l",
+      "answer": "Left auricular surface of ilium",
+      "side": "left",
+      "aliases": [
+        "auricular surface",
+        "area of sacroiliac joint",
+        "sacroiliac joint surface"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.01067,
+          0.05413,
+          -0.03181
+        ],
+        "radius": 0.01158,
+        "facing": [
+          0.855,
+          0.2556,
+          0.4513
+        ]
+      }
+    },
+    {
+      "id": "symphyseal-surface-r",
+      "answer": "Right symphyseal surface",
+      "side": "right",
+      "aliases": [
+        "area of pubic symphysis",
+        "symphysial surface"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.03427,
+          -0.04029,
+          0.04676
+        ],
+        "radius": 0.00724,
+        "facing": [
+          0.5709,
+          0.8193,
+          -0.0531
+        ]
+      }
+    },
+    {
+      "id": "symphyseal-surface-l",
+      "answer": "Left symphyseal surface",
+      "side": "left",
+      "aliases": [
+        "area of pubic symphysis",
+        "symphysial surface"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.03427,
+          -0.04029,
+          0.04676
+        ],
+        "radius": 0.00724,
+        "facing": [
+          0.5709,
+          0.8193,
+          -0.0531
+        ]
+      }
+    },
+    {
+      "id": "head-of-femur-r",
+      "answer": "Right head of femur",
+      "side": "right",
+      "aliases": [
+        "femoral head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.02763,
+          0.21037,
+          0.01116
+        ],
+        "radius": 0.02854
+      }
+    },
+    {
+      "id": "head-of-femur-l",
+      "answer": "Left head of femur",
+      "side": "left",
+      "aliases": [
+        "femoral head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.02763,
+          0.21037,
+          0.01116
+        ],
+        "radius": 0.02854
+      }
+    },
+    {
+      "id": "fovea-capitis-r",
+      "answer": "Right fovea capitis",
+      "side": "right",
+      "aliases": [
+        "fovea of head of femur"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.03248,
+          0.19903,
+          0.0121
+        ],
+        "radius": 0.00832
+      }
+    },
+    {
+      "id": "fovea-capitis-l",
+      "answer": "Left fovea capitis",
+      "side": "left",
+      "aliases": [
+        "fovea of head of femur"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.03248,
+          0.19903,
+          0.0121
+        ],
+        "radius": 0.00832
+      }
+    },
+    {
+      "id": "neck-of-femur-r",
+      "answer": "Right neck of femur",
+      "side": "right",
+      "aliases": [
+        "femoral neck",
+        "anatomical neck of femur"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.00571,
+          0.19383,
+          0.03588
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "neck-of-femur-l",
+      "answer": "Left neck of femur",
+      "side": "left",
+      "aliases": [
+        "femoral neck",
+        "anatomical neck of femur"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.00571,
+          0.19383,
+          0.03588
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "greater-trochanter-r",
+      "answer": "Right greater trochanter",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          -0.01029,
+          0.20773,
+          0.00801
+        ],
+        "radius": 0.01902
+      }
+    },
+    {
+      "id": "greater-trochanter-l",
+      "answer": "Left greater trochanter",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          -0.01029,
+          0.20773,
+          0.00801
+        ],
+        "radius": 0.01902
+      }
+    },
+    {
+      "id": "lesser-trochanter-r",
+      "answer": "Right lesser trochanter",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          -0.00384,
+          0.16295,
+          -0.0036
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "lesser-trochanter-l",
+      "answer": "Left lesser trochanter",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          -0.00384,
+          0.16295,
+          -0.0036
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "intertrochanteric-line-r",
+      "answer": "Right intertrochanteric line",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          -0.02033,
+          0.17878,
+          0.0231
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "intertrochanteric-line-l",
+      "answer": "Left intertrochanteric line",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          -0.02033,
+          0.17878,
+          0.0231
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "intertrochanteric-crest-r",
+      "answer": "Right intertrochanteric crest",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          -0.02075,
+          0.18448,
+          -0.0009
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "intertrochanteric-crest-l",
+      "answer": "Left intertrochanteric crest",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          -0.02075,
+          0.18448,
+          -0.0009
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "linea-aspera-r",
+      "answer": "Right linea aspera",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.00203,
+          -0.00197,
+          0.00574
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "linea-aspera-l",
+      "answer": "Left linea aspera",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.00203,
+          -0.00197,
+          0.00574
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "medial-epicondyle-of-femur-r",
+      "answer": "Right medial epicondyle of femur",
+      "side": "right",
+      "aliases": [
+        "medial epicondyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.05925,
+          -0.19406,
+          -0.00824
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "medial-epicondyle-of-femur-l",
+      "answer": "Left medial epicondyle of femur",
+      "side": "left",
+      "aliases": [
+        "medial epicondyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.05925,
+          -0.19406,
+          -0.00824
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "lateral-epicondyle-of-femur-r",
+      "answer": "Right lateral epicondyle of femur",
+      "side": "right",
+      "aliases": [
+        "lateral epicondyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          -0.0229,
+          -0.20011,
+          -0.00824
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "lateral-epicondyle-of-femur-l",
+      "answer": "Left lateral epicondyle of femur",
+      "side": "left",
+      "aliases": [
+        "lateral epicondyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          -0.0229,
+          -0.20011,
+          -0.00824
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "medial-condyle-of-femur-r",
+      "answer": "Right medial condyle of femur",
+      "side": "right",
+      "aliases": [
+        "medial condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.04048,
+          -0.21708,
+          -0.03465
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "medial-condyle-of-femur-l",
+      "answer": "Left medial condyle of femur",
+      "side": "left",
+      "aliases": [
+        "medial condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.04048,
+          -0.21708,
+          -0.03465
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "lateral-condyle-of-femur-r",
+      "answer": "Right lateral condyle of femur",
+      "side": "right",
+      "aliases": [
+        "lateral condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          -0.00446,
+          -0.22121,
+          -0.01762
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "lateral-condyle-of-femur-l",
+      "answer": "Left lateral condyle of femur",
+      "side": "left",
+      "aliases": [
+        "lateral condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          -0.00446,
+          -0.22121,
+          -0.01762
+        ],
+        "radius": 0.01427
+      }
+    },
+    {
+      "id": "patellar-surface-of-femur-r",
+      "answer": "Right patellar surface of femur",
+      "side": "right",
+      "aliases": [
+        "patellar surface"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.01683,
+          -0.20305,
+          0.01848
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "patellar-surface-of-femur-l",
+      "answer": "Left patellar surface of femur",
+      "side": "left",
+      "aliases": [
+        "patellar surface"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.01683,
+          -0.20305,
+          0.01848
+        ],
+        "radius": 0.01189
+      }
+    },
+    {
+      "id": "medial-condyle-of-tibia-r",
+      "answer": "Right medial condyle of tibia",
+      "side": "right",
+      "aliases": [
+        "medial condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          0.03655,
+          0.11652,
+          0.00531
+        ],
+        "radius": 0.01491
+      }
+    },
+    {
+      "id": "medial-condyle-of-tibia-l",
+      "answer": "Left medial condyle of tibia",
+      "side": "left",
+      "aliases": [
+        "medial condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          0.03655,
+          0.11652,
+          0.00531
+        ],
+        "radius": 0.01491
+      }
+    },
+    {
+      "id": "lateral-condyle-of-tibia-r",
+      "answer": "Right lateral condyle of tibia",
+      "side": "right",
+      "aliases": [
+        "lateral condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          -0.03831,
+          0.11563,
+          0.00531
+        ],
+        "radius": 0.01491
+      }
+    },
+    {
+      "id": "lateral-condyle-of-tibia-l",
+      "answer": "Left lateral condyle of tibia",
+      "side": "left",
+      "aliases": [
+        "lateral condyle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          -0.03831,
+          0.11563,
+          0.00531
+        ],
+        "radius": 0.01491
+      }
+    },
+    {
+      "id": "intercondylar-eminence-r",
+      "answer": "Right intercondylar eminence",
+      "side": "right",
+      "aliases": [
+        "tibial spines"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          -0.00408,
+          0.13044,
+          -0.00191
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "intercondylar-eminence-l",
+      "answer": "Left intercondylar eminence",
+      "side": "left",
+      "aliases": [
+        "tibial spines"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          -0.00408,
+          0.13044,
+          -0.00191
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "tibial-tuberosity-r",
+      "answer": "Right tibial tuberosity",
+      "side": "right",
+      "aliases": [
+        "tuberosity of tibia"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          -0.00113,
+          0.08711,
+          0.03626
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "tibial-tuberosity-l",
+      "answer": "Left tibial tuberosity",
+      "side": "left",
+      "aliases": [
+        "tuberosity of tibia"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          -0.00113,
+          0.08711,
+          0.03626
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "anterior-border-of-tibia-r",
+      "answer": "Right anterior border of tibia",
+      "side": "right",
+      "aliases": [
+        "anterior crest",
+        "tibial crest",
+        "interosseous ridge",
+        "interosseous crest",
+        "anterior border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          0.00049,
+          -0.04883,
+          0.01894
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "anterior-border-of-tibia-l",
+      "answer": "Left anterior border of tibia",
+      "side": "left",
+      "aliases": [
+        "anterior crest",
+        "tibial crest",
+        "interosseous ridge",
+        "interosseous crest",
+        "anterior border"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          0.00049,
+          -0.04883,
+          0.01894
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "soleal-line-r",
+      "answer": "Right soleal line",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          0.00335,
+          0.04095,
+          0.00047
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "soleal-line-l",
+      "answer": "Left soleal line",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          0.00335,
+          0.04095,
+          0.00047
+        ],
+        "radius": 0.00932
+      }
+    },
+    {
+      "id": "medial-malleolus-r",
+      "answer": "Right medial malleolus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          0.02818,
+          -0.21669,
+          0.00201
+        ],
+        "radius": 0.01118
+      }
+    },
+    {
+      "id": "medial-malleolus-l",
+      "answer": "Left medial malleolus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          0.02818,
+          -0.21669,
+          0.00201
+        ],
+        "radius": 0.01118
+      }
+    },
+    {
+      "id": "head-of-fibula-r",
+      "answer": "Right head of fibula",
+      "side": "right",
+      "aliases": [
+        "fibular head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Fibula.r",
+        "point": [
+          -0.01571,
+          0.15076,
+          0.00584
+        ],
+        "radius": 0.01829
+      }
+    },
+    {
+      "id": "head-of-fibula-l",
+      "answer": "Left head of fibula",
+      "side": "left",
+      "aliases": [
+        "fibular head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Fibula.l",
+        "point": [
+          -0.01571,
+          0.15076,
+          0.00584
+        ],
+        "radius": 0.01829
+      }
+    },
+    {
+      "id": "lateral-malleolus-r",
+      "answer": "Right lateral malleolus",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Fibula.r",
+        "point": [
+          -0.00123,
+          -0.18618,
+          0.0007
+        ],
+        "radius": 0.01829
+      }
+    },
+    {
+      "id": "lateral-malleolus-l",
+      "answer": "Left lateral malleolus",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Fibula.l",
+        "point": [
+          -0.00123,
+          -0.18618,
+          0.0007
+        ],
+        "radius": 0.01829
+      }
+    },
+    {
+      "id": "base-of-patella-r",
+      "answer": "Right base of patella",
+      "side": "right",
+      "aliases": [
+        "base"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.r",
+        "point": [
+          0.00194,
+          0.01993,
+          0.00211
+        ],
+        "radius": 0.00384
+      }
+    },
+    {
+      "id": "base-of-patella-l",
+      "answer": "Left base of patella",
+      "side": "left",
+      "aliases": [
+        "base"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.l",
+        "point": [
+          0.00194,
+          0.01993,
+          0.00211
+        ],
+        "radius": 0.00384
+      }
+    },
+    {
+      "id": "apex-of-patella-r",
+      "answer": "Right apex of patella",
+      "side": "right",
+      "aliases": [
+        "apex"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.r",
+        "point": [
+          -0.0009,
+          -0.01964,
+          -0.0019
+        ],
+        "radius": 0.0032
+      }
+    },
+    {
+      "id": "apex-of-patella-l",
+      "answer": "Left apex of patella",
+      "side": "left",
+      "aliases": [
+        "apex"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.l",
+        "point": [
+          -0.0009,
+          -0.01964,
+          -0.0019
+        ],
+        "radius": 0.0032
+      }
+    },
+    {
+      "id": "lateral-articular-facet-of-patella-r",
+      "answer": "Right lateral articular facet of patella",
+      "side": "right",
+      "aliases": [
+        "facet for lateral condyle of femur",
+        "lateral facet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.r",
+        "point": [
+          -0.00765,
+          0.00086,
+          -0.00089
+        ],
+        "radius": 0.00384,
+        "facing": [
+          -0.1738,
+          0.268,
+          -0.9476
+        ]
+      }
+    },
+    {
+      "id": "lateral-articular-facet-of-patella-l",
+      "answer": "Left lateral articular facet of patella",
+      "side": "left",
+      "aliases": [
+        "facet for lateral condyle of femur",
+        "lateral facet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.l",
+        "point": [
+          -0.00765,
+          0.00086,
+          -0.00089
+        ],
+        "radius": 0.00384,
+        "facing": [
+          -0.1738,
+          0.268,
+          -0.9476
+        ]
+      }
+    },
+    {
+      "id": "medial-articular-facet-of-patella-r",
+      "answer": "Right medial articular facet of patella",
+      "side": "right",
+      "aliases": [
+        "facet for medial condyle of femur",
+        "medial facet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.r",
+        "point": [
+          0.01135,
+          0.00076,
+          -0.00774
+        ],
+        "radius": 0.00384,
+        "facing": [
+          0.5358,
+          0.3353,
+          -0.7749
+        ]
+      }
+    },
+    {
+      "id": "medial-articular-facet-of-patella-l",
+      "answer": "Left medial articular facet of patella",
+      "side": "left",
+      "aliases": [
+        "facet for medial condyle of femur",
+        "medial facet"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Patella.l",
+        "point": [
+          0.01135,
+          0.00076,
+          -0.00774
+        ],
+        "radius": 0.00384,
+        "facing": [
+          0.5358,
+          0.3353,
+          -0.7749
+        ]
+      }
+    },
+    {
+      "id": "calcaneal-tuberosity-r",
+      "answer": "Right calcaneal tuberosity",
+      "side": "right",
+      "aliases": [
+        "tuber calcanei",
+        "tuberosity of calcaneus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Calcaneus.r",
+        "point": [
+          0.00157,
+          -0.01147,
+          -0.04227
+        ],
+        "radius": 0.00619
+      }
+    },
+    {
+      "id": "calcaneal-tuberosity-l",
+      "answer": "Left calcaneal tuberosity",
+      "side": "left",
+      "aliases": [
+        "tuber calcanei",
+        "tuberosity of calcaneus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Calcaneus.l",
+        "point": [
+          0.00157,
+          -0.01147,
+          -0.04227
+        ],
+        "radius": 0.00619
+      }
+    },
+    {
+      "id": "posterior-inferior-iliac-spine-r",
+      "answer": "Right posterior inferior iliac spine",
+      "side": "right",
+      "aliases": [
+        "piis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.0208,
+          0.04686,
+          -0.06802
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "posterior-inferior-iliac-spine-l",
+      "answer": "Left posterior inferior iliac spine",
+      "side": "left",
+      "aliases": [
+        "piis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.0208,
+          0.04686,
+          -0.06802
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "lesser-sciatic-notch-r",
+      "answer": "Right lesser sciatic notch",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.r",
+        "point": [
+          0.01518,
+          -0.05384,
+          -0.03403
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "lesser-sciatic-notch-l",
+      "answer": "Left lesser sciatic notch",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Hip bone.l",
+        "point": [
+          0.01518,
+          -0.05384,
+          -0.03403
+        ],
+        "radius": 0.00724
+      }
+    },
+    {
+      "id": "adductor-tubercle-r",
+      "answer": "Right adductor tubercle",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.r",
+        "point": [
+          0.03268,
+          -0.15676,
+          -0.00544
+        ],
+        "radius": 0.00951
+      }
+    },
+    {
+      "id": "adductor-tubercle-l",
+      "answer": "Left adductor tubercle",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Femur.l",
+        "point": [
+          0.03268,
+          -0.15676,
+          -0.00544
+        ],
+        "radius": 0.00951
+      }
+    }
+  ]
+}
