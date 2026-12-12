@@ -17,6 +17,7 @@
     "stop": "lsof -ti:5173 -sTCP:LISTEN | xargs kill 2>/dev/null; echo stopped"
   },
   "dependencies": {
+    "firebase": "^13.5.0",
     "idb": "^8.0.4",
     "three": "^0.187.0",
     "ts-fsrs": "^5.4.2"

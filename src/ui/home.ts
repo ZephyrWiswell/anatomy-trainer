@@ -1,4 +1,4 @@
-import { backfillActivity, greeting, practicalGroups } from '../quiz/activity.ts';
+import { backfillActivity, greeting, practicalGroups, type DayActivity } from '../quiz/activity.ts';
 import { unitStats } from '../quiz/stats.ts';
 import { isDue } from '../srs/scheduler.ts';
 import { backupOverdue } from '../storage/backup.ts';
@@ -9,6 +9,32 @@ import { downloadBackup } from './settings.ts';
 import { practicalBars, practiceCalendar, progressRing } from './widgets.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+let lastHomeSync = 0;
+
+/** This device's practice plus other devices' (from the last sync), per day. */
+function combineActivity(own: Map<string, DayActivity>, remote: Map<string, DayActivity>): Map<string, DayActivity> {
+  const out = new Map(own);
+  for (const [date, r] of remote) {
+    const o = out.get(date);
+    out.set(date, { date, reviews: (o?.reviews ?? 0) + r.reviews, correct: (o?.correct ?? 0) + r.correct });
+  }
+  return out;
+}
+
+function ago(iso: string, now: Date): string {
+  const mins = Math.floor((now.getTime() - new Date(iso).getTime()) / 60_000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins} min ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours} hr ago`;
+  return `${Math.floor(hours / 24)} days ago`;
+}
+
+function syncText(state: string, lastSync: string | null, now: Date): string {
+  if (state === 'syncing') return 'Syncing…';
+  if (state === 'error') return 'Sync failed · will retry';
+  return lastSync ? `Synced ${ago(lastSync, now)}` : 'Signed in · syncing soon';
+}
 
 function backupText(settings: Settings, now: Date): string {
   if (!settings.lastExport) return 'Never backed up';
@@ -56,8 +82,13 @@ export function renderHome(app: App): Cleanup {
     } catch {
       // The calendar just starts empty if this fails.
     }
-    const [progress, activity] = await Promise.all([app.store.allProgress(), app.store.allActivity()]);
+    const [progress, own, remote] = await Promise.all([app.store.allProgress(), app.store.allActivity(), app.store.allRemoteActivity()]);
+    const activity = combineActivity(own, remote);
     const now = new Date();
+    if (app.sync.user && now.getTime() - lastHomeSync > 60_000) {
+      lastHomeSync = now.getTime();
+      void app.sync.request();
+    }
     const known = new Set(app.units.map((u) => u.id));
     const selected = new Set((settings.unitSelection ?? app.units.map((u) => u.id)).filter((id) => known.has(id)));
 
@@ -115,15 +146,33 @@ export function renderHome(app: App): Cleanup {
       practicalBars(practicalGroups(app.units), progress),
     );
 
-    const ok = !backupOverdue(settings, now);
-    page.append(h('footer', { className: 'home-foot' },
-      h('span', { className: ok ? 'dot ok' : 'dot' }),
-      h('span', { textContent: backupText(settings, now) }),
-      h('button', { textContent: 'Back up', onclick: async () => { if (await downloadBackup(app, showNotice)) void draw(); } }),
-      h('span', { className: 'spacer' }),
-      h('button', { className: 'link-btn', textContent: '⚙ Settings', onclick: () => app.go({ name: 'settings' }) }),
-    ));
+    const toSettings = () => app.go({ name: 'settings' });
+    const foot = h('footer', { className: 'home-foot' });
+    if (app.sync.user) {
+      const { state, lastSync } = app.sync.status;
+      foot.append(
+        h('span', { className: state === 'error' ? 'dot' : 'dot ok' }),
+        h('span', { textContent: syncText(state, lastSync, now) }),
+      );
+    } else {
+      const ok = !backupOverdue(settings, now);
+      foot.append(
+        h('span', { className: ok ? 'dot ok' : 'dot' }),
+        h('span', { textContent: backupText(settings, now) }),
+        h('button', { textContent: 'Back up', onclick: async () => { if (await downloadBackup(app, showNotice)) void draw(); } }),
+        h('button', { className: 'link-btn', textContent: 'Set up sync', onclick: toSettings }),
+      );
+    }
+    foot.append(h('span', { className: 'spacer' }), h('button', { className: 'link-btn', textContent: '⚙ Settings', onclick: toSettings }));
+    page.append(foot);
   }
+
+  // Redraw when sync finishes or the sign-in state changes (at most every half second).
+  let redraw: ReturnType<typeof setTimeout> | undefined;
+  const unsubscribe = app.sync.onChange(() => {
+    clearTimeout(redraw);
+    redraw = setTimeout(() => void draw(), 500);
+  });
 
   function unitChooser(selected: Set<string>, progress: Map<string, ItemProgress>, now: Date): HTMLElement {
     const persist = async () => {
@@ -158,5 +207,8 @@ export function renderHome(app: App): Cleanup {
     return list;
   }
 
-  return () => {};
+  return () => {
+    unsubscribe();
+    clearTimeout(redraw);
+  };
 }

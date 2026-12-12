@@ -42,7 +42,8 @@ function reviveDate(value: unknown): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-function parseEntry(raw: unknown): ItemProgress | null {
+/** Rebuilds one saved progress entry (dates may be strings), or null if it's malformed. */
+export function parseEntry(raw: unknown): ItemProgress | null {
   if (!isObj(raw) || typeof raw.itemId !== 'string' || raw.itemId === '') return null;
   if (!isNum(raw.againCount) || !isObj(raw.card)) return null;
   const c = raw.card;
@@ -100,7 +101,10 @@ export async function importBackup(store: Store, json: string): Promise<number> 
     if (!entry) throw new Error(NOT_A_BACKUP);
     progress.push(entry);
   }
-  await store.replaceAll(progress, sanitizeSettings(data.settings), parseActivity(data.activity));
+  // Sync identity belongs to this browser, not to the file.
+  const current = await store.getSettings();
+  const settings = { ...sanitizeSettings(data.settings), deviceId: current.deviceId, lastSync: current.lastSync };
+  await store.replaceAll(progress, settings, parseActivity(data.activity));
   return progress.length;
 }
 

@@ -18,6 +18,10 @@ export interface Settings {
   unitSelection: string[] | null;
   /** Set once the practice log has been filled in from existing progress. */
   activityBackfilled: boolean;
+  /** Random id for this browser, so synced practice counts from each device add up. */
+  deviceId: string | null;
+  /** When progress last synced successfully (ISO time). */
+  lastSync: string | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -27,23 +31,29 @@ export const DEFAULT_SETTINGS: Settings = {
   newToday: { date: '', count: 0 },
   unitSelection: null,
   activityBackfilled: false,
+  deviceId: null,
+  lastSync: null,
 };
 
 export interface Store {
   readonly persistent: boolean;
   allProgress(): Promise<Map<string, ItemProgress>>;
   putProgress(p: ItemProgress): Promise<void>;
+  putProgressMany(items: ItemProgress[]): Promise<void>;
   getSettings(): Promise<Settings>;
   putSettings(s: Settings): Promise<void>;
-  /** The practice log, keyed by local day (`YYYY-MM-DD`). */
+  /** This device's practice log, keyed by local day (`YYYY-MM-DD`). */
   allActivity(): Promise<Map<string, DayActivity>>;
   /** Counts one graded answer on that day. */
   addActivity(date: string, correct: boolean): Promise<void>;
+  /** Practice from other devices (summed per day), as of the last sync. */
+  allRemoteActivity(): Promise<Map<string, DayActivity>>;
+  replaceRemoteActivity(days: DayActivity[]): Promise<void>;
   /** Replaces progress, settings and the practice log (an omitted log is cleared). */
   replaceAll(progress: ItemProgress[], settings: Settings, activity?: DayActivity[]): Promise<void>;
 }
 
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const SETTINGS_KEY = 'settings';
 
 export async function openStore(name = 'anatomy-trainer'): Promise<Store> {
@@ -52,6 +62,7 @@ export async function openStore(name = 'anatomy-trainer'): Promise<Store> {
       if (!database.objectStoreNames.contains('progress')) database.createObjectStore('progress', { keyPath: 'itemId' });
       if (!database.objectStoreNames.contains('settings')) database.createObjectStore('settings');
       if (!database.objectStoreNames.contains('activity')) database.createObjectStore('activity', { keyPath: 'date' });
+      if (!database.objectStoreNames.contains('remoteActivity')) database.createObjectStore('remoteActivity', { keyPath: 'date' });
     },
   });
   return idbStore(db);
@@ -73,6 +84,11 @@ function idbStore(db: IDBPDatabase): Store {
     async putProgress(p) {
       await db.put('progress', p);
     },
+    async putProgressMany(items) {
+      const tx = db.transaction('progress', 'readwrite');
+      for (const p of items) await tx.store.put(p);
+      await tx.done;
+    },
     async getSettings() {
       const saved = (await db.get('settings', SETTINGS_KEY)) as Partial<Settings> | undefined;
       return { ...DEFAULT_SETTINGS, ...saved };
@@ -87,6 +103,16 @@ function idbStore(db: IDBPDatabase): Store {
     async addActivity(date, correct) {
       const tx = db.transaction('activity', 'readwrite');
       await tx.store.put(bump((await tx.store.get(date)) as DayActivity | undefined, date, correct));
+      await tx.done;
+    },
+    async allRemoteActivity() {
+      const rows = (await db.getAll('remoteActivity')) as DayActivity[];
+      return new Map(rows.map((r): [string, DayActivity] => [r.date, r]));
+    },
+    async replaceRemoteActivity(days) {
+      const tx = db.transaction('remoteActivity', 'readwrite');
+      await tx.store.clear();
+      for (const d of days) await tx.store.put(d);
       await tx.done;
     },
     async replaceAll(progress, settings, activity = []) {
@@ -107,6 +133,7 @@ function idbStore(db: IDBPDatabase): Store {
 export function memoryStore(): Store {
   const progress = new Map<string, ItemProgress>();
   const activity = new Map<string, DayActivity>();
+  let remote = new Map<string, DayActivity>();
   let settings: Settings = { ...DEFAULT_SETTINGS };
   return {
     persistent: false,
@@ -115,6 +142,9 @@ export function memoryStore(): Store {
     },
     async putProgress(p) {
       progress.set(p.itemId, p);
+    },
+    async putProgressMany(items) {
+      for (const p of items) progress.set(p.itemId, p);
     },
     async getSettings() {
       return { ...settings };
@@ -127,6 +157,12 @@ export function memoryStore(): Store {
     },
     async addActivity(date, correct) {
       activity.set(date, bump(activity.get(date), date, correct));
+    },
+    async allRemoteActivity() {
+      return new Map(remote);
+    },
+    async replaceRemoteActivity(days) {
+      remote = new Map(days.map((d) => [d.date, { ...d }]));
     },
     async replaceAll(rows, s, days = []) {
       progress.clear();

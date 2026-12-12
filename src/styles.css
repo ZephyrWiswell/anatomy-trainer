@@ -238,3 +238,12 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .home-foot .dot.ok { background: var(--good); }
 .home-foot button { padding: 4px 10px; font-size: 0.85rem; }
 .home-foot .spacer { flex: 1; }
+
+/* Settings: sync */
+.sync-box { display: grid; gap: 6px; }
+.sync-box p { margin: 0; }
+.email-form { display: grid; gap: 8px; max-width: 360px; margin-top: 6px; }
+.email-form input { width: 100%; }
+input[type='email'], input[type='password'] { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.sync-msg { font-weight: 500; }
+.small { font-size: 0.85rem; }

@@ -6,6 +6,7 @@ import type { App, Cleanup, Screen } from './ui/app.ts';
 import { renderHome } from './ui/home.ts';
 import { renderProgress } from './ui/progress.ts';
 import { renderSettings } from './ui/settings.ts';
+import { SyncManager } from './sync/sync.ts';
 import { renderStudy } from './ui/study.ts';
 import { Viewer } from './viewer/viewer.ts';
 
@@ -36,12 +37,17 @@ async function start(): Promise<void> {
     // WebGL unavailable: home still works for backups
   }
 
+  // Firebase is only downloaded once someone has signed in on this device.
+  const sync = new SyncManager(store, () => import('./sync/firebase.ts').then((m) => m.createFirebaseBackend()));
+  void sync.start();
+
   let cleanup: Cleanup | undefined;
   let currentScreen: Screen = { name: 'home' };
   const app: App = {
     units: loadUnits(),
     store,
     viewer,
+    sync,
     root,
     go(screen: Screen) {
       currentScreen = screen;
