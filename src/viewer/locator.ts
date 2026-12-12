@@ -16,6 +16,10 @@ export type LayerId = (typeof LAYERS)[number]['id'];
 const HIGHLIGHT_COLOR = 0x1fd65f;
 const FADED_OPACITY = 0.35;
 const FRAME_PADDING = 1.08;
+// Structures smaller than this fraction of the body's height (the ossicles) would be a pixel or
+// less at whole-body scale, so the view starts zoomed in on a region this big around them instead.
+const SMALL_FRACTION = 0.02;
+const REGION_FRACTION = 0.15; // about head-sized
 const AUTO_ROTATE_SPEED = 2; // per drawn frame (every other frame), i.e. slower than the main view
 // With every system on this view draws ~6 million triangles, so it draws every other frame
 // at a capped resolution to stay smooth on phones.
@@ -37,15 +41,19 @@ export class Locator {
   private readonly renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+  // Drawn last and over everything, so a structure buried under the other layers (the ossicles inside
+  // the skull) still shows. `transparent` puts it in the pass after the faded layers; renderOrder sorts it last there.
   private readonly highlight = new THREE.MeshStandardMaterial({
     color: HIGHLIGHT_COLOR, emissive: HIGHLIGHT_COLOR, emissiveIntensity: 0.45,
+    transparent: true, depthTest: false,
   });
   private readonly fadedByColor = new Map<number, THREE.MeshStandardMaterial>();
   private readonly models = new Map<string, LocatorModel>();
   private readonly loading = new Map<string, Promise<void>>();
   private enabled = new Set<string>(LAYERS.map((l) => l.model));
   private highlighted: THREE.Mesh[] = [];
-  private framedBox: THREE.Box3 | null = null;
+  private framedBox: THREE.Box3 | null = null; // the whole body
+  private smallTarget: THREE.Box3 | null = null; // the highlighted structure; framed up close if it's tiny
   private container: HTMLElement | null = null;
   private observer: ResizeObserver | null = null;
   private readonly controls: OrbitControls;
@@ -117,17 +125,27 @@ export class Locator {
 
   /** Highlights the pieces that make up one structure of `model` (none to clear). */
   show(model: string, nodes: string[]): void {
-    // A new structure starts from the whole body again, seen from the angle the student left it at.
-    if (this.userMoved) {
-      this.frame(this.camera.position.clone().sub(this.controls.target).normalize());
-      this.userMoved = false;
+    for (const mesh of this.highlighted) {
+      mesh.material = this.fadedFor(mesh);
+      mesh.renderOrder = 0;
     }
-    for (const mesh of this.highlighted) mesh.material = this.fadedFor(mesh);
     const source = this.models.get(model);
     const targets = nodes.map((n) => source?.nodes.get(n)).filter((t) => t !== undefined);
     this.highlighted = targets.flatMap((t) => ownMeshes(t));
-    for (const mesh of this.highlighted) mesh.material = this.highlight;
+    for (const mesh of this.highlighted) {
+      mesh.material = this.highlight;
+      mesh.renderOrder = 1;
+    }
     this.applyVisibility();
+    // A new structure starts from the whole body again (or the region around a tiny structure),
+    // seen from the angle the student left it at.
+    const before = this.viewBox();
+    this.smallTarget = this.highlighted.length > 0 ? meshesBox(this.highlighted) : null;
+    const after = this.viewBox();
+    if (this.userMoved || (before && after && !before.equals(after))) {
+      this.frame(this.camera.position.clone().sub(this.controls.target).normalize());
+      this.userMoved = false;
+    }
   }
 
   private ensure(model: string): Promise<void> {
@@ -187,24 +205,42 @@ export class Locator {
     }
   }
 
-  private frame(direction: THREE.Vector3 = VIEW_FRONT): void {
-    if (!this.framedBox) return;
-    // Fit the body's height and width separately; a bounding sphere wastes most of a tall, narrow frame.
-    const center = this.framedBox.getCenter(new THREE.Vector3());
-    const size = this.framedBox.getSize(new THREE.Vector3());
+  /** The region to frame: the whole body, or a head-sized region around a structure too small to see in it. */
+  private viewBox(): THREE.Box3 | null {
+    const body = this.framedBox;
+    const target = this.smallTarget;
+    if (!body || !target || target.isEmpty()) return body;
+    const height = body.getSize(new THREE.Vector3()).y;
+    const size = target.getSize(new THREE.Vector3());
+    if (Math.max(size.x, size.y, size.z) >= height * SMALL_FRACTION) return body;
+    const center = target.getCenter(new THREE.Vector3());
+    return new THREE.Box3().setFromCenterAndSize(center, new THREE.Vector3().setScalar(height * REGION_FRACTION));
+  }
+
+  /** How far back the camera must be to fit `box`, fitting height and width separately (a bounding sphere wastes most of a tall, narrow frame). */
+  private fitDistance(box: THREE.Box3): number {
+    const size = box.getSize(new THREE.Vector3());
     const vfov = THREE.MathUtils.degToRad(this.camera.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * this.camera.aspect);
     const fitHeight = (size.y / 2) * FRAME_PADDING / Math.tan(vfov / 2);
     const fitWidth = (size.x / 2) * FRAME_PADDING / Math.tan(hfov / 2);
-    const distance = Math.max(fitHeight, fitWidth) + size.z / 2;
+    return Math.max(fitHeight, fitWidth) + size.z / 2;
+  }
+
+  private frame(direction: THREE.Vector3 = VIEW_FRONT): void {
+    const box = this.viewBox();
+    if (!box || !this.framedBox) return;
+    const center = box.getCenter(new THREE.Vector3());
+    const distance = this.fitDistance(box);
+    const bodyDistance = this.fitDistance(this.framedBox);
     this.camera.position.copy(center).addScaledVector(direction, distance);
     this.camera.near = distance / 100;
-    this.camera.far = distance * 100;
+    this.camera.far = bodyDistance * 100;
     this.camera.lookAt(center);
     this.camera.updateProjectionMatrix();
     this.controls.target.copy(center);
     this.controls.minDistance = distance * 0.15; // close enough to see a small bone
-    this.controls.maxDistance = distance * 2;
+    this.controls.maxDistance = bodyDistance * 2; // a zoomed-in start can still zoom out to the whole body
     this.controls.update();
   }
 
