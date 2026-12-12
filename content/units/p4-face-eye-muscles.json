@@ -1,0 +1,712 @@
+{
+  "id": "p4-face-eye-muscles",
+  "title": "Practical 4 · Face, Jaw & Eye Muscles",
+  "order": 22,
+  "model": "muscular",
+  "items": [
+    {
+      "id": "frontalis-r",
+      "answer": "Right frontalis",
+      "side": "right",
+      "aliases": [
+        "frontal belly of occipitofrontalis",
+        "occipitofrontalis",
+        "frontalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Frontalis muscle.r"
+      }
+    },
+    {
+      "id": "frontalis-l",
+      "answer": "Left frontalis",
+      "side": "left",
+      "aliases": [
+        "frontal belly of occipitofrontalis",
+        "occipitofrontalis",
+        "frontalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Frontalis muscle.l"
+      }
+    },
+    {
+      "id": "occipitalis-r",
+      "answer": "Right occipitalis",
+      "side": "right",
+      "aliases": [
+        "occipital belly of occipitofrontalis",
+        "occipitofrontalis",
+        "occipitalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Occipitalis muscle.r"
+      }
+    },
+    {
+      "id": "occipitalis-l",
+      "answer": "Left occipitalis",
+      "side": "left",
+      "aliases": [
+        "occipital belly of occipitofrontalis",
+        "occipitofrontalis",
+        "occipitalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Occipitalis muscle.l"
+      }
+    },
+    {
+      "id": "epicranial-aponeurosis-r",
+      "answer": "Right epicranial aponeurosis",
+      "side": "right",
+      "aliases": [
+        "galea aponeurotica"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Epicranial aponeurosis.r"
+      }
+    },
+    {
+      "id": "epicranial-aponeurosis-l",
+      "answer": "Left epicranial aponeurosis",
+      "side": "left",
+      "aliases": [
+        "galea aponeurotica"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Epicranial aponeurosis.l"
+      }
+    },
+    {
+      "id": "orbicularis-oculi-r",
+      "answer": "Right orbicularis oculi",
+      "side": "right",
+      "aliases": [
+        "orbicularis oculi muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Orbital part of orbicularis oculi.r",
+        "parts": [
+          "Palpebral part of orbicularis oculi.r"
+        ]
+      }
+    },
+    {
+      "id": "orbicularis-oculi-l",
+      "answer": "Left orbicularis oculi",
+      "side": "left",
+      "aliases": [
+        "orbicularis oculi muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Orbital part of orbicularis oculi.l",
+        "parts": [
+          "Palpebral part of orbicularis oculi.l"
+        ]
+      }
+    },
+    {
+      "id": "corrugator-supercilii-r",
+      "answer": "Right corrugator supercilii",
+      "side": "right",
+      "aliases": [
+        "corrugator supercilii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Corrugator supercilii.r"
+      }
+    },
+    {
+      "id": "corrugator-supercilii-l",
+      "answer": "Left corrugator supercilii",
+      "side": "left",
+      "aliases": [
+        "corrugator supercilii muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Corrugator supercilii.l"
+      }
+    },
+    {
+      "id": "procerus-r",
+      "answer": "Right procerus",
+      "side": "right",
+      "aliases": [
+        "procerus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Procerus muscle.r"
+      }
+    },
+    {
+      "id": "procerus-l",
+      "answer": "Left procerus",
+      "side": "left",
+      "aliases": [
+        "procerus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Procerus muscle.l"
+      }
+    },
+    {
+      "id": "nasalis-r",
+      "answer": "Right nasalis",
+      "side": "right",
+      "aliases": [
+        "nasalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasalis muscle.r"
+      }
+    },
+    {
+      "id": "nasalis-l",
+      "answer": "Left nasalis",
+      "side": "left",
+      "aliases": [
+        "nasalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasalis muscle.l"
+      }
+    },
+    {
+      "id": "levator-labii-superioris-r",
+      "answer": "Right levator labii superioris",
+      "side": "right",
+      "aliases": [
+        "levator labii superioris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator labii superioris.r"
+      }
+    },
+    {
+      "id": "levator-labii-superioris-l",
+      "answer": "Left levator labii superioris",
+      "side": "left",
+      "aliases": [
+        "levator labii superioris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator labii superioris.l"
+      }
+    },
+    {
+      "id": "levator-anguli-oris-r",
+      "answer": "Right levator anguli oris",
+      "side": "right",
+      "aliases": [
+        "levator anguli oris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator anguli oris.r"
+      }
+    },
+    {
+      "id": "levator-anguli-oris-l",
+      "answer": "Left levator anguli oris",
+      "side": "left",
+      "aliases": [
+        "levator anguli oris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator anguli oris.l"
+      }
+    },
+    {
+      "id": "zygomaticus-major-r",
+      "answer": "Right zygomaticus major",
+      "side": "right",
+      "aliases": [
+        "zygomaticus major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zygomaticus major muscle.r"
+      }
+    },
+    {
+      "id": "zygomaticus-major-l",
+      "answer": "Left zygomaticus major",
+      "side": "left",
+      "aliases": [
+        "zygomaticus major muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zygomaticus major muscle.l"
+      }
+    },
+    {
+      "id": "zygomaticus-minor-r",
+      "answer": "Right zygomaticus minor",
+      "side": "right",
+      "aliases": [
+        "zygomaticus minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zygomaticus minor muscle.r"
+      }
+    },
+    {
+      "id": "zygomaticus-minor-l",
+      "answer": "Left zygomaticus minor",
+      "side": "left",
+      "aliases": [
+        "zygomaticus minor muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Zygomaticus minor muscle.l"
+      }
+    },
+    {
+      "id": "risorius-r",
+      "answer": "Right risorius",
+      "side": "right",
+      "aliases": [
+        "risorius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Risorius muscle.r"
+      }
+    },
+    {
+      "id": "risorius-l",
+      "answer": "Left risorius",
+      "side": "left",
+      "aliases": [
+        "risorius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Risorius muscle.l"
+      }
+    },
+    {
+      "id": "orbicularis-oris-r",
+      "answer": "Right orbicularis oris",
+      "side": "right",
+      "aliases": [
+        "orbicularis oris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Orbicularis oris muscle.r"
+      }
+    },
+    {
+      "id": "orbicularis-oris-l",
+      "answer": "Left orbicularis oris",
+      "side": "left",
+      "aliases": [
+        "orbicularis oris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Orbicularis oris muscle.l"
+      }
+    },
+    {
+      "id": "depressor-anguli-oris-r",
+      "answer": "Right depressor anguli oris",
+      "side": "right",
+      "aliases": [
+        "depressor anguli oris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Depressor anguli oris.r"
+      }
+    },
+    {
+      "id": "depressor-anguli-oris-l",
+      "answer": "Left depressor anguli oris",
+      "side": "left",
+      "aliases": [
+        "depressor anguli oris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Depressor anguli oris.l"
+      }
+    },
+    {
+      "id": "depressor-labii-inferioris-r",
+      "answer": "Right depressor labii inferioris",
+      "side": "right",
+      "aliases": [
+        "depressor labii inferioris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Depressor labii inferioris.r"
+      }
+    },
+    {
+      "id": "depressor-labii-inferioris-l",
+      "answer": "Left depressor labii inferioris",
+      "side": "left",
+      "aliases": [
+        "depressor labii inferioris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Depressor labii inferioris.l"
+      }
+    },
+    {
+      "id": "mentalis-r",
+      "answer": "Right mentalis",
+      "side": "right",
+      "aliases": [
+        "mentalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Mentalis muscle.r"
+      }
+    },
+    {
+      "id": "mentalis-l",
+      "answer": "Left mentalis",
+      "side": "left",
+      "aliases": [
+        "mentalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Mentalis muscle.l"
+      }
+    },
+    {
+      "id": "masseter-r",
+      "answer": "Right masseter",
+      "side": "right",
+      "aliases": [
+        "masseter muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial part of masseter.r",
+        "parts": [
+          "Deep part of masseter.r"
+        ]
+      }
+    },
+    {
+      "id": "masseter-l",
+      "answer": "Left masseter",
+      "side": "left",
+      "aliases": [
+        "masseter muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superficial part of masseter.l",
+        "parts": [
+          "Deep part of masseter.l"
+        ]
+      }
+    },
+    {
+      "id": "temporalis-r",
+      "answer": "Right temporalis",
+      "side": "right",
+      "aliases": [
+        "temporalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Temporalis muscle.r"
+      }
+    },
+    {
+      "id": "temporalis-l",
+      "answer": "Left temporalis",
+      "side": "left",
+      "aliases": [
+        "temporalis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Temporalis muscle.l"
+      }
+    },
+    {
+      "id": "medial-pterygoid-r",
+      "answer": "Right medial pterygoid",
+      "side": "right",
+      "aliases": [
+        "medial pterygoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial pterygoid muscle.r"
+      }
+    },
+    {
+      "id": "medial-pterygoid-l",
+      "answer": "Left medial pterygoid",
+      "side": "left",
+      "aliases": [
+        "medial pterygoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial pterygoid muscle.l"
+      }
+    },
+    {
+      "id": "lateral-pterygoid-r",
+      "answer": "Right lateral pterygoid",
+      "side": "right",
+      "aliases": [
+        "lateral pterygoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior head of lateral pterygoid muscle.r",
+        "parts": [
+          "Inferior head of lateral pterygoid muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "lateral-pterygoid-l",
+      "answer": "Left lateral pterygoid",
+      "side": "left",
+      "aliases": [
+        "lateral pterygoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior head of lateral pterygoid muscle.l",
+        "parts": [
+          "Inferior head of lateral pterygoid muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "platysma-r",
+      "answer": "Right platysma",
+      "side": "right",
+      "aliases": [
+        "platysma muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Platysma.r"
+      }
+    },
+    {
+      "id": "platysma-l",
+      "answer": "Left platysma",
+      "side": "left",
+      "aliases": [
+        "platysma muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Platysma.l"
+      }
+    },
+    {
+      "id": "superior-rectus-r",
+      "answer": "Right superior rectus",
+      "side": "right",
+      "aliases": [
+        "superior rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior rectus muscle.r"
+      }
+    },
+    {
+      "id": "superior-rectus-l",
+      "answer": "Left superior rectus",
+      "side": "left",
+      "aliases": [
+        "superior rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior rectus muscle.l"
+      }
+    },
+    {
+      "id": "inferior-rectus-r",
+      "answer": "Right inferior rectus",
+      "side": "right",
+      "aliases": [
+        "inferior rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior rectus muscle.r"
+      }
+    },
+    {
+      "id": "inferior-rectus-l",
+      "answer": "Left inferior rectus",
+      "side": "left",
+      "aliases": [
+        "inferior rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior rectus muscle.l"
+      }
+    },
+    {
+      "id": "medial-rectus-r",
+      "answer": "Right medial rectus",
+      "side": "right",
+      "aliases": [
+        "medial rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial rectus muscle.r"
+      }
+    },
+    {
+      "id": "medial-rectus-l",
+      "answer": "Left medial rectus",
+      "side": "left",
+      "aliases": [
+        "medial rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial rectus muscle.l"
+      }
+    },
+    {
+      "id": "lateral-rectus-r",
+      "answer": "Right lateral rectus",
+      "side": "right",
+      "aliases": [
+        "lateral rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral rectus muscle.r"
+      }
+    },
+    {
+      "id": "lateral-rectus-l",
+      "answer": "Left lateral rectus",
+      "side": "left",
+      "aliases": [
+        "lateral rectus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral rectus muscle.l"
+      }
+    },
+    {
+      "id": "superior-oblique-r",
+      "answer": "Right superior oblique",
+      "side": "right",
+      "aliases": [
+        "superior oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior oblique muscle.r",
+        "parts": [
+          "Trochlea of superior oblique muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "superior-oblique-l",
+      "answer": "Left superior oblique",
+      "side": "left",
+      "aliases": [
+        "superior oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior oblique muscle.l",
+        "parts": [
+          "Trochlea of superior oblique muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "inferior-oblique-r",
+      "answer": "Right inferior oblique",
+      "side": "right",
+      "aliases": [
+        "inferior oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior oblique muscle.r"
+      }
+    },
+    {
+      "id": "inferior-oblique-l",
+      "answer": "Left inferior oblique",
+      "side": "left",
+      "aliases": [
+        "inferior oblique muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior oblique muscle.l"
+      }
+    },
+    {
+      "id": "levator-palpebrae-superioris-r",
+      "answer": "Right levator palpebrae superioris",
+      "side": "right",
+      "aliases": [
+        "levator palpebrae superioris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator palpebrae superioris.r"
+      }
+    },
+    {
+      "id": "levator-palpebrae-superioris-l",
+      "answer": "Left levator palpebrae superioris",
+      "side": "left",
+      "aliases": [
+        "levator palpebrae superioris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator palpebrae superioris.l"
+      }
+    }
+  ]
+}

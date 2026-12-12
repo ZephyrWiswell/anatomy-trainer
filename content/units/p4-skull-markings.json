@@ -1,0 +1,1015 @@
+{
+  "id": "p4-skull-markings",
+  "title": "Practical 4 · Skull, Hyoid & Larynx",
+  "order": 29,
+  "model": "skeletal",
+  "items": [
+    {
+      "id": "supraorbital-foramen",
+      "answer": "Supraorbital foramen",
+      "aliases": [
+        "supraorbital notch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Frontal bone",
+        "point": [
+          -0.02692,
+          -0.00909,
+          0.03356
+        ],
+        "radius": 0.00441
+      }
+    },
+    {
+      "id": "infraorbital-foramen-r",
+      "answer": "Right infraorbital foramen",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Maxilla.r",
+        "point": [
+          -0.0077,
+          0.00937,
+          0.00837
+        ],
+        "radius": 0.00294
+      }
+    },
+    {
+      "id": "infraorbital-foramen-l",
+      "answer": "Left infraorbital foramen",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Maxilla.l",
+        "point": [
+          -0.0077,
+          0.00937,
+          0.00837
+        ],
+        "radius": 0.00294
+      }
+    },
+    {
+      "id": "incisive-fossa-r",
+      "answer": "Right incisive fossa",
+      "side": "right",
+      "aliases": [
+        "incisive foramen"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Maxilla.r",
+        "point": [
+          0.01496,
+          -0.01505,
+          0.02121
+        ],
+        "radius": 0.00294,
+        "facing": [
+          -0.0922,
+          -0.5116,
+          -0.8542
+        ]
+      }
+    },
+    {
+      "id": "incisive-fossa-l",
+      "answer": "Left incisive fossa",
+      "side": "left",
+      "aliases": [
+        "incisive foramen"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Maxilla.l",
+        "point": [
+          0.01496,
+          -0.01505,
+          0.02121
+        ],
+        "radius": 0.00294,
+        "facing": [
+          -0.0922,
+          -0.5116,
+          -0.8542
+        ]
+      }
+    },
+    {
+      "id": "mental-foramen",
+      "answer": "Mental foramen",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Mandible",
+        "point": [
+          -0.02451,
+          -0.02474,
+          0.0217
+        ],
+        "radius": 0.00311
+      }
+    },
+    {
+      "id": "mandibular-condyle",
+      "answer": "Mandibular condyle",
+      "aliases": [
+        "condylar process",
+        "condyle of mandible",
+        "head of mandible"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Mandible",
+        "point": [
+          -0.0465,
+          0.03494,
+          -0.03236
+        ],
+        "radius": 0.00389
+      }
+    },
+    {
+      "id": "coronoid-process-of-mandible",
+      "answer": "Coronoid process of mandible",
+      "aliases": [
+        "coronoid process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Mandible",
+        "point": [
+          -0.04133,
+          0.01812,
+          -0.00779
+        ],
+        "radius": 0.00389
+      }
+    },
+    {
+      "id": "ramus-of-mandible",
+      "answer": "Ramus of mandible",
+      "aliases": [
+        "ramus",
+        "mandibular ramus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Mandible",
+        "point": [
+          -0.04366,
+          0.00408,
+          -0.02581
+        ],
+        "radius": 0.00544
+      }
+    },
+    {
+      "id": "angle-of-mandible",
+      "answer": "Angle of mandible",
+      "aliases": [
+        "mandibular angle",
+        "gonial angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Mandible",
+        "point": [
+          -0.03902,
+          -0.01325,
+          -0.0298
+        ],
+        "radius": 0.00389
+      }
+    },
+    {
+      "id": "body-of-mandible",
+      "answer": "Body of mandible",
+      "aliases": [
+        "mandibular body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Mandible",
+        "point": [
+          -0.03185,
+          -0.02886,
+          0.00286
+        ],
+        "radius": 0.00544
+      }
+    },
+    {
+      "id": "mastoid-process-r",
+      "answer": "Right mastoid process",
+      "side": "right",
+      "aliases": [
+        "mastoid process of temporal bone"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.r",
+        "point": [
+          0.00112,
+          -0.02197,
+          -0.01825
+        ],
+        "radius": 0.00411
+      }
+    },
+    {
+      "id": "mastoid-process-l",
+      "answer": "Left mastoid process",
+      "side": "left",
+      "aliases": [
+        "mastoid process of temporal bone"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.l",
+        "point": [
+          0.00112,
+          -0.02197,
+          -0.01825
+        ],
+        "radius": 0.00411
+      }
+    },
+    {
+      "id": "styloid-process-r",
+      "answer": "Right styloid process",
+      "side": "right",
+      "aliases": [
+        "styloid process of temporal bone"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.r",
+        "point": [
+          0.00881,
+          -0.03387,
+          0.00741
+        ],
+        "radius": 0.00274
+      }
+    },
+    {
+      "id": "styloid-process-l",
+      "answer": "Left styloid process",
+      "side": "left",
+      "aliases": [
+        "styloid process of temporal bone"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.l",
+        "point": [
+          0.00881,
+          -0.03387,
+          0.00741
+        ],
+        "radius": 0.00274
+      }
+    },
+    {
+      "id": "zygomatic-process-of-temporal-bone-r",
+      "answer": "Right zygomatic process of temporal bone",
+      "side": "right",
+      "aliases": [
+        "zygomatic process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.r",
+        "point": [
+          -0.01371,
+          -0.00373,
+          0.04394
+        ],
+        "radius": 0.00342
+      }
+    },
+    {
+      "id": "zygomatic-process-of-temporal-bone-l",
+      "answer": "Left zygomatic process of temporal bone",
+      "side": "left",
+      "aliases": [
+        "zygomatic process"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.l",
+        "point": [
+          -0.01371,
+          -0.00373,
+          0.04394
+        ],
+        "radius": 0.00342
+      }
+    },
+    {
+      "id": "external-acoustic-meatus-r",
+      "answer": "Right external acoustic meatus",
+      "side": "right",
+      "aliases": [
+        "external auditory meatus",
+        "external acoustic meatus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.r",
+        "point": [
+          -0.00477,
+          -0.00411,
+          -0.00187
+        ],
+        "radius": 0.00342
+      }
+    },
+    {
+      "id": "external-acoustic-meatus-l",
+      "answer": "Left external acoustic meatus",
+      "side": "left",
+      "aliases": [
+        "external auditory meatus",
+        "external acoustic meatus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.l",
+        "point": [
+          -0.00477,
+          -0.00411,
+          -0.00187
+        ],
+        "radius": 0.00342
+      }
+    },
+    {
+      "id": "petrous-part-of-temporal-bone-r",
+      "answer": "Right petrous part of temporal bone",
+      "side": "right",
+      "aliases": [
+        "petrous portion",
+        "petrous part"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.r",
+        "point": [
+          0.0225,
+          -0.0049,
+          -0.00669
+        ],
+        "radius": 0.00548
+      }
+    },
+    {
+      "id": "petrous-part-of-temporal-bone-l",
+      "answer": "Left petrous part of temporal bone",
+      "side": "left",
+      "aliases": [
+        "petrous portion",
+        "petrous part"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.l",
+        "point": [
+          0.0225,
+          -0.0049,
+          -0.00669
+        ],
+        "radius": 0.00548
+      }
+    },
+    {
+      "id": "carotid-canal-r",
+      "answer": "Right carotid canal",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.r",
+        "point": [
+          0.01936,
+          -0.00845,
+          0.00776
+        ],
+        "radius": 0.00274
+      }
+    },
+    {
+      "id": "carotid-canal-l",
+      "answer": "Left carotid canal",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.l",
+        "point": [
+          0.01936,
+          -0.00845,
+          0.00776
+        ],
+        "radius": 0.00274
+      }
+    },
+    {
+      "id": "squamous-suture-r",
+      "answer": "Right squamous suture",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.r",
+        "point": [
+          -0.02086,
+          0.04055,
+          0.00985
+        ],
+        "radius": 0.00342
+      }
+    },
+    {
+      "id": "squamous-suture-l",
+      "answer": "Left squamous suture",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Temporal bone.l",
+        "point": [
+          -0.02086,
+          0.04055,
+          0.00985
+        ],
+        "radius": 0.00342
+      }
+    },
+    {
+      "id": "foramen-magnum",
+      "answer": "Foramen magnum",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Occipital bone",
+        "point": [
+          0.00839,
+          -0.03668,
+          0.04559
+        ],
+        "radius": 0.00785
+      }
+    },
+    {
+      "id": "external-occipital-protuberance",
+      "answer": "External occipital protuberance",
+      "aliases": [
+        "inion"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Occipital bone",
+        "point": [
+          0.00667,
+          0.02823,
+          -0.04558
+        ],
+        "radius": 0.00491
+      }
+    },
+    {
+      "id": "superior-nuchal-line",
+      "answer": "Superior nuchal line",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Occipital bone",
+        "point": [
+          -0.02147,
+          -0.00017,
+          -0.03826
+        ],
+        "radius": 0.00491
+      }
+    },
+    {
+      "id": "inferior-nuchal-line",
+      "answer": "Inferior nuchal line",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Occipital bone",
+        "point": [
+          -0.01431,
+          -0.01862,
+          -0.02623
+        ],
+        "radius": 0.00491
+      }
+    },
+    {
+      "id": "occipital-condyle",
+      "answer": "Occipital condyle",
+      "aliases": [
+        "occipital condyles"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Occipital bone",
+        "point": [
+          -0.01742,
+          -0.04404,
+          0.03553
+        ],
+        "radius": 0.00491
+      }
+    },
+    {
+      "id": "jugular-foramen",
+      "answer": "Jugular foramen",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Occipital bone",
+        "point": [
+          -0.02687,
+          -0.03957,
+          0.04198
+        ],
+        "radius": 0.00393
+      }
+    },
+    {
+      "id": "hypoglossal-canal",
+      "answer": "Hypoglossal canal",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Occipital bone",
+        "point": [
+          -0.01908,
+          -0.02685,
+          0.0413
+        ],
+        "radius": 0.00393
+      }
+    },
+    {
+      "id": "sella-turcica",
+      "answer": "Sella turcica",
+      "aliases": [
+        "hypophyseal fossa",
+        "pituitary fossa"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          0,
+          0.01495,
+          -0.00098
+        ],
+        "radius": 0.0042
+      }
+    },
+    {
+      "id": "greater-wing-of-sphenoid",
+      "answer": "Greater wing of sphenoid",
+      "aliases": [
+        "greater wing"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.04724,
+          0.00367,
+          0.00701
+        ],
+        "radius": 0.0056
+      }
+    },
+    {
+      "id": "lesser-wing-of-sphenoid",
+      "answer": "Lesser wing of sphenoid",
+      "aliases": [
+        "lesser wing"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.02725,
+          0.02235,
+          0.01149
+        ],
+        "radius": 0.0042
+      }
+    },
+    {
+      "id": "foramen-ovale",
+      "answer": "Foramen ovale",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.02394,
+          -0.00089,
+          -0.00098
+        ],
+        "radius": 0.00245
+      }
+    },
+    {
+      "id": "foramen-spinosum",
+      "answer": "Foramen spinosum",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.03047,
+          -0.00269,
+          -0.0063
+        ],
+        "radius": 0.0021
+      }
+    },
+    {
+      "id": "foramen-lacerum",
+      "answer": "Foramen lacerum",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.01306,
+          0.00379,
+          -0.00896
+        ],
+        "radius": 0.00245
+      }
+    },
+    {
+      "id": "optic-canal",
+      "answer": "Optic canal",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.01088,
+          0.01416,
+          0.01434
+        ],
+        "radius": 0.00245
+      }
+    },
+    {
+      "id": "superior-orbital-fissure",
+      "answer": "Superior orbital fissure",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.02177,
+          0.00506,
+          0.01026
+        ],
+        "radius": 0.0028
+      }
+    },
+    {
+      "id": "pterygoid-process",
+      "answer": "Pterygoid process",
+      "aliases": [
+        "pterygoid plates"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sphenoid bone",
+        "point": [
+          -0.02772,
+          -0.03346,
+          0.0029
+        ],
+        "radius": 0.0035
+      }
+    },
+    {
+      "id": "crista-galli",
+      "answer": "Crista galli",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Ethmoid bone",
+        "point": [
+          0,
+          0.01836,
+          0.00549
+        ],
+        "radius": 0.00211
+      }
+    },
+    {
+      "id": "cribriform-plate",
+      "answer": "Cribriform plate",
+      "aliases": [
+        "cribriform plates"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ethmoid bone",
+        "point": [
+          -0.0045,
+          0.00749,
+          -0.00233
+        ],
+        "radius": 0.00211
+      }
+    },
+    {
+      "id": "perpendicular-plate-of-ethmoid",
+      "answer": "Perpendicular plate of ethmoid",
+      "aliases": [
+        "perpendicular plate"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ethmoid bone",
+        "point": [
+          0,
+          -0.01319,
+          0.01078
+        ],
+        "radius": 0.00246
+      }
+    },
+    {
+      "id": "middle-nasal-concha",
+      "answer": "Middle nasal concha",
+      "aliases": [
+        "middle nasal conchae",
+        "middle concha"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ethmoid bone",
+        "point": [
+          -0.0045,
+          -0.01122,
+          0.00721
+        ],
+        "radius": 0.00211
+      }
+    },
+    {
+      "id": "body-of-hyoid",
+      "answer": "Body of hyoid",
+      "aliases": [
+        "hyoid body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hyoid bone",
+        "point": [
+          0,
+          -0.00265,
+          0.01366
+        ],
+        "radius": 0.00367
+      }
+    },
+    {
+      "id": "greater-horn-of-hyoid",
+      "answer": "Greater horn of hyoid",
+      "aliases": [
+        "greater cornu",
+        "greater horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hyoid bone",
+        "point": [
+          -0.02239,
+          0.00571,
+          -0.02164
+        ],
+        "radius": 0.00306
+      }
+    },
+    {
+      "id": "lesser-horn-of-hyoid",
+      "answer": "Lesser horn of hyoid",
+      "aliases": [
+        "lesser cornu",
+        "lesser horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Hyoid bone",
+        "point": [
+          -0.01365,
+          0.00176,
+          0.00721
+        ],
+        "radius": 0.00214
+      }
+    },
+    {
+      "id": "coronal-suture-r",
+      "answer": "Right coronal suture",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Parietal bone.r",
+        "point": [
+          0.01989,
+          0.03819,
+          0.0553
+        ],
+        "radius": 0.00594
+      }
+    },
+    {
+      "id": "coronal-suture-l",
+      "answer": "Left coronal suture",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Parietal bone.l",
+        "point": [
+          -0.02408,
+          0.03611,
+          0.05746
+        ],
+        "radius": 0.00604
+      }
+    },
+    {
+      "id": "sagittal-suture-r",
+      "answer": "Right sagittal suture",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Parietal bone.r",
+        "point": [
+          0.02633,
+          0.04371,
+          0.00887
+        ],
+        "radius": 0.00594
+      }
+    },
+    {
+      "id": "sagittal-suture-l",
+      "answer": "Left sagittal suture",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Parietal bone.l",
+        "point": [
+          -0.02537,
+          0.04171,
+          0.01318
+        ],
+        "radius": 0.00604
+      }
+    },
+    {
+      "id": "lambdoid-suture-r",
+      "answer": "Right lambdoid suture",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Parietal bone.r",
+        "point": [
+          -0.01534,
+          -0.02488,
+          -0.05705
+        ],
+        "radius": 0.00594
+      }
+    },
+    {
+      "id": "lambdoid-suture-l",
+      "answer": "Left lambdoid suture",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Parietal bone.l",
+        "point": [
+          0.01764,
+          -0.02708,
+          -0.05593
+        ],
+        "radius": 0.00604
+      }
+    },
+    {
+      "id": "frontal-sinus",
+      "answer": "Frontal sinus",
+      "aliases": [
+        "sinus of frontal bone"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sinus of frontal bone"
+      }
+    },
+    {
+      "id": "sphenoid-sinus",
+      "answer": "Sphenoid sinus",
+      "aliases": [
+        "sphenoidal sinus",
+        "sinus of sphenoid bone"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sinus of sphenoid bone"
+      }
+    },
+    {
+      "id": "ethmoid-air-cells",
+      "answer": "Ethmoid air cells",
+      "aliases": [
+        "ethmoid sinus",
+        "ethmoidal cells",
+        "ethmoid cells",
+        "ethmoid sinuses"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior cells of ethmoid bone.r",
+        "parts": [
+          "Anterior cells of ethmoid bone.l",
+          "Middle cells of ethmoid bone.r",
+          "Middle cells of ethmoid bone.l",
+          "Posterior cells of ethmoid bone.r",
+          "Posterior cells of ethmoid bone.l"
+        ]
+      }
+    },
+    {
+      "id": "thyroid-cartilage",
+      "answer": "Thyroid cartilage",
+      "aliases": [
+        "adams apple"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Thyroid cartilage"
+      }
+    },
+    {
+      "id": "cricoid-cartilage",
+      "answer": "Cricoid cartilage",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Cricoid cartilage"
+      }
+    },
+    {
+      "id": "arytenoid-cartilages",
+      "answer": "Arytenoid cartilages",
+      "aliases": [
+        "arytenoid cartilage",
+        "arytenoids"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Arytenoid cartilage.r",
+        "parts": [
+          "Arytenoid cartilage.l"
+        ]
+      }
+    },
+    {
+      "id": "nasal-septal-cartilage",
+      "answer": "Nasal septal cartilage",
+      "aliases": [
+        "septal cartilage",
+        "cartilage of nasal septum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Nasal septal cartilage"
+      }
+    }
+  ]
+}

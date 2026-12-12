@@ -1,0 +1,490 @@
+{
+  "id": "p4-neck-muscles",
+  "title": "Practical 4 · Neck Muscles",
+  "order": 23,
+  "model": "muscular",
+  "items": [
+    {
+      "id": "sternocleidomastoid-r",
+      "answer": "Right sternocleidomastoid",
+      "side": "right",
+      "aliases": [
+        "scm",
+        "sternocleidomastoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sternocleidomastoid muscle.r"
+      }
+    },
+    {
+      "id": "sternocleidomastoid-l",
+      "answer": "Left sternocleidomastoid",
+      "side": "left",
+      "aliases": [
+        "scm",
+        "sternocleidomastoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sternocleidomastoid muscle.l"
+      }
+    },
+    {
+      "id": "anterior-belly-of-digastric-r",
+      "answer": "Right anterior belly of digastric",
+      "side": "right",
+      "aliases": [
+        "digastric",
+        "digastric anterior belly"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior belly of digastric muscle.r"
+      }
+    },
+    {
+      "id": "anterior-belly-of-digastric-l",
+      "answer": "Left anterior belly of digastric",
+      "side": "left",
+      "aliases": [
+        "digastric",
+        "digastric anterior belly"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior belly of digastric muscle.l"
+      }
+    },
+    {
+      "id": "posterior-belly-of-digastric-r",
+      "answer": "Right posterior belly of digastric",
+      "side": "right",
+      "aliases": [
+        "digastric",
+        "digastric posterior belly"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior belly of digastric muscle.r"
+      }
+    },
+    {
+      "id": "posterior-belly-of-digastric-l",
+      "answer": "Left posterior belly of digastric",
+      "side": "left",
+      "aliases": [
+        "digastric",
+        "digastric posterior belly"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior belly of digastric muscle.l"
+      }
+    },
+    {
+      "id": "stylohyoid-r",
+      "answer": "Right stylohyoid",
+      "side": "right",
+      "aliases": [
+        "stylohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Stylohyoid muscle.r"
+      }
+    },
+    {
+      "id": "stylohyoid-l",
+      "answer": "Left stylohyoid",
+      "side": "left",
+      "aliases": [
+        "stylohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Stylohyoid muscle.l"
+      }
+    },
+    {
+      "id": "mylohyoid-r",
+      "answer": "Right mylohyoid",
+      "side": "right",
+      "aliases": [
+        "mylohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Mylohyoid muscle.r"
+      }
+    },
+    {
+      "id": "mylohyoid-l",
+      "answer": "Left mylohyoid",
+      "side": "left",
+      "aliases": [
+        "mylohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Mylohyoid muscle.l"
+      }
+    },
+    {
+      "id": "geniohyoid-r",
+      "answer": "Right geniohyoid",
+      "side": "right",
+      "aliases": [
+        "geniohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Geniohyoid muscle.r"
+      }
+    },
+    {
+      "id": "geniohyoid-l",
+      "answer": "Left geniohyoid",
+      "side": "left",
+      "aliases": [
+        "geniohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Geniohyoid muscle.l"
+      }
+    },
+    {
+      "id": "genioglossus-r",
+      "answer": "Right genioglossus",
+      "side": "right",
+      "aliases": [
+        "genioglossus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Genioglossus muscle.r"
+      }
+    },
+    {
+      "id": "genioglossus-l",
+      "answer": "Left genioglossus",
+      "side": "left",
+      "aliases": [
+        "genioglossus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Genioglossus muscle.l"
+      }
+    },
+    {
+      "id": "hyoglossus-r",
+      "answer": "Right hyoglossus",
+      "side": "right",
+      "aliases": [
+        "hyoglossus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hyoglossus muscle.r"
+      }
+    },
+    {
+      "id": "hyoglossus-l",
+      "answer": "Left hyoglossus",
+      "side": "left",
+      "aliases": [
+        "hyoglossus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hyoglossus muscle.l"
+      }
+    },
+    {
+      "id": "sternohyoid-r",
+      "answer": "Right sternohyoid",
+      "side": "right",
+      "aliases": [
+        "sternohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sternohyoid muscle.r"
+      }
+    },
+    {
+      "id": "sternohyoid-l",
+      "answer": "Left sternohyoid",
+      "side": "left",
+      "aliases": [
+        "sternohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sternohyoid muscle.l"
+      }
+    },
+    {
+      "id": "sternothyroid-r",
+      "answer": "Right sternothyroid",
+      "side": "right",
+      "aliases": [
+        "sternothyroid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sternothyroid muscle.r"
+      }
+    },
+    {
+      "id": "sternothyroid-l",
+      "answer": "Left sternothyroid",
+      "side": "left",
+      "aliases": [
+        "sternothyroid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sternothyroid muscle.l"
+      }
+    },
+    {
+      "id": "thyrohyoid-r",
+      "answer": "Right thyrohyoid",
+      "side": "right",
+      "aliases": [
+        "thyrohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Thyrohyoid muscle.r"
+      }
+    },
+    {
+      "id": "thyrohyoid-l",
+      "answer": "Left thyrohyoid",
+      "side": "left",
+      "aliases": [
+        "thyrohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Thyrohyoid muscle.l"
+      }
+    },
+    {
+      "id": "omohyoid-r",
+      "answer": "Right omohyoid",
+      "side": "right",
+      "aliases": [
+        "omohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Omohyoid muscle.r"
+      }
+    },
+    {
+      "id": "omohyoid-l",
+      "answer": "Left omohyoid",
+      "side": "left",
+      "aliases": [
+        "omohyoid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Omohyoid muscle.l"
+      }
+    },
+    {
+      "id": "cricothyroid-r",
+      "answer": "Right cricothyroid",
+      "side": "right",
+      "aliases": [
+        "cricothyroid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Straight part of cricothyroid muscle.r",
+        "parts": [
+          "Oblique part of cricothyroid muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "cricothyroid-l",
+      "answer": "Left cricothyroid",
+      "side": "left",
+      "aliases": [
+        "cricothyroid muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Straight part of cricothyroid muscle.l",
+        "parts": [
+          "Oblique part of cricothyroid muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "anterior-scalene-r",
+      "answer": "Right anterior scalene",
+      "side": "right",
+      "aliases": [
+        "scalenus anterior",
+        "anterior scalene muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scalenus anterior muscle.r"
+      }
+    },
+    {
+      "id": "anterior-scalene-l",
+      "answer": "Left anterior scalene",
+      "side": "left",
+      "aliases": [
+        "scalenus anterior",
+        "anterior scalene muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scalenus anterior muscle.l"
+      }
+    },
+    {
+      "id": "middle-scalene-r",
+      "answer": "Right middle scalene",
+      "side": "right",
+      "aliases": [
+        "scalenus medius",
+        "middle scalene muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scalenus medius muscle.r"
+      }
+    },
+    {
+      "id": "middle-scalene-l",
+      "answer": "Left middle scalene",
+      "side": "left",
+      "aliases": [
+        "scalenus medius",
+        "middle scalene muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scalenus medius muscle.l"
+      }
+    },
+    {
+      "id": "posterior-scalene-r",
+      "answer": "Right posterior scalene",
+      "side": "right",
+      "aliases": [
+        "scalenus posterior",
+        "posterior scalene muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scalenus posterior muscle.r"
+      }
+    },
+    {
+      "id": "posterior-scalene-l",
+      "answer": "Left posterior scalene",
+      "side": "left",
+      "aliases": [
+        "scalenus posterior",
+        "posterior scalene muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Scalenus posterior muscle.l"
+      }
+    },
+    {
+      "id": "p4-splenius-capitis-r",
+      "answer": "Right splenius capitis",
+      "side": "right",
+      "aliases": [
+        "splenius capitis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenius capitis muscle.r"
+      }
+    },
+    {
+      "id": "p4-splenius-capitis-l",
+      "answer": "Left splenius capitis",
+      "side": "left",
+      "aliases": [
+        "splenius capitis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Splenius capitis muscle.l"
+      }
+    },
+    {
+      "id": "p4-levator-scapulae-r",
+      "answer": "Right levator scapulae",
+      "side": "right",
+      "aliases": [
+        "levator scapulae muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator scapulae.r"
+      }
+    },
+    {
+      "id": "p4-levator-scapulae-l",
+      "answer": "Left levator scapulae",
+      "side": "left",
+      "aliases": [
+        "levator scapulae muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Levator scapulae.l"
+      }
+    },
+    {
+      "id": "p4-trapezius-r",
+      "answer": "Right trapezius",
+      "side": "right",
+      "aliases": [
+        "trapezius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Descending part of trapezius muscle.r",
+        "parts": [
+          "Transverse part of trapezius muscle.r",
+          "Ascending part of trapezius muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "p4-trapezius-l",
+      "answer": "Left trapezius",
+      "side": "left",
+      "aliases": [
+        "trapezius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Descending part of trapezius muscle.l",
+        "parts": [
+          "Transverse part of trapezius muscle.l",
+          "Ascending part of trapezius muscle.l"
+        ]
+      }
+    }
+  ]
+}
