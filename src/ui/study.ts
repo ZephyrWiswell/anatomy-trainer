@@ -308,6 +308,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     };
     progress.set(item.id, entry);
     answered += 1;
+    if (answered % 20 === 0) void app.sync.request();
     try {
       await app.store.putProgress(entry);
       await app.store.addActivity(dayKey(now), verdict === 'correct' && revealed <= 1);
@@ -421,6 +422,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
 
   return () => {
     alive = false;
+    if (answered > 0) void app.sync.request();
     clearTimeout(pending);
     visible?.removeEventListener('resize', fitToVisibleArea);
     visible?.removeEventListener('scroll', fitToVisibleArea);

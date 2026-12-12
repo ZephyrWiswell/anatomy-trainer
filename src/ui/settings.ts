@@ -1,4 +1,5 @@
 import { exportBackup, importBackup } from '../storage/backup.ts';
+import { friendlyError } from '../sync/sync.ts';
 import type { App, Cleanup } from './app.ts';
 import { dayKey, downloadText, h } from './dom.ts';
 
@@ -68,6 +69,61 @@ export function renderSettings(app: App): Cleanup {
     return h('span', { className: 'row' }, h('button', { textContent: 'Import backup', onclick: () => file.click() }), file, status);
   }
 
+  // Sign-in and sync status. Redrawn whenever the sync state changes.
+  const syncBox = h('div', { className: 'sync-box' });
+  let emailOpen = false;
+  let message = '';
+  const drawSync = () => {
+    const sync = app.sync;
+    const note = h('p', { className: 'muted small', textContent: "Your progress is stored in this app's Firebase project; the app's owner can see it." });
+    const msg = h('p', { className: 'sync-msg', textContent: message, hidden: !message });
+    const act = (fn: () => Promise<void>, done = '') => async () => {
+      message = 'Working…';
+      drawSync();
+      try {
+        await fn();
+        message = done;
+      } catch (e) {
+        message = friendlyError(e);
+      }
+      drawSync();
+    };
+
+    if (sync.user) {
+      const { state, lastSync, error } = sync.status;
+      const when = lastSync ? new Date(lastSync).toLocaleString() : 'not yet';
+      const status = state === 'syncing' ? 'Syncing…' : state === 'error' ? `Last sync failed: ${error}` : `Last synced ${when}`;
+      syncBox.replaceChildren(
+        h('p', {}, 'Signed in as ', h('strong', { textContent: sync.user.email ?? 'your account' })),
+        h('p', { className: 'muted', textContent: status }),
+        h('div', { className: 'row' },
+          h('button', { textContent: 'Sync now', disabled: state === 'syncing', onclick: () => void sync.request() }),
+          h('button', { textContent: 'Sign out', onclick: act(() => sync.signOut(), 'Signed out. Your progress stays on this device.') })),
+        msg,
+      );
+      return;
+    }
+
+    const intro = h('p', { className: 'muted', textContent: 'Sign in on each device (phone, Mac, other browsers) and your progress follows you automatically.' });
+    const google = h('button', { className: 'primary', textContent: 'Sign in with Google', onclick: act(() => sync.signInGoogle()) });
+    const emailToggle = h('button', { textContent: emailOpen ? 'Hide email sign-in' : 'Sign in with email', onclick: () => { emailOpen = !emailOpen; message = ''; drawSync(); } });
+    const parts: Node[] = [intro, h('div', { className: 'row' }, google, emailToggle)];
+    if (emailOpen) {
+      const email = h('input', { type: 'email', placeholder: 'Email', autocomplete: 'email' });
+      const password = h('input', { type: 'password', placeholder: 'Password (6+ characters)', autocomplete: 'current-password' });
+      parts.push(h('div', { className: 'email-form' },
+        email, password,
+        h('div', { className: 'row' },
+          h('button', { className: 'primary', textContent: 'Sign in', onclick: act(() => sync.signInEmail(email.value.trim(), password.value)) }),
+          h('button', { textContent: 'Create account', onclick: act(() => sync.createAccount(email.value.trim(), password.value)) }),
+          h('button', { className: 'link-btn', textContent: 'Forgot password?', onclick: act(() => sync.resetPassword(email.value.trim()), 'Check your email for a reset link.') }))));
+    }
+    parts.push(msg, note);
+    syncBox.replaceChildren(...parts);
+  };
+  drawSync();
+  const unsubscribe = app.sync.onChange(drawSync);
+
   void (async () => {
     const settings = await app.store.getSettings();
     const save = async (change: Partial<typeof settings>) => {
@@ -115,6 +171,8 @@ export function renderSettings(app: App): Cleanup {
       h('h2', { textContent: 'Studying' }),
       h('div', { className: 'row' }, h('label', {}, lenient, ' Lenient spelling'), h('label', {}, strict, ' Strict spelling')),
       h('p', {}, h('label', {}, 'New items per day ', newPerDay)),
+      h('h2', { textContent: 'Sync across devices' }),
+      syncBox,
       h('h2', { textContent: 'Backup' }),
       h('p', { className: 'muted', textContent: 'A backup file holds all your progress. Import it on another device or browser to pick up where you left off.' }),
       h('div', { className: 'row' }, exportBtn, importControls(), backupStatus),
@@ -123,5 +181,5 @@ export function renderSettings(app: App): Cleanup {
     );
   })();
 
-  return () => {};
+  return () => unsubscribe();
 }

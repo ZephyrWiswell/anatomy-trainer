@@ -79,11 +79,15 @@ export class SyncManager {
   private next: Promise<void> | null = null;
   private readonly listeners = new Set<() => void>();
 
-  constructor(
-    private readonly store: Store,
-    private readonly loadBackend: () => Promise<Backend>,
-    private readonly flag: SignedInFlag = localFlag,
-  ) {}
+  private readonly store: Store;
+  private readonly loadBackend: () => Promise<Backend>;
+  private readonly flag: SignedInFlag;
+
+  constructor(store: Store, loadBackend: () => Promise<Backend>, flag: SignedInFlag = localFlag) {
+    this.store = store;
+    this.loadBackend = loadBackend;
+    this.flag = flag;
+  }
 
   /** Restores the last sync time, and the signed-in session if this device has one. */
   async start(): Promise<void> {
