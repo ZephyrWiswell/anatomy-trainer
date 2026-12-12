@@ -1,0 +1,298 @@
+{
+  "id": "p2-thorax-markings",
+  "title": "Practical 2 · Sternum & Rib Markings",
+  "order": 14.2,
+  "model": "skeletal",
+  "items": [
+    {
+      "id": "jugular-notch",
+      "answer": "Jugular notch",
+      "aliases": [
+        "suprasternal notch",
+        "sternal notch"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Manubrium of sternum",
+        "point": [
+          -0.00001,
+          0.00139,
+          0.00079
+        ],
+        "radius": 0.00057
+      }
+    },
+    {
+      "id": "clavicular-notch",
+      "answer": "Clavicular notch",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Manubrium of sternum",
+        "point": [
+          -0.00263,
+          0.00175,
+          -0.00092
+        ],
+        "radius": 0.00047
+      }
+    },
+    {
+      "id": "sternal-angle",
+      "answer": "Sternal angle",
+      "aliases": [
+        "angle of louis",
+        "manubriosternal joint"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Body of sternum",
+        "point": [
+          0,
+          0.00616,
+          -0.00081
+        ],
+        "radius": 0.00034
+      }
+    },
+    {
+      "id": "xiphisternal-joint",
+      "answer": "Xiphisternal joint",
+      "aliases": [
+        "xiphisternal junction"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Body of sternum",
+        "point": [
+          -0.00048,
+          -0.0053,
+          0.00186
+        ],
+        "radius": 0.00034
+      }
+    },
+    {
+      "id": "head-of-rib-r",
+      "answer": "Right head of rib",
+      "side": "right",
+      "aliases": [
+        "rib head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.r",
+        "point": [
+          0.0071,
+          0.00452,
+          -0.00358
+        ],
+        "radius": 0.00081
+      }
+    },
+    {
+      "id": "head-of-rib-l",
+      "answer": "Left head of rib",
+      "side": "left",
+      "aliases": [
+        "rib head"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.l",
+        "point": [
+          0.0071,
+          0.00452,
+          -0.00358
+        ],
+        "radius": 0.00081
+      }
+    },
+    {
+      "id": "angle-of-rib-r",
+      "answer": "Right angle of rib",
+      "side": "right",
+      "aliases": [
+        "costal angle",
+        "rib angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.r",
+        "point": [
+          0.00118,
+          0.00246,
+          -0.00718
+        ],
+        "radius": 0.00067
+      }
+    },
+    {
+      "id": "angle-of-rib-l",
+      "answer": "Left angle of rib",
+      "side": "left",
+      "aliases": [
+        "costal angle",
+        "rib angle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.l",
+        "point": [
+          0.00115,
+          0.00237,
+          -0.00718
+        ],
+        "radius": 0.00067
+      }
+    },
+    {
+      "id": "shaft-of-rib-r",
+      "answer": "Right shaft of rib",
+      "side": "right",
+      "aliases": [
+        "body of rib",
+        "rib shaft"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.r",
+        "point": [
+          -0.0014,
+          -0.00735,
+          0.01192
+        ],
+        "radius": 0.00081
+      }
+    },
+    {
+      "id": "shaft-of-rib-l",
+      "answer": "Left shaft of rib",
+      "side": "left",
+      "aliases": [
+        "body of rib",
+        "rib shaft"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.l",
+        "point": [
+          -0.0014,
+          -0.00735,
+          0.01192
+        ],
+        "radius": 0.00081
+      }
+    },
+    {
+      "id": "costal-groove-r",
+      "answer": "Right costal groove",
+      "side": "right",
+      "aliases": [
+        "subcostal groove"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.r",
+        "point": [
+          -0.00514,
+          -0.0032,
+          0.00239
+        ],
+        "radius": 0.00054
+      }
+    },
+    {
+      "id": "costal-groove-l",
+      "answer": "Left costal groove",
+      "side": "left",
+      "aliases": [
+        "subcostal groove"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.l",
+        "point": [
+          -0.00514,
+          -0.0032,
+          0.00239
+        ],
+        "radius": 0.00054
+      }
+    },
+    {
+      "id": "neck-of-rib-r",
+      "answer": "Right neck of rib",
+      "side": "right",
+      "aliases": [
+        "rib neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.r",
+        "point": [
+          0.00545,
+          0.00394,
+          -0.00459
+        ],
+        "radius": 0.00054
+      }
+    },
+    {
+      "id": "neck-of-rib-l",
+      "answer": "Left neck of rib",
+      "side": "left",
+      "aliases": [
+        "rib neck"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.l",
+        "point": [
+          0.00544,
+          0.00392,
+          -0.00459
+        ],
+        "radius": 0.00054
+      }
+    },
+    {
+      "id": "tubercle-of-rib-r",
+      "answer": "Right tubercle of rib",
+      "side": "right",
+      "aliases": [
+        "rib tubercle",
+        "costal tubercle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.r",
+        "point": [
+          0.00385,
+          0.00339,
+          -0.00556
+        ],
+        "radius": 0.00054
+      }
+    },
+    {
+      "id": "tubercle-of-rib-l",
+      "answer": "Left tubercle of rib",
+      "side": "left",
+      "aliases": [
+        "rib tubercle",
+        "costal tubercle"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Sixth rib.l",
+        "point": [
+          0.00383,
+          0.00334,
+          -0.00556
+        ],
+        "radius": 0.00054
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Read on 2026-12-10 from the labeled photos of the lab models on Dr. Allan Forsma
 GI plaque, stomach, liver, viscera series, posterior abdominal wall and abdominal vessels.
 Check this list against the official lab handouts when you have them.
 
-## In the app (5 units, 147 items)
+## In the app (8 units, 180 items)
 - **Heart:** right and left atria and ventricles; tricuspid, mitral, aortic and pulmonary valves; papillary
   muscles; ascending aorta; pulmonary trunk and arteries; pulmonary veins; superior and inferior venae cavae;
   right and left coronary arteries, anterior interventricular, circumflex and marginal arteries; great and
@@ -23,6 +23,12 @@ Check this list against the official lab handouts when you have them.
   gastro-omental, azygos, hemiazygos, brachiocephalic, internal thoracic and common iliac veins.
 - **Wall muscles:** diaphragm, external, internal and innermost intercostals, transversus thoracis, rectus
   abdominis, external and internal obliques, transversus abdominis, quadratus lumborum, psoas major, iliacus.
+- **Sternum & rib markings:** jugular notch, clavicular notch, sternal angle, xiphisternal joint; head, neck,
+  tubercle, angle, shaft and costal groove of a typical rib (shown on the sixth rib).
+- **Parts of the stomach, lungs & colon** (marked spots on the organ): fundus, cardia, body, pyloric region,
+  greater and lesser curvatures; apex of each lung, horizontal fissure, oblique fissures, cardiac notch,
+  lingula; right (hepatic) and left (splenic) colic flexures.
+- **Spleen & thymus.**
 
 ## On the lab models but not in the app (study these from the photos)
 - **Not in the 3D models:**
