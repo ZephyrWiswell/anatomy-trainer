@@ -310,6 +310,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     answered += 1;
     try {
       await app.store.putProgress(entry);
+      await app.store.addActivity(dayKey(now), verdict === 'correct' && revealed <= 1);
       if (!existing) {
         const today = dayKey(now);
         const count = settings.newToday.date === today ? settings.newToday.count + 1 : 1;

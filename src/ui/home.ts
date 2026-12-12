@@ -1,175 +1,161 @@
+import { backfillActivity, greeting, practicalGroups } from '../quiz/activity.ts';
 import { unitStats } from '../quiz/stats.ts';
 import { isDue } from '../srs/scheduler.ts';
-import { backupOverdue, exportBackup, importBackup } from '../storage/backup.ts';
+import { backupOverdue } from '../storage/backup.ts';
+import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup } from './app.ts';
-import { dayKey, downloadText, h } from './dom.ts';
+import { dayKey, h } from './dom.ts';
+import { downloadBackup } from './settings.ts';
+import { practicalBars, practiceCalendar, progressRing } from './widgets.ts';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function backupText(settings: Settings, now: Date): string {
+  if (!settings.lastExport) return 'Never backed up';
+  const last = new Date(settings.lastExport);
+  if (Number.isNaN(last.getTime())) return 'Never backed up';
+  const days = Math.floor((now.getTime() - last.getTime()) / DAY_MS);
+  if (days <= 0) return 'Backed up today';
+  return days === 1 ? 'Last backup yesterday' : `Last backup ${days} days ago`;
+}
 
 export function renderHome(app: App): Cleanup {
-  const page = h('main', { className: 'page' });
+  const page = h('main', { className: 'page home' });
   const notice = h('div', { className: 'banner error', hidden: true });
-  function showNotice(text: string): void {
+  const showNotice = (text: string) => {
     notice.hidden = false;
     notice.textContent = text;
-  }
+  };
   app.root.append(page);
+  let chooserOpen = false;
   void draw();
 
-  function exportButton(label: string): HTMLButtonElement {
-    return h('button', {
-      textContent: label,
-      onclick: async () => {
-        try {
-          const now = new Date();
-          downloadText(`anatomy-trainer-backup-${dayKey(now)}.json`, await exportBackup(app.store, now));
-          void draw();
-        } catch {
-          showNotice("Couldn't create the backup file.");
-        }
-      },
-    });
-  }
-
-  /** Shuts down the local server that the Anatomy Trainer launcher started. Progress is already saved. */
-  async function quit(): Promise<void> {
-    try {
-      const res = await fetch('/__api/quit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
-      if (!res.ok) throw new Error(String(res.status));
-    } catch {
-      showNotice("Couldn't stop the app. Close this tab and run \"npm run stop\" instead.");
-      return;
+  /** Fills in the practice log once from existing progress, so the calendar isn't blank after upgrading. */
+  async function backfillOnce(settings: Settings): Promise<Settings> {
+    if (settings.activityBackfilled) return settings;
+    const next = { ...settings, activityBackfilled: true };
+    const [progress, activity] = await Promise.all([app.store.allProgress(), app.store.allActivity()]);
+    if (activity.size === 0 && progress.size > 0) {
+      await app.store.replaceAll([...progress.values()], next, backfillActivity(progress.values()));
+    } else {
+      await app.store.putSettings(next);
     }
-    page.replaceChildren(
-      h('h1', { textContent: 'Anatomy Trainer has stopped' }),
-      h('p', { className: 'muted', textContent: 'Your progress is saved. You can close this tab. Open Anatomy Trainer again to keep studying.' }),
-    );
+    return next;
   }
 
-  function importControls(): HTMLElement {
-    const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true });
-    const status = h('span', { className: 'muted' });
-    file.onchange = async () => {
-      const chosen = file.files?.[0];
-      if (!chosen) return;
-      let text: string;
-      try {
-        text = await chosen.text();
-      } catch {
-        file.value = '';
-        showNotice("Couldn't read that file.");
-        return;
-      }
-      file.value = '';
-      const replace = h('button', { className: 'primary', textContent: 'Replace my progress' });
-      const cancel = h('button', { textContent: 'Cancel', onclick: () => status.replaceChildren() });
-      replace.onclick = async () => {
-        try {
-          const count = await importBackup(app.store, text);
-          status.textContent = `Imported ${count} items.`;
-          setTimeout(() => void draw(), 1200);
-        } catch (e) {
-          status.textContent = (e as Error).message;
-        }
-      };
-      status.replaceChildren(`Replace all current progress with ${chosen.name}? `, replace, ' ', cancel);
-    };
-    return h('span', { className: 'row' }, h('button', { textContent: 'Import backup', onclick: () => file.click() }), file, status);
-  }
+  const dueCount = (items: { id: string }[], progress: Map<string, ItemProgress>, now: Date) =>
+    items.filter((i) => {
+      const p = progress.get(i.id);
+      return p !== undefined && isDue(p.card, now);
+    }).length;
 
   async function draw(): Promise<void> {
-    const [progress, settings] = await Promise.all([app.store.allProgress(), app.store.getSettings()]);
+    let settings = await app.store.getSettings();
+    try {
+      settings = await backfillOnce(settings);
+    } catch {
+      // The calendar just starts empty if this fails.
+    }
+    const [progress, activity] = await Promise.all([app.store.allProgress(), app.store.allActivity()]);
     const now = new Date();
-    page.replaceChildren(
-      h('h1', { textContent: 'Anatomy Trainer' }),
-      h('p', { className: 'muted', textContent: 'Pick the units to study, then name each structure.' }),
-      notice,
-    );
+    const known = new Set(app.units.map((u) => u.id));
+    const selected = new Set((settings.unitSelection ?? app.units.map((u) => u.id)).filter((id) => known.has(id)));
 
+    const chosenItems = app.units.filter((u) => selected.has(u.id)).flatMap((u) => u.items);
+    const due = dueCount(chosenItems, progress, now);
+    const usedToday = settings.newToday.date === dayKey(now) ? settings.newToday.count : 0;
+    const fresh = Math.min(chosenItems.filter((i) => !progress.has(i.id)).length, Math.max(0, settings.newPerDay - usedToday));
+    const total = due + fresh;
+
+    const start = h('button', { className: 'primary study-btn' });
     if (!app.viewer) {
-      page.append(h('div', { className: 'banner error', textContent: "3D graphics aren't available in this browser, so studying is disabled. You can still export or import backups." }));
+      start.textContent = 'Studying needs 3D graphics';
+      start.disabled = true;
+    } else if (selected.size === 0) {
+      start.textContent = 'Choose at least one unit';
+      start.disabled = true;
+    } else if (total === 0) {
+      start.textContent = 'All caught up for today';
+      start.disabled = true;
+    } else {
+      start.textContent = `Study ${total}`;
+    }
+    start.onclick = () => app.go({ name: 'study', unitIds: [...selected], mode: settings.mode });
+
+    const summary = selected.size === 0 ? 'No units chosen' : `${due} due today · ${fresh} new available`;
+    const chooserToggle = h('button', {
+      className: 'link-btn',
+      textContent: chooserOpen ? 'Hide units ▴' : `Choose units (${selected.size} of ${app.units.length}) ▾`,
+      onclick: () => {
+        chooserOpen = !chooserOpen;
+        void draw();
+      },
+    });
+
+    page.replaceChildren(notice);
+    if (!app.viewer) {
+      page.append(h('div', { className: 'banner error', textContent: "3D graphics aren't available in this browser, so studying is disabled. You can still back up your progress in Settings." }));
     }
     if (!app.store.persistent) {
-      page.append(h('div', { className: 'banner error', textContent: "This browser isn't saving progress. Export a backup before you close the tab." }));
-    } else if (progress.size > 0 && backupOverdue(settings, now)) {
-      page.append(h('div', { className: 'banner' }, "It's been a week or more since your last backup.", exportButton('Export now')));
+      page.append(h('div', { className: 'banner error', textContent: "This browser isn't saving progress. Back up from Settings before you close the tab." }));
     }
 
-    const boxes: HTMLInputElement[] = [];
-    const list = h('div', { className: 'unit-list' });
-    const all = h('input', { type: 'checkbox' });
-    list.append(h('label', {}, all, h('span', { className: 'title', textContent: 'Everything' })));
-    for (const unit of app.units) {
-      const stats = unitStats(unit.items, progress);
-      const due = unit.items.filter((i) => {
-        const p = progress.get(i.id);
-        return p !== undefined && isDue(p.card, now);
-      }).length;
-      const box = h('input', { type: 'checkbox', value: unit.id });
-      boxes.push(box);
-      list.append(
-        h('label', {}, box, h('span', {},
-          h('div', { className: 'title', textContent: unit.title }),
-          h('div', { className: 'stats', textContent: `${due} due · ${stats.fresh} new · ${stats.learning} learning · ${stats.mastered} mastered` }),
-        )),
-      );
-    }
-
-    const start = h('button', { className: 'primary', textContent: 'Start studying', disabled: true });
-    const sync = () => {
-      start.disabled = !app.viewer || !boxes.some((b) => b.checked);
-      all.checked = boxes.length > 0 && boxes.every((b) => b.checked);
-    };
-    all.onchange = () => {
-      for (const b of boxes) b.checked = all.checked;
-      sync();
-    };
-    for (const b of boxes) b.onchange = sync;
-
-    const lenient = h('input', { type: 'radio', name: 'mode', value: 'lenient', checked: settings.mode === 'lenient' });
-    const strict = h('input', { type: 'radio', name: 'mode', value: 'strict', checked: settings.mode === 'strict' });
-    const newPerDay = h('input', { type: 'number', min: '0', max: '500', value: String(settings.newPerDay) });
-    newPerDay.onchange = async () => {
-      const n = Math.max(0, Math.min(500, Math.round(Number(newPerDay.value) || 0)));
-      newPerDay.value = String(n);
-      try {
-        await app.store.putSettings({ ...(await app.store.getSettings()), newPerDay: n });
-      } catch {
-        showNotice("Couldn't save that setting.");
-      }
-    };
-
-    start.onclick = async () => {
-      const mode = strict.checked ? 'strict' : 'lenient';
-      try {
-        await app.store.putSettings({ ...(await app.store.getSettings()), mode });
-      } catch {
-        // A failed save shouldn't block studying.
-      }
-      app.go({ name: 'study', unitIds: boxes.filter((b) => b.checked).map((b) => b.value), mode });
-    };
-
-    const more = h('div', { className: 'row' },
-      h('button', { textContent: 'Progress', onclick: () => app.go({ name: 'progress' }) }),
-      exportButton('Export backup'),
-      importControls(),
-      h('button', { textContent: 'About & credits', onclick: () => app.go({ name: 'about' }) }),
-    );
-    if (import.meta.env.DEV) {
-      more.append(
-        h('button', { textContent: 'Landmark editor', onclick: () => app.go({ name: 'editor' }) }),
-        h('button', { textContent: 'Quit', onclick: () => void quit() }),
-      );
-    }
+    page.append(h('section', { className: 'hero' },
+      h('h1', { textContent: greeting(now.getHours()) }),
+      h('div', { className: 'muted', textContent: summary }),
+      start,
+      h('div', {}, chooserToggle),
+    ));
+    if (chooserOpen) page.append(unitChooser(selected, progress, now));
 
     page.append(
-      h('h2', { textContent: 'Units' }),
-      list,
-      h('h2', { textContent: 'Session' }),
-      h('div', { className: 'row' }, h('label', {}, lenient, ' Lenient spelling'), h('label', {}, strict, ' Strict spelling')),
-      h('p', {}, h('label', {}, 'New items per day ', newPerDay)),
-      h('p', {}, start),
-      h('h2', { textContent: 'More' }),
-      more,
+      h('div', { className: 'stats-row' },
+        progressRing(unitStats(app.units.flatMap((u) => u.items), progress)),
+        practiceCalendar(activity, now)),
+      practicalBars(practicalGroups(app.units), progress),
     );
+
+    const ok = !backupOverdue(settings, now);
+    page.append(h('footer', { className: 'home-foot' },
+      h('span', { className: ok ? 'dot ok' : 'dot' }),
+      h('span', { textContent: backupText(settings, now) }),
+      h('button', { textContent: 'Back up', onclick: async () => { if (await downloadBackup(app, showNotice)) void draw(); } }),
+      h('span', { className: 'spacer' }),
+      h('button', { className: 'link-btn', textContent: '⚙ Settings', onclick: () => app.go({ name: 'settings' }) }),
+    ));
+  }
+
+  function unitChooser(selected: Set<string>, progress: Map<string, ItemProgress>, now: Date): HTMLElement {
+    const persist = async () => {
+      try {
+        const everything = selected.size === app.units.length;
+        await app.store.putSettings({ ...(await app.store.getSettings()), unitSelection: everything ? null : [...selected] });
+      } catch {
+        showNotice("Couldn't save your unit choice.");
+      }
+      void draw();
+    };
+    const all = h('input', { type: 'checkbox', checked: selected.size === app.units.length });
+    all.onchange = () => {
+      selected.clear();
+      if (all.checked) for (const u of app.units) selected.add(u.id);
+      void persist();
+    };
+    const list = h('div', { className: 'unit-list chooser' }, h('label', {}, all, h('span', { className: 'title', textContent: 'Everything' })));
+    for (const unit of app.units) {
+      const stats = unitStats(unit.items, progress);
+      const box = h('input', { type: 'checkbox', checked: selected.has(unit.id) });
+      box.onchange = () => {
+        if (box.checked) selected.add(unit.id);
+        else selected.delete(unit.id);
+        void persist();
+      };
+      list.append(h('label', {}, box, h('span', {},
+        h('div', { className: 'title', textContent: unit.title }),
+        h('div', { className: 'stats', textContent: `${dueCount(unit.items, progress, now)} due · ${stats.fresh} new · ${stats.learning} learning · ${stats.mastered} mastered` }),
+      )));
+    }
+    return list;
   }
 
   return () => {};

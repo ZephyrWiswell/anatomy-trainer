@@ -1,3 +1,4 @@
+import type { DayActivity } from '../quiz/activity.ts';
 import { DEFAULT_SETTINGS, type ItemProgress, type Settings, type Store } from './store.ts';
 
 export const BACKUP_VERSION = 1;
@@ -9,10 +10,12 @@ interface Backup {
   exportedAt: string;
   progress: ItemProgress[];
   settings: Settings;
+  activity: DayActivity[];
 }
 
 export async function exportBackup(store: Store, now: Date): Promise<string> {
   const progress = [...(await store.allProgress()).values()];
+  const activity = [...(await store.allActivity()).values()];
   const settings: Settings = { ...(await store.getSettings()), lastExport: now.toISOString() };
   await store.putSettings(settings);
   const backup: Backup = {
@@ -21,6 +24,7 @@ export async function exportBackup(store: Store, now: Date): Promise<string> {
     exportedAt: now.toISOString(),
     progress,
     settings,
+    activity,
   };
   return JSON.stringify(backup, null, 2);
 }
@@ -64,7 +68,19 @@ function sanitizeSettings(raw: unknown): Settings {
   if (isObj(raw.newToday) && typeof raw.newToday.date === 'string' && isNum(raw.newToday.count)) {
     s.newToday = { date: raw.newToday.date, count: raw.newToday.count };
   }
+  if (Array.isArray(raw.unitSelection) && raw.unitSelection.every((u) => typeof u === 'string')) {
+    s.unitSelection = raw.unitSelection as string[];
+  }
+  if (typeof raw.activityBackfilled === 'boolean') s.activityBackfilled = raw.activityBackfilled;
   return s;
+}
+
+/** Keeps well-formed practice-log days and drops the rest (older backups have none). */
+function parseActivity(raw: unknown): DayActivity[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((d): d is Obj => isObj(d) && typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && isNum(d.reviews) && isNum(d.correct))
+    .map((d) => ({ date: d.date as string, reviews: d.reviews as number, correct: d.correct as number }));
 }
 
 /** Replaces all progress and settings with the backup. Returns the number of items restored. */
@@ -84,7 +100,7 @@ export async function importBackup(store: Store, json: string): Promise<number> 
     if (!entry) throw new Error(NOT_A_BACKUP);
     progress.push(entry);
   }
-  await store.replaceAll(progress, sanitizeSettings(data.settings));
+  await store.replaceAll(progress, sanitizeSettings(data.settings), parseActivity(data.activity));
   return progress.length;
 }
 
