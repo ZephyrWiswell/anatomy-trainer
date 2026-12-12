@@ -38,9 +38,3 @@ Check this list against the official lab handouts when you have them.
   - Gut: ileum, cecum, ileocecal valve, rectum and anus, haustra, teniae coli, plicae circulares and duodenal papillae.
   - Ducts and vessels: hepatic and cystic ducts, thoracic duct, right gastric and gastro-omental arteries.
   - Other: falciform ligament, psoas minor, the internal parts of the kidney.
-- **Parts of an organ rather than separate pieces:** the stomach's fundus, body, cardia, pyloric region and
-  curvatures; the lung's apex, fissures, cardiac notch and lingula; the colic flexures. These would need
-  marked points like the bone markings.
-- **Spleen and thymus:** these are in a separate lymphatic model that the app doesn't load yet.
-- **Sternum and rib markings** (manubrium, sternal angle, jugular notch, head, neck, tubercle and angle of
-  a rib): not done yet. They can be added the same way as the Practical 1 bone markings.
