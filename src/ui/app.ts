@@ -7,6 +7,7 @@ export type Screen =
   | { name: 'home' }
   | { name: 'study'; unitIds: string[]; mode: Mode }
   | { name: 'progress' }
+  | { name: 'settings' }
   | { name: 'about' }
   | { name: 'editor' };
 

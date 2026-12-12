@@ -5,6 +5,7 @@ import { renderAbout } from './ui/about.ts';
 import type { App, Cleanup, Screen } from './ui/app.ts';
 import { renderHome } from './ui/home.ts';
 import { renderProgress } from './ui/progress.ts';
+import { renderSettings } from './ui/settings.ts';
 import { renderStudy } from './ui/study.ts';
 import { Viewer } from './viewer/viewer.ts';
 
@@ -59,6 +60,9 @@ async function start(): Promise<void> {
           break;
         case 'about':
           cleanup = renderAbout(app);
+          break;
+        case 'settings':
+          cleanup = renderSettings(app);
           break;
         case 'editor':
           void import('./ui/editor.ts').then((m) => {
