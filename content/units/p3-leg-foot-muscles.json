@@ -1,0 +1,682 @@
+{
+  "id": "p3-leg-foot-muscles",
+  "title": "Practical 3 · Leg & Foot Muscles",
+  "order": 16,
+  "model": "muscular",
+  "items": [
+    {
+      "id": "medial-head-of-gastrocnemius-r",
+      "answer": "Right medial head of gastrocnemius",
+      "side": "right",
+      "aliases": [
+        "gastrocnemius medial head",
+        "gastrocnemius"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial head of gastrocnemius.r"
+      }
+    },
+    {
+      "id": "medial-head-of-gastrocnemius-l",
+      "answer": "Left medial head of gastrocnemius",
+      "side": "left",
+      "aliases": [
+        "gastrocnemius medial head",
+        "gastrocnemius"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial head of gastrocnemius.l"
+      }
+    },
+    {
+      "id": "lateral-head-of-gastrocnemius-r",
+      "answer": "Right lateral head of gastrocnemius",
+      "side": "right",
+      "aliases": [
+        "gastrocnemius lateral head",
+        "gastrocnemius"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral head of gastrocnemius.r"
+      }
+    },
+    {
+      "id": "lateral-head-of-gastrocnemius-l",
+      "answer": "Left lateral head of gastrocnemius",
+      "side": "left",
+      "aliases": [
+        "gastrocnemius lateral head",
+        "gastrocnemius"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral head of gastrocnemius.l"
+      }
+    },
+    {
+      "id": "soleus-r",
+      "answer": "Right soleus",
+      "side": "right",
+      "aliases": [
+        "soleus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Soleus muscle.r"
+      }
+    },
+    {
+      "id": "soleus-l",
+      "answer": "Left soleus",
+      "side": "left",
+      "aliases": [
+        "soleus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Soleus muscle.l"
+      }
+    },
+    {
+      "id": "plantaris-r",
+      "answer": "Right plantaris",
+      "side": "right",
+      "aliases": [
+        "plantaris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Plantaris muscle.r"
+      }
+    },
+    {
+      "id": "plantaris-l",
+      "answer": "Left plantaris",
+      "side": "left",
+      "aliases": [
+        "plantaris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Plantaris muscle.l"
+      }
+    },
+    {
+      "id": "calcaneal-tendon-r",
+      "answer": "Right calcaneal tendon",
+      "side": "right",
+      "aliases": [
+        "achilles tendon",
+        "tendo calcaneus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Calcaneal tendon.r"
+      }
+    },
+    {
+      "id": "calcaneal-tendon-l",
+      "answer": "Left calcaneal tendon",
+      "side": "left",
+      "aliases": [
+        "achilles tendon",
+        "tendo calcaneus"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Calcaneal tendon.l"
+      }
+    },
+    {
+      "id": "popliteus-r",
+      "answer": "Right popliteus",
+      "side": "right",
+      "aliases": [
+        "popliteus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Popliteus muscle.r"
+      }
+    },
+    {
+      "id": "popliteus-l",
+      "answer": "Left popliteus",
+      "side": "left",
+      "aliases": [
+        "popliteus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Popliteus muscle.l"
+      }
+    },
+    {
+      "id": "tibialis-anterior-r",
+      "answer": "Right tibialis anterior",
+      "side": "right",
+      "aliases": [
+        "tibialis anterior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tibialis anterior muscle.r"
+      }
+    },
+    {
+      "id": "tibialis-anterior-l",
+      "answer": "Left tibialis anterior",
+      "side": "left",
+      "aliases": [
+        "tibialis anterior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tibialis anterior muscle.l"
+      }
+    },
+    {
+      "id": "extensor-digitorum-longus-r",
+      "answer": "Right extensor digitorum longus",
+      "side": "right",
+      "aliases": [
+        "extensor digitorum longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digitorum longus.r"
+      }
+    },
+    {
+      "id": "extensor-digitorum-longus-l",
+      "answer": "Left extensor digitorum longus",
+      "side": "left",
+      "aliases": [
+        "extensor digitorum longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digitorum longus.l"
+      }
+    },
+    {
+      "id": "extensor-hallucis-longus-r",
+      "answer": "Right extensor hallucis longus",
+      "side": "right",
+      "aliases": [
+        "extensor hallucis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor hallucis longus.r"
+      }
+    },
+    {
+      "id": "extensor-hallucis-longus-l",
+      "answer": "Left extensor hallucis longus",
+      "side": "left",
+      "aliases": [
+        "extensor hallucis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor hallucis longus.l"
+      }
+    },
+    {
+      "id": "fibularis-longus-r",
+      "answer": "Right fibularis longus",
+      "side": "right",
+      "aliases": [
+        "peroneus longus",
+        "fibularis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibularis longus muscle.r"
+      }
+    },
+    {
+      "id": "fibularis-longus-l",
+      "answer": "Left fibularis longus",
+      "side": "left",
+      "aliases": [
+        "peroneus longus",
+        "fibularis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibularis longus muscle.l"
+      }
+    },
+    {
+      "id": "fibularis-brevis-r",
+      "answer": "Right fibularis brevis",
+      "side": "right",
+      "aliases": [
+        "peroneus brevis",
+        "fibularis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibularis brevis muscle.r"
+      }
+    },
+    {
+      "id": "fibularis-brevis-l",
+      "answer": "Left fibularis brevis",
+      "side": "left",
+      "aliases": [
+        "peroneus brevis",
+        "fibularis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibularis brevis muscle.l"
+      }
+    },
+    {
+      "id": "fibularis-tertius-r",
+      "answer": "Right fibularis tertius",
+      "side": "right",
+      "aliases": [
+        "peroneus tertius",
+        "fibularis tertius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibularis tertius muscle.r"
+      }
+    },
+    {
+      "id": "fibularis-tertius-l",
+      "answer": "Left fibularis tertius",
+      "side": "left",
+      "aliases": [
+        "peroneus tertius",
+        "fibularis tertius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibularis tertius muscle.l"
+      }
+    },
+    {
+      "id": "tibialis-posterior-r",
+      "answer": "Right tibialis posterior",
+      "side": "right",
+      "aliases": [
+        "tibialis posterior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tibialis posterior muscle.r"
+      }
+    },
+    {
+      "id": "tibialis-posterior-l",
+      "answer": "Left tibialis posterior",
+      "side": "left",
+      "aliases": [
+        "tibialis posterior muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tibialis posterior muscle.l"
+      }
+    },
+    {
+      "id": "flexor-digitorum-longus-r",
+      "answer": "Right flexor digitorum longus",
+      "side": "right",
+      "aliases": [
+        "flexor digitorum longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digitorum longus.r"
+      }
+    },
+    {
+      "id": "flexor-digitorum-longus-l",
+      "answer": "Left flexor digitorum longus",
+      "side": "left",
+      "aliases": [
+        "flexor digitorum longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digitorum longus.l"
+      }
+    },
+    {
+      "id": "flexor-hallucis-longus-r",
+      "answer": "Right flexor hallucis longus",
+      "side": "right",
+      "aliases": [
+        "flexor hallucis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor hallucis longus.r"
+      }
+    },
+    {
+      "id": "flexor-hallucis-longus-l",
+      "answer": "Left flexor hallucis longus",
+      "side": "left",
+      "aliases": [
+        "flexor hallucis longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor hallucis longus.l"
+      }
+    },
+    {
+      "id": "superior-extensor-retinaculum-r",
+      "answer": "Right superior extensor retinaculum",
+      "side": "right",
+      "aliases": [
+        "extensor retinaculum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior extensor retinaculum of ankle.r"
+      }
+    },
+    {
+      "id": "superior-extensor-retinaculum-l",
+      "answer": "Left superior extensor retinaculum",
+      "side": "left",
+      "aliases": [
+        "extensor retinaculum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior extensor retinaculum of ankle.l"
+      }
+    },
+    {
+      "id": "inferior-extensor-retinaculum-r",
+      "answer": "Right inferior extensor retinaculum",
+      "side": "right",
+      "aliases": [
+        "extensor retinaculum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior extensor retinaculum of ankle.r"
+      }
+    },
+    {
+      "id": "inferior-extensor-retinaculum-l",
+      "answer": "Left inferior extensor retinaculum",
+      "side": "left",
+      "aliases": [
+        "extensor retinaculum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior extensor retinaculum of ankle.l"
+      }
+    },
+    {
+      "id": "flexor-retinaculum-of-ankle-r",
+      "answer": "Right flexor retinaculum of ankle",
+      "side": "right",
+      "aliases": [
+        "flexor retinaculum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor retinaculum of ankle.r"
+      }
+    },
+    {
+      "id": "flexor-retinaculum-of-ankle-l",
+      "answer": "Left flexor retinaculum of ankle",
+      "side": "left",
+      "aliases": [
+        "flexor retinaculum"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor retinaculum of ankle.l"
+      }
+    },
+    {
+      "id": "extensor-digitorum-brevis-r",
+      "answer": "Right extensor digitorum brevis",
+      "side": "right",
+      "aliases": [
+        "extensor digitorum brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digitorum brevis.r"
+      }
+    },
+    {
+      "id": "extensor-digitorum-brevis-l",
+      "answer": "Left extensor digitorum brevis",
+      "side": "left",
+      "aliases": [
+        "extensor digitorum brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor digitorum brevis.l"
+      }
+    },
+    {
+      "id": "extensor-hallucis-brevis-r",
+      "answer": "Right extensor hallucis brevis",
+      "side": "right",
+      "aliases": [
+        "extensor hallucis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor hallucis brevis.r"
+      }
+    },
+    {
+      "id": "extensor-hallucis-brevis-l",
+      "answer": "Left extensor hallucis brevis",
+      "side": "left",
+      "aliases": [
+        "extensor hallucis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Extensor hallucis brevis.l"
+      }
+    },
+    {
+      "id": "abductor-hallucis-r",
+      "answer": "Right abductor hallucis",
+      "side": "right",
+      "aliases": [
+        "abductor hallucis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor hallucis.r"
+      }
+    },
+    {
+      "id": "abductor-hallucis-l",
+      "answer": "Left abductor hallucis",
+      "side": "left",
+      "aliases": [
+        "abductor hallucis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor hallucis.l"
+      }
+    },
+    {
+      "id": "flexor-hallucis-brevis-r",
+      "answer": "Right flexor hallucis brevis",
+      "side": "right",
+      "aliases": [
+        "flexor hallucis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial head of flexor hallucis brevis.r",
+        "parts": [
+          "Lateral head of flexor hallucis brevis.r"
+        ]
+      }
+    },
+    {
+      "id": "flexor-hallucis-brevis-l",
+      "answer": "Left flexor hallucis brevis",
+      "side": "left",
+      "aliases": [
+        "flexor hallucis brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial head of flexor hallucis brevis.l",
+        "parts": [
+          "Lateral head of flexor hallucis brevis.l"
+        ]
+      }
+    },
+    {
+      "id": "flexor-digitorum-brevis-r",
+      "answer": "Right flexor digitorum brevis",
+      "side": "right",
+      "aliases": [
+        "flexor digitorum brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digitorum brevis.r"
+      }
+    },
+    {
+      "id": "flexor-digitorum-brevis-l",
+      "answer": "Left flexor digitorum brevis",
+      "side": "left",
+      "aliases": [
+        "flexor digitorum brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digitorum brevis.l"
+      }
+    },
+    {
+      "id": "abductor-digiti-minimi-of-foot-r",
+      "answer": "Right abductor digiti minimi of foot",
+      "side": "right",
+      "aliases": [
+        "abductor digiti minimi",
+        "abductor digiti minimi of foot muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor digiti minimi of foot.r"
+      }
+    },
+    {
+      "id": "abductor-digiti-minimi-of-foot-l",
+      "answer": "Left abductor digiti minimi of foot",
+      "side": "left",
+      "aliases": [
+        "abductor digiti minimi",
+        "abductor digiti minimi of foot muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abductor digiti minimi of foot.l"
+      }
+    },
+    {
+      "id": "flexor-digiti-minimi-of-foot-r",
+      "answer": "Right flexor digiti minimi of foot",
+      "side": "right",
+      "aliases": [
+        "flexor digiti minimi",
+        "flexor digiti minimi of foot muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digiti minimi of foot.r"
+      }
+    },
+    {
+      "id": "flexor-digiti-minimi-of-foot-l",
+      "answer": "Left flexor digiti minimi of foot",
+      "side": "left",
+      "aliases": [
+        "flexor digiti minimi",
+        "flexor digiti minimi of foot muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Flexor digiti minimi of foot.l"
+      }
+    },
+    {
+      "id": "lumbricals-of-foot-r",
+      "answer": "Right lumbricals of foot",
+      "side": "right",
+      "aliases": [
+        "lumbricals",
+        "lumbrical muscles",
+        "lumbrical muscles of foot"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lumbrical muscles of foot.r"
+      }
+    },
+    {
+      "id": "lumbricals-of-foot-l",
+      "answer": "Left lumbricals of foot",
+      "side": "left",
+      "aliases": [
+        "lumbricals",
+        "lumbrical muscles",
+        "lumbrical muscles of foot"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lumbrical muscles of foot.l"
+      }
+    },
+    {
+      "id": "plantar-aponeurosis-r",
+      "answer": "Right plantar aponeurosis",
+      "side": "right",
+      "aliases": [
+        "plantar fascia"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Plantar aponeurosis.r"
+      }
+    },
+    {
+      "id": "plantar-aponeurosis-l",
+      "answer": "Left plantar aponeurosis",
+      "side": "left",
+      "aliases": [
+        "plantar fascia"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Plantar aponeurosis.l"
+      }
+    }
+  ]
+}

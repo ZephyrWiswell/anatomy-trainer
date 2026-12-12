@@ -1,0 +1,648 @@
+{
+  "id": "p3-hip-thigh-muscles",
+  "title": "Practical 3 · Gluteal & Thigh Muscles",
+  "order": 15,
+  "model": "muscular",
+  "items": [
+    {
+      "id": "gluteus-maximus-r",
+      "answer": "Right gluteus maximus",
+      "side": "right",
+      "aliases": [
+        "gluteus maximus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gluteus maximus muscle.r"
+      }
+    },
+    {
+      "id": "gluteus-maximus-l",
+      "answer": "Left gluteus maximus",
+      "side": "left",
+      "aliases": [
+        "gluteus maximus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gluteus maximus muscle.l"
+      }
+    },
+    {
+      "id": "gluteus-medius-r",
+      "answer": "Right gluteus medius",
+      "side": "right",
+      "aliases": [
+        "gluteus medius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gluteus medius muscle.r"
+      }
+    },
+    {
+      "id": "gluteus-medius-l",
+      "answer": "Left gluteus medius",
+      "side": "left",
+      "aliases": [
+        "gluteus medius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gluteus medius muscle.l"
+      }
+    },
+    {
+      "id": "gluteus-minimus-r",
+      "answer": "Right gluteus minimus",
+      "side": "right",
+      "aliases": [
+        "gluteus minimus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gluteus minimus muscle.r"
+      }
+    },
+    {
+      "id": "gluteus-minimus-l",
+      "answer": "Left gluteus minimus",
+      "side": "left",
+      "aliases": [
+        "gluteus minimus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gluteus minimus muscle.l"
+      }
+    },
+    {
+      "id": "piriformis-r",
+      "answer": "Right piriformis",
+      "side": "right",
+      "aliases": [
+        "piriformis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Piriformis muscle.r"
+      }
+    },
+    {
+      "id": "piriformis-l",
+      "answer": "Left piriformis",
+      "side": "left",
+      "aliases": [
+        "piriformis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Piriformis muscle.l"
+      }
+    },
+    {
+      "id": "superior-gemellus-r",
+      "answer": "Right superior gemellus",
+      "side": "right",
+      "aliases": [
+        "superior gemellus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior gemellus muscle.r"
+      }
+    },
+    {
+      "id": "superior-gemellus-l",
+      "answer": "Left superior gemellus",
+      "side": "left",
+      "aliases": [
+        "superior gemellus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior gemellus muscle.l"
+      }
+    },
+    {
+      "id": "inferior-gemellus-r",
+      "answer": "Right inferior gemellus",
+      "side": "right",
+      "aliases": [
+        "inferior gemellus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior gemellus muscle.r"
+      }
+    },
+    {
+      "id": "inferior-gemellus-l",
+      "answer": "Left inferior gemellus",
+      "side": "left",
+      "aliases": [
+        "inferior gemellus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior gemellus muscle.l"
+      }
+    },
+    {
+      "id": "obturator-internus-r",
+      "answer": "Right obturator internus",
+      "side": "right",
+      "aliases": [
+        "obturator internus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator internus.r"
+      }
+    },
+    {
+      "id": "obturator-internus-l",
+      "answer": "Left obturator internus",
+      "side": "left",
+      "aliases": [
+        "obturator internus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator internus.l"
+      }
+    },
+    {
+      "id": "obturator-externus-r",
+      "answer": "Right obturator externus",
+      "side": "right",
+      "aliases": [
+        "obturator externus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator externus.r"
+      }
+    },
+    {
+      "id": "obturator-externus-l",
+      "answer": "Left obturator externus",
+      "side": "left",
+      "aliases": [
+        "obturator externus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator externus.l"
+      }
+    },
+    {
+      "id": "quadratus-femoris-r",
+      "answer": "Right quadratus femoris",
+      "side": "right",
+      "aliases": [
+        "quadratus femoris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Quadratus femoris muscle.r"
+      }
+    },
+    {
+      "id": "quadratus-femoris-l",
+      "answer": "Left quadratus femoris",
+      "side": "left",
+      "aliases": [
+        "quadratus femoris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Quadratus femoris muscle.l"
+      }
+    },
+    {
+      "id": "tensor-fasciae-latae-r",
+      "answer": "Right tensor fasciae latae",
+      "side": "right",
+      "aliases": [
+        "tensor fascia latae",
+        "tfl",
+        "tensor fasciae latae muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tensor fasciae latae.r"
+      }
+    },
+    {
+      "id": "tensor-fasciae-latae-l",
+      "answer": "Left tensor fasciae latae",
+      "side": "left",
+      "aliases": [
+        "tensor fascia latae",
+        "tfl",
+        "tensor fasciae latae muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Tensor fasciae latae.l"
+      }
+    },
+    {
+      "id": "iliotibial-tract-r",
+      "answer": "Right iliotibial tract",
+      "side": "right",
+      "aliases": [
+        "iliotibial band",
+        "it band"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliotibial tract.r"
+      }
+    },
+    {
+      "id": "iliotibial-tract-l",
+      "answer": "Left iliotibial tract",
+      "side": "left",
+      "aliases": [
+        "iliotibial band",
+        "it band"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliotibial tract.l"
+      }
+    },
+    {
+      "id": "iliopsoas-r",
+      "answer": "Right iliopsoas",
+      "side": "right",
+      "aliases": [
+        "iliopsoas muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Psoas major.r",
+        "parts": [
+          "Iliacus muscle.r"
+        ]
+      }
+    },
+    {
+      "id": "iliopsoas-l",
+      "answer": "Left iliopsoas",
+      "side": "left",
+      "aliases": [
+        "iliopsoas muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Psoas major.l",
+        "parts": [
+          "Iliacus muscle.l"
+        ]
+      }
+    },
+    {
+      "id": "sartorius-r",
+      "answer": "Right sartorius",
+      "side": "right",
+      "aliases": [
+        "sartorius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sartorius muscle.r"
+      }
+    },
+    {
+      "id": "sartorius-l",
+      "answer": "Left sartorius",
+      "side": "left",
+      "aliases": [
+        "sartorius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Sartorius muscle.l"
+      }
+    },
+    {
+      "id": "rectus-femoris-r",
+      "answer": "Right rectus femoris",
+      "side": "right",
+      "aliases": [
+        "rectus femoris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rectus femoris muscle.r"
+      }
+    },
+    {
+      "id": "rectus-femoris-l",
+      "answer": "Left rectus femoris",
+      "side": "left",
+      "aliases": [
+        "rectus femoris muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Rectus femoris muscle.l"
+      }
+    },
+    {
+      "id": "vastus-lateralis-r",
+      "answer": "Right vastus lateralis",
+      "side": "right",
+      "aliases": [
+        "vastus lateralis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vastus lateralis muscle.r"
+      }
+    },
+    {
+      "id": "vastus-lateralis-l",
+      "answer": "Left vastus lateralis",
+      "side": "left",
+      "aliases": [
+        "vastus lateralis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vastus lateralis muscle.l"
+      }
+    },
+    {
+      "id": "vastus-medialis-r",
+      "answer": "Right vastus medialis",
+      "side": "right",
+      "aliases": [
+        "vastus medialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vastus medialis muscle.r"
+      }
+    },
+    {
+      "id": "vastus-medialis-l",
+      "answer": "Left vastus medialis",
+      "side": "left",
+      "aliases": [
+        "vastus medialis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vastus medialis muscle.l"
+      }
+    },
+    {
+      "id": "vastus-intermedius-r",
+      "answer": "Right vastus intermedius",
+      "side": "right",
+      "aliases": [
+        "vastus intermedius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vastus intermedius muscle.r"
+      }
+    },
+    {
+      "id": "vastus-intermedius-l",
+      "answer": "Left vastus intermedius",
+      "side": "left",
+      "aliases": [
+        "vastus intermedius muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vastus intermedius muscle.l"
+      }
+    },
+    {
+      "id": "pectineus-r",
+      "answer": "Right pectineus",
+      "side": "right",
+      "aliases": [
+        "pectineus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pectineus muscle.r"
+      }
+    },
+    {
+      "id": "pectineus-l",
+      "answer": "Left pectineus",
+      "side": "left",
+      "aliases": [
+        "pectineus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pectineus muscle.l"
+      }
+    },
+    {
+      "id": "adductor-longus-r",
+      "answer": "Right adductor longus",
+      "side": "right",
+      "aliases": [
+        "adductor longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Adductor longus.r"
+      }
+    },
+    {
+      "id": "adductor-longus-l",
+      "answer": "Left adductor longus",
+      "side": "left",
+      "aliases": [
+        "adductor longus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Adductor longus.l"
+      }
+    },
+    {
+      "id": "adductor-brevis-r",
+      "answer": "Right adductor brevis",
+      "side": "right",
+      "aliases": [
+        "adductor brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Adductor brevis.r"
+      }
+    },
+    {
+      "id": "adductor-brevis-l",
+      "answer": "Left adductor brevis",
+      "side": "left",
+      "aliases": [
+        "adductor brevis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Adductor brevis.l"
+      }
+    },
+    {
+      "id": "adductor-magnus-r",
+      "answer": "Right adductor magnus",
+      "side": "right",
+      "aliases": [
+        "adductor magnus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Adductor magnus.r"
+      }
+    },
+    {
+      "id": "adductor-magnus-l",
+      "answer": "Left adductor magnus",
+      "side": "left",
+      "aliases": [
+        "adductor magnus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Adductor magnus.l"
+      }
+    },
+    {
+      "id": "gracilis-r",
+      "answer": "Right gracilis",
+      "side": "right",
+      "aliases": [
+        "gracilis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gracilis muscle.r"
+      }
+    },
+    {
+      "id": "gracilis-l",
+      "answer": "Left gracilis",
+      "side": "left",
+      "aliases": [
+        "gracilis muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Gracilis muscle.l"
+      }
+    },
+    {
+      "id": "long-head-of-biceps-femoris-r",
+      "answer": "Right long head of biceps femoris",
+      "side": "right",
+      "aliases": [
+        "biceps femoris long head",
+        "biceps femoris"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Long head of biceps femoris.r"
+      }
+    },
+    {
+      "id": "long-head-of-biceps-femoris-l",
+      "answer": "Left long head of biceps femoris",
+      "side": "left",
+      "aliases": [
+        "biceps femoris long head",
+        "biceps femoris"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Long head of biceps femoris.l"
+      }
+    },
+    {
+      "id": "short-head-of-biceps-femoris-r",
+      "answer": "Right short head of biceps femoris",
+      "side": "right",
+      "aliases": [
+        "biceps femoris short head",
+        "biceps femoris"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Short head of biceps femoris.r"
+      }
+    },
+    {
+      "id": "short-head-of-biceps-femoris-l",
+      "answer": "Left short head of biceps femoris",
+      "side": "left",
+      "aliases": [
+        "biceps femoris short head",
+        "biceps femoris"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Short head of biceps femoris.l"
+      }
+    },
+    {
+      "id": "semitendinosus-r",
+      "answer": "Right semitendinosus",
+      "side": "right",
+      "aliases": [
+        "semitendinosus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Semitendinosus muscle.r"
+      }
+    },
+    {
+      "id": "semitendinosus-l",
+      "answer": "Left semitendinosus",
+      "side": "left",
+      "aliases": [
+        "semitendinosus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Semitendinosus muscle.l"
+      }
+    },
+    {
+      "id": "semimembranosus-r",
+      "answer": "Right semimembranosus",
+      "side": "right",
+      "aliases": [
+        "semimembranosus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Semimembranosus muscle.r"
+      }
+    },
+    {
+      "id": "semimembranosus-l",
+      "answer": "Left semimembranosus",
+      "side": "left",
+      "aliases": [
+        "semimembranosus muscle"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Semimembranosus muscle.l"
+      }
+    }
+  ]
+}

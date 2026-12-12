@@ -1,0 +1,500 @@
+{
+  "id": "p3-vessels",
+  "title": "Practical 3 · Pelvis & Lower Limb Vessels",
+  "order": 18,
+  "model": "cardiovascular",
+  "items": [
+    {
+      "id": "superior-gluteal-artery-r",
+      "answer": "Right superior gluteal artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior gluteal artery.r"
+      }
+    },
+    {
+      "id": "superior-gluteal-artery-l",
+      "answer": "Left superior gluteal artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Superior gluteal artery.l"
+      }
+    },
+    {
+      "id": "inferior-gluteal-artery-r",
+      "answer": "Right inferior gluteal artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior gluteal artery.r"
+      }
+    },
+    {
+      "id": "inferior-gluteal-artery-l",
+      "answer": "Left inferior gluteal artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior gluteal artery.l"
+      }
+    },
+    {
+      "id": "obturator-artery-r",
+      "answer": "Right obturator artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator artery.r"
+      }
+    },
+    {
+      "id": "obturator-artery-l",
+      "answer": "Left obturator artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Obturator artery.l"
+      }
+    },
+    {
+      "id": "femoral-artery-r",
+      "answer": "Right femoral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral artery.r"
+      }
+    },
+    {
+      "id": "femoral-artery-l",
+      "answer": "Left femoral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral artery.l"
+      }
+    },
+    {
+      "id": "deep-femoral-artery-r",
+      "answer": "Right deep femoral artery",
+      "side": "right",
+      "aliases": [
+        "profunda femoris artery",
+        "deep artery of thigh",
+        "profunda femoris"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Deep femoral artery.r"
+      }
+    },
+    {
+      "id": "deep-femoral-artery-l",
+      "answer": "Left deep femoral artery",
+      "side": "left",
+      "aliases": [
+        "profunda femoris artery",
+        "deep artery of thigh",
+        "profunda femoris"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Deep femoral artery.l"
+      }
+    },
+    {
+      "id": "lateral-circumflex-femoral-artery-r",
+      "answer": "Right lateral circumflex femoral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral circumflex femoral artery.r"
+      }
+    },
+    {
+      "id": "lateral-circumflex-femoral-artery-l",
+      "answer": "Left lateral circumflex femoral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral circumflex femoral artery.l"
+      }
+    },
+    {
+      "id": "medial-circumflex-femoral-artery-r",
+      "answer": "Right medial circumflex femoral artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial circumflex femoral artery.r"
+      }
+    },
+    {
+      "id": "medial-circumflex-femoral-artery-l",
+      "answer": "Left medial circumflex femoral artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial circumflex femoral artery.l"
+      }
+    },
+    {
+      "id": "popliteal-artery-r",
+      "answer": "Right popliteal artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Popliteal artery.r"
+      }
+    },
+    {
+      "id": "popliteal-artery-l",
+      "answer": "Left popliteal artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Popliteal artery.l"
+      }
+    },
+    {
+      "id": "inferior-medial-genicular-artery-r",
+      "answer": "Right inferior medial genicular artery",
+      "side": "right",
+      "aliases": [
+        "medial inferior genicular artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior medial genicular artery.r"
+      }
+    },
+    {
+      "id": "inferior-medial-genicular-artery-l",
+      "answer": "Left inferior medial genicular artery",
+      "side": "left",
+      "aliases": [
+        "medial inferior genicular artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior medial genicular artery.l"
+      }
+    },
+    {
+      "id": "inferior-lateral-genicular-artery-r",
+      "answer": "Right inferior lateral genicular artery",
+      "side": "right",
+      "aliases": [
+        "lateral inferior genicular artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior lateral genicular artery.r"
+      }
+    },
+    {
+      "id": "inferior-lateral-genicular-artery-l",
+      "answer": "Left inferior lateral genicular artery",
+      "side": "left",
+      "aliases": [
+        "lateral inferior genicular artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Inferior lateral genicular artery.l"
+      }
+    },
+    {
+      "id": "anterior-tibial-artery-r",
+      "answer": "Right anterior tibial artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior tibial artery.r"
+      }
+    },
+    {
+      "id": "anterior-tibial-artery-l",
+      "answer": "Left anterior tibial artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Anterior tibial artery.l"
+      }
+    },
+    {
+      "id": "posterior-tibial-artery-r",
+      "answer": "Right posterior tibial artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior tibial artery.r"
+      }
+    },
+    {
+      "id": "posterior-tibial-artery-l",
+      "answer": "Left posterior tibial artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Posterior tibial artery.l"
+      }
+    },
+    {
+      "id": "fibular-artery-r",
+      "answer": "Right fibular artery",
+      "side": "right",
+      "aliases": [
+        "peroneal artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibular artery.r"
+      }
+    },
+    {
+      "id": "fibular-artery-l",
+      "answer": "Left fibular artery",
+      "side": "left",
+      "aliases": [
+        "peroneal artery"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Fibular artery.l"
+      }
+    },
+    {
+      "id": "dorsalis-pedis-artery-r",
+      "answer": "Right dorsalis pedis artery",
+      "side": "right",
+      "aliases": [
+        "dorsal artery of foot"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsalis pedis artery.r"
+      }
+    },
+    {
+      "id": "dorsalis-pedis-artery-l",
+      "answer": "Left dorsalis pedis artery",
+      "side": "left",
+      "aliases": [
+        "dorsal artery of foot"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsalis pedis artery.l"
+      }
+    },
+    {
+      "id": "medial-plantar-artery-r",
+      "answer": "Right medial plantar artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial plantar artery.r"
+      }
+    },
+    {
+      "id": "medial-plantar-artery-l",
+      "answer": "Left medial plantar artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Medial plantar artery.l"
+      }
+    },
+    {
+      "id": "lateral-plantar-artery-r",
+      "answer": "Right lateral plantar artery",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral plantar artery.r"
+      }
+    },
+    {
+      "id": "lateral-plantar-artery-l",
+      "answer": "Left lateral plantar artery",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lateral plantar artery.l"
+      }
+    },
+    {
+      "id": "plantar-arch-r",
+      "answer": "Right plantar arch",
+      "side": "right",
+      "aliases": [
+        "deep plantar arch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Plantar arch.r"
+      }
+    },
+    {
+      "id": "plantar-arch-l",
+      "answer": "Left plantar arch",
+      "side": "left",
+      "aliases": [
+        "deep plantar arch"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Plantar arch.l"
+      }
+    },
+    {
+      "id": "external-iliac-vein-r",
+      "answer": "Right external iliac vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External iliac vein.r"
+      }
+    },
+    {
+      "id": "external-iliac-vein-l",
+      "answer": "Left external iliac vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "External iliac vein.l"
+      }
+    },
+    {
+      "id": "internal-iliac-vein-r",
+      "answer": "Right internal iliac vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal iliac vein.r"
+      }
+    },
+    {
+      "id": "internal-iliac-vein-l",
+      "answer": "Left internal iliac vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Internal iliac vein.l"
+      }
+    },
+    {
+      "id": "femoral-vein-r",
+      "answer": "Right femoral vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral vein.r"
+      }
+    },
+    {
+      "id": "femoral-vein-l",
+      "answer": "Left femoral vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Femoral vein.l"
+      }
+    },
+    {
+      "id": "great-saphenous-vein-r",
+      "answer": "Right great saphenous vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Great saphenous vein.r"
+      }
+    },
+    {
+      "id": "great-saphenous-vein-l",
+      "answer": "Left great saphenous vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Great saphenous vein.l"
+      }
+    },
+    {
+      "id": "small-saphenous-vein-r",
+      "answer": "Right small saphenous vein",
+      "side": "right",
+      "aliases": [
+        "lesser saphenous vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Small saphenous vein.r"
+      }
+    },
+    {
+      "id": "small-saphenous-vein-l",
+      "answer": "Left small saphenous vein",
+      "side": "left",
+      "aliases": [
+        "lesser saphenous vein"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Small saphenous vein.l"
+      }
+    },
+    {
+      "id": "popliteal-vein-r",
+      "answer": "Right popliteal vein",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Popliteal vein.r"
+      }
+    },
+    {
+      "id": "popliteal-vein-l",
+      "answer": "Left popliteal vein",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Popliteal vein.l"
+      }
+    }
+  ]
+}

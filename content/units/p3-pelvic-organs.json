@@ -1,0 +1,186 @@
+{
+  "id": "p3-pelvic-organs",
+  "title": "Practical 3 · Pelvic Organs",
+  "order": 19,
+  "model": "visceral",
+  "items": [
+    {
+      "id": "urinary-bladder",
+      "answer": "Urinary bladder",
+      "aliases": [
+        "bladder"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Urinary bladder"
+      }
+    },
+    {
+      "id": "urethra",
+      "answer": "Urethra",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Urethra"
+      }
+    },
+    {
+      "id": "prostate",
+      "answer": "Prostate",
+      "aliases": [
+        "prostate gland"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Prostate"
+      }
+    },
+    {
+      "id": "seminal-vesicle-r",
+      "answer": "Right seminal vesicle",
+      "side": "right",
+      "aliases": [
+        "seminal gland",
+        "seminal vesicles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Seminal gland.r"
+      }
+    },
+    {
+      "id": "seminal-vesicle-l",
+      "answer": "Left seminal vesicle",
+      "side": "left",
+      "aliases": [
+        "seminal gland",
+        "seminal vesicles"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Seminal gland.l"
+      }
+    },
+    {
+      "id": "ductus-deferens-r",
+      "answer": "Right ductus deferens",
+      "side": "right",
+      "aliases": [
+        "vas deferens"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ductus deferens.r"
+      }
+    },
+    {
+      "id": "ductus-deferens-l",
+      "answer": "Left ductus deferens",
+      "side": "left",
+      "aliases": [
+        "vas deferens"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ductus deferens.l"
+      }
+    },
+    {
+      "id": "ejaculatory-duct-r",
+      "answer": "Right ejaculatory duct",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ejaculatory duct.r"
+      }
+    },
+    {
+      "id": "ejaculatory-duct-l",
+      "answer": "Left ejaculatory duct",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Ejaculatory duct.l"
+      }
+    },
+    {
+      "id": "epididymis-r",
+      "answer": "Right epididymis",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Epididymis.r"
+      }
+    },
+    {
+      "id": "epididymis-l",
+      "answer": "Left epididymis",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Epididymis.l"
+      }
+    },
+    {
+      "id": "testis-r",
+      "answer": "Right testis",
+      "side": "right",
+      "aliases": [
+        "testicle",
+        "testes"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Testis.r"
+      }
+    },
+    {
+      "id": "testis-l",
+      "answer": "Left testis",
+      "side": "left",
+      "aliases": [
+        "testicle",
+        "testes"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Testis.l"
+      }
+    },
+    {
+      "id": "corpus-cavernosum",
+      "answer": "Corpus cavernosum",
+      "aliases": [
+        "corpora cavernosa"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Corpus cavernosum of penis"
+      }
+    },
+    {
+      "id": "corpus-spongiosum",
+      "answer": "Corpus spongiosum",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Corpus spongiosum of penis"
+      }
+    },
+    {
+      "id": "glans-penis",
+      "answer": "Glans penis",
+      "aliases": [
+        "glans"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Glans penis"
+      }
+    }
+  ]
+}
