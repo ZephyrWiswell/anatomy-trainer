@@ -42,7 +42,8 @@ function reviveDate(value: unknown): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-function parseEntry(raw: unknown): ItemProgress | null {
+/** Rebuilds one saved progress entry (dates may be strings), or null if it's malformed. */
+export function parseEntry(raw: unknown): ItemProgress | null {
   if (!isObj(raw) || typeof raw.itemId !== 'string' || raw.itemId === '') return null;
   if (!isNum(raw.againCount) || !isObj(raw.card)) return null;
   const c = raw.card;
