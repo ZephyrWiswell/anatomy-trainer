@@ -101,7 +101,10 @@ export async function importBackup(store: Store, json: string): Promise<number> 
     if (!entry) throw new Error(NOT_A_BACKUP);
     progress.push(entry);
   }
-  await store.replaceAll(progress, sanitizeSettings(data.settings), parseActivity(data.activity));
+  // Sync identity belongs to this browser, not to the file.
+  const current = await store.getSettings();
+  const settings = { ...sanitizeSettings(data.settings), deviceId: current.deviceId, lastSync: current.lastSync };
+  await store.replaceAll(progress, settings, parseActivity(data.activity));
   return progress.length;
 }
 

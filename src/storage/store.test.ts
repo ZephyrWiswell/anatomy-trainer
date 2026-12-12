@@ -36,6 +36,19 @@ describe.each([
     expect(all.get('2027-01-11')).toEqual({ date: '2027-01-11', reviews: 1, correct: 1 });
   });
 
+  it('saves many items at once and keeps other devices’ practice separately', async () => {
+    const store = await make();
+    await store.putProgressMany([
+      { itemId: 'a', card: newCard(now), againCount: 0 },
+      { itemId: 'b', card: newCard(now), againCount: 1 },
+    ]);
+    expect([...(await store.allProgress()).keys()].sort()).toEqual(['a', 'b']);
+    await store.replaceRemoteActivity([{ date: '2027-01-09', reviews: 7, correct: 6 }]);
+    await store.replaceRemoteActivity([{ date: '2027-01-10', reviews: 2, correct: 2 }]);
+    expect([...(await store.allRemoteActivity()).keys()]).toEqual(['2027-01-10']);
+    expect((await store.allActivity()).size).toBe(0);
+  });
+
   it('replaces the practice log with replaceAll', async () => {
     const store = await make();
     await store.addActivity('2027-01-10', true);
