@@ -1,0 +1,272 @@
+{
+  "id": "p2-organ-parts",
+  "title": "Practical 2 · Parts of the Stomach, Lungs & Colon",
+  "order": 14.4,
+  "model": "visceral",
+  "items": [
+    {
+      "id": "fundus-of-stomach",
+      "answer": "Fundus of stomach",
+      "aliases": [
+        "fundus",
+        "gastric fundus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Stomach",
+        "point": [
+          0.02201,
+          0.05689,
+          -0.022
+        ],
+        "radius": 0.0127
+      }
+    },
+    {
+      "id": "cardia-of-stomach",
+      "answer": "Cardia of stomach",
+      "aliases": [
+        "cardia",
+        "cardiac region",
+        "cardiac part of stomach"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Stomach",
+        "point": [
+          -0.01411,
+          0.03771,
+          -0.00638
+        ],
+        "radius": 0.00847
+      }
+    },
+    {
+      "id": "body-of-stomach",
+      "answer": "Body of stomach",
+      "aliases": [
+        "gastric body"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Stomach",
+        "point": [
+          0.02882,
+          0.01674,
+          0.03542
+        ],
+        "radius": 0.01482
+      }
+    },
+    {
+      "id": "pyloric-region",
+      "answer": "Pyloric region",
+      "aliases": [
+        "pylorus",
+        "pyloric part",
+        "pyloric antrum",
+        "pyloric sphincter"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Stomach",
+        "point": [
+          -0.0651,
+          -0.04082,
+          0.01471
+        ],
+        "radius": 0.01059
+      }
+    },
+    {
+      "id": "greater-curvature",
+      "answer": "Greater curvature",
+      "aliases": [
+        "greater curvature of stomach"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Stomach",
+        "point": [
+          0.04833,
+          -0.04683,
+          0.01213
+        ],
+        "radius": 0.00847
+      }
+    },
+    {
+      "id": "lesser-curvature",
+      "answer": "Lesser curvature",
+      "aliases": [
+        "lesser curvature of stomach"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Stomach",
+        "point": [
+          -0.01079,
+          -0.00208,
+          -0.00638
+        ],
+        "radius": 0.00847
+      }
+    },
+    {
+      "id": "apex-of-right-lung",
+      "answer": "Apex of right lung",
+      "aliases": [
+        "apex of lung",
+        "apex"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Superior lobe of right lung",
+        "point": [
+          -0.03383,
+          -0.0131,
+          -1.42948
+        ],
+        "radius": 0.01175
+      }
+    },
+    {
+      "id": "apex-of-left-lung",
+      "answer": "Apex of left lung",
+      "aliases": [
+        "apex of lung",
+        "apex"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Superior lobe of left lung",
+        "point": [
+          0.03097,
+          -0.0101,
+          -1.43102
+        ],
+        "radius": 0.01474
+      }
+    },
+    {
+      "id": "cardiac-notch",
+      "answer": "Cardiac notch",
+      "aliases": [
+        "cardiac notch of left lung"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Superior lobe of left lung",
+        "point": [
+          0.05039,
+          0.09511,
+          -1.26026
+        ],
+        "radius": 0.01179
+      }
+    },
+    {
+      "id": "lingula",
+      "answer": "Lingula",
+      "aliases": [
+        "lingula of left lung"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Superior lobe of left lung",
+        "point": [
+          0.05569,
+          0.09869,
+          -1.21952
+        ],
+        "radius": 0.01179
+      }
+    },
+    {
+      "id": "horizontal-fissure",
+      "answer": "Horizontal fissure",
+      "aliases": [
+        "horizontal fissure of right lung",
+        "transverse fissure"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Middle lobe of right lung",
+        "point": [
+          -0.11634,
+          -0.02189,
+          -1.31254
+        ],
+        "radius": 0.00868
+      }
+    },
+    {
+      "id": "oblique-fissure-of-right-lung",
+      "answer": "Oblique fissure of right lung",
+      "aliases": [
+        "oblique fissure"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Inferior lobe of right lung",
+        "point": [
+          -0.12485,
+          0.01289,
+          -1.26968
+        ],
+        "radius": 0.01131
+      }
+    },
+    {
+      "id": "oblique-fissure-of-left-lung",
+      "answer": "Oblique fissure of left lung",
+      "aliases": [
+        "oblique fissure"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Inferior lobe of left lung",
+        "point": [
+          0.12555,
+          0.01116,
+          -1.26791
+        ],
+        "radius": 0.01152
+      }
+    },
+    {
+      "id": "right-colic-flexure",
+      "answer": "Right colic flexure",
+      "aliases": [
+        "hepatic flexure"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ascending colon",
+        "point": [
+          0.42034,
+          6.47374,
+          0.45455
+        ],
+        "radius": 0.49656
+      }
+    },
+    {
+      "id": "left-colic-flexure",
+      "answer": "Left colic flexure",
+      "aliases": [
+        "splenic flexure"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Descending colon",
+        "point": [
+          7.04828,
+          7.27293,
+          -0.17171
+        ],
+        "radius": 0.7422
+      }
+    }
+  ]
+}

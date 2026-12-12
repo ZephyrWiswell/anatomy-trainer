@@ -1,0 +1,20 @@
+{
+  "id": "p2-spleen-thymus",
+  "title": "Practical 2 · Spleen & Thymus",
+  "order": 14.6,
+  "model": "lymphatic",
+  "items": [
+    {
+      "id": "spleen",
+      "answer": "Spleen",
+      "aliases": [],
+      "target": { "kind": "mesh", "node": "Spleen" }
+    },
+    {
+      "id": "thymus",
+      "answer": "Thymus",
+      "aliases": ["thymus gland"],
+      "target": { "kind": "mesh", "node": "Right lobe of thymus", "parts": ["Left lobe of thymus"] }
+    }
+  ]
+}
