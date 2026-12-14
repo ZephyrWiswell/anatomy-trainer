@@ -6,7 +6,7 @@ import { targetNodes, type Target } from '../content/types.ts';
 import { Locator, type LayerId } from './locator.ts';
 import { colorFor } from './colors.ts';
 import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
-import { indexNodes, meshesBox, nodeName, ownMeshes, VIEW_FRONT } from './nodes.ts';
+import { indexNodes, meshesBox, nodeName, ownMeshes, splitNestedMeshes, VIEW_FRONT } from './nodes.ts';
 
 const FLY_MS = 800;
 const FRONT = VIEW_FRONT;
@@ -30,6 +30,7 @@ interface Flight {
 
 /** Gives every piece its own material, colored by body system (artery red, vein blue, ...). */
 function prepare(root: THREE.Object3D, model: string): THREE.Object3D {
+  splitNestedMeshes(root);
   root.traverse((obj) => {
     if (!(obj as THREE.Mesh).isMesh) return;
     let named: THREE.Object3D | null = obj;
