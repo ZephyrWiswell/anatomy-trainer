@@ -1,16 +1,29 @@
-/** Masks each word of the answer, showing its first `revealed` letters or digits. */
+/** "Right" and "Left" are never hinted: the student works the side out from the model. */
+const SIDE_WORD = /^(right|left)$/i;
+
+/** Masks each word of the answer, showing its first `revealed` letters or digits (side words stay hidden). */
 export function maskHint(answer: string, revealed: number): string {
   return answer
     .split(' ')
     .map((word) => {
+      const limit = SIDE_WORD.test(word) ? 0 : revealed;
       let shown = 0;
       return [...word]
         .map((ch) => {
           if (!/[a-z0-9]/i.test(ch)) return ch;
           shown += 1;
-          return shown <= revealed ? ch : '_';
+          return shown <= limit ? ch : '_';
         })
         .join('');
     })
     .join(' ');
+}
+
+/** How many hint levels it takes to show every letter that hints ever show (the longest non-side word). */
+export function hintSteps(answer: string): number {
+  const lengths = answer
+    .split(' ')
+    .filter((word) => !SIDE_WORD.test(word))
+    .map((word) => word.replace(/[^a-z0-9]/gi, '').length);
+  return Math.max(1, ...lengths);
 }
