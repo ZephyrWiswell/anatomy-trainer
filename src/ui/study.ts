@@ -1,7 +1,8 @@
-import { targetNodes, type Item } from '../content/types.ts';
+import { targetNodes, type Item, type Side } from '../content/types.ts';
 import { hintSteps, maskHint } from '../quiz/hint.ts';
 import { checkAnswer, type Mode, type Verdict } from '../quiz/match.ts';
 import { buildQueue, Session } from '../quiz/session.ts';
+import { hasSideWord, splitSide, withSide, type SideSlot } from '../quiz/side.ts';
 import { MISSED_SESSION_SIZE, troubleItems } from '../quiz/stats.ts';
 import { gradeFor, newCard, review } from '../srs/scheduler.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
@@ -112,6 +113,8 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   let skipped = 0;
   let answered = 0;
   let requeueOnAdvance = false;
+  let slot: SideSlot = splitSide('');
+  let picked: Side | null = null;
 
   const units = app.units.filter((u) => unitIds.includes(u.id));
   const modelOf = new Map<string, string>();
@@ -132,7 +135,13 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const entry = h('div', { className: 'type-entry' }, line, input);
   const check = h('button', { textContent: 'Check ↵', disabled: true });
   const moreHint = h('button', { textContent: 'More hint', disabled: true });
-  const panel = h('div', { className: 'answer-panel' }, entry, feedback, h('div', { className: 'row' }, check, moreHint));
+  // The side is picked here rather than typed into the blanks, whose length would give it away (Right/Left).
+  const pickLeft = h('button', { className: 'side-btn', textContent: '← Left', title: 'Left (← key)' });
+  const pickRight = h('button', { className: 'side-btn', textContent: 'Right →', title: 'Right (→ key)' });
+  const sidePick = h('div', { className: 'side-pick', hidden: true }, pickLeft, pickRight);
+  sidePick.setAttribute('role', 'group');
+  sidePick.setAttribute('aria-label', 'Side');
+  const panel = h('div', { className: 'answer-panel' }, sidePick, entry, feedback, h('div', { className: 'row' }, check, moreHint));
 
   // Two panes: the isolated bone (with the answer line) and the whole body, split by a draggable divider.
   const bonePane = h('div', { className: 'bone-pane' }, viewerBox, panel);
@@ -249,7 +258,25 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     input.disabled = !enabled;
     check.disabled = !enabled;
     moreHint.disabled = !enabled || phase !== 'answer';
+    pickLeft.disabled = pickRight.disabled = !enabled || phase !== 'answer';
   }
+
+  /** Shows `side` as chosen (or none); after answering it shows the correct side. */
+  function setPicked(side: Side | null): void {
+    picked = side;
+    pickLeft.classList.toggle('on', side === 'left');
+    pickRight.classList.toggle('on', side === 'right');
+    sidePick.classList.remove('need');
+  }
+
+  function pick(side: Side): void {
+    if (phase !== 'answer' || slot.side === null) return;
+    setPicked(side);
+    if (feedback.classList.contains('close')) setText(feedback, ''); // clear the "pick a side" nudge
+    input.focus();
+  }
+  pickLeft.onclick = () => pick('left');
+  pickRight.onclick = () => pick('right');
 
   function finish(message = `Session complete: ${answered} answers.`): void {
     phase = 'done';
@@ -273,6 +300,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     setText(feedback, '');
     line.classList.remove('reveal');
     setGuide('', false);
+    setPicked(null);
 
     try {
       await viewer.loadModel(modelOf.get(item.id)!);
@@ -292,7 +320,10 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     if (!alive) return;
 
     revealed = 1;
-    setGuide(maskHint(item.answer, revealed), true);
+    slot = splitSide(item.answer);
+    sidePick.hidden = slot.side === null;
+    setPicked(null);
+    setGuide(maskHint(slot.name, revealed), true);
     phase = 'answer';
     setInputs(true);
     input.focus();
@@ -340,18 +371,28 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     if (phase === 'answer') {
       // Enter on an empty answer means "I don't know": show the name to type out, counted as missed.
       const dontKnow = !input.value.trim();
-      const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(input.value, item, mode);
+      if (!dontKnow && slot.side !== null && picked === null && !hasSideWord(input.value)) {
+        sidePick.classList.remove('need');
+        void sidePick.offsetWidth; // restart the nudge animation
+        sidePick.classList.add('need');
+        setFeedback('close', 'Pick Left or Right (← →), then press Enter.');
+        return;
+      }
+      const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
       requeueOnAdvance = false;
       moreHint.disabled = true;
+      pickLeft.disabled = pickRight.disabled = true;
+      setPicked(slot.side); // show the correct side
       input.value = '';
-      // Correct/close: show the full name. Wrong: show it faintly so the student types over it.
+      // Correct/close: show the full name. Wrong: show it (without the side, shown by the picker) faintly to type over.
       line.classList.toggle('reveal', verdict !== 'wrong');
-      setGuide(item.answer, true);
+      setGuide(verdict === 'wrong' ? slot.name : item.answer, true);
       await record(item, verdict);
       if (!alive || session.current() !== item) return;
       if (verdict === 'wrong') {
-        setFeedback('wrong', dontKnow ? 'Here it is. Type it out to continue.' : '✗ Type the correct name over it to continue.');
+        const side = slot.side ? ` It's the ${slot.side} one.` : '';
+        setFeedback('wrong', dontKnow ? `Here it is.${side} Type it out to continue.` : `✗${side} Type the correct name over it to continue.`);
         return;
       }
       if (verdict === 'correct') setFeedback('correct', '✓ Correct');
@@ -361,7 +402,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     }
 
     if (phase === 'retype') {
-      if (checkAnswer(input.value, item, 'strict') === 'correct') {
+      if (checkAnswer(withSide(input.value, slot.side, item.answer), item, 'strict') === 'correct') {
         setFeedback('correct', '✓ Got it');
         phase = 'feedback';
         requeueOnAdvance = true;
@@ -375,7 +416,10 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   }
 
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && phase === 'answer' && slot.side !== null) {
+      e.preventDefault(); // the caret isn't shown moving anyway; the arrows pick the side
+      pick(e.key === 'ArrowLeft' ? 'left' : 'right');
+    } else if (e.key === 'Enter') {
       e.preventDefault();
       void submit();
     }
@@ -392,6 +436,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     if (e.key === 'Enter') {
       e.preventDefault();
       void submit();
+    } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && phase === 'answer' && slot.side !== null) {
+      e.preventDefault();
+      pick(e.key === 'ArrowLeft' ? 'left' : 'right');
     } else if (e.key.length === 1 || e.key === 'Backspace') {
       input.focus(); // the key then lands in the answer
     }
@@ -401,9 +448,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   moreHint.onclick = () => {
     const item = session.current();
     if (!item || phase !== 'answer') return;
-    const longest = hintSteps(item.answer);
+    const longest = hintSteps(slot.name);
     revealed = Math.min(revealed + 1, longest);
-    setGuide(maskHint(item.answer, revealed), false);
+    setGuide(maskHint(slot.name, revealed), false);
     if (revealed >= longest) moreHint.disabled = true;
     input.focus();
   };
