@@ -59,6 +59,127 @@ export function ownMeshes<M extends THREE.Mesh = THREE.Mesh>(root: THREE.Object3
   return out;
 }
 
+/**
+ * The direction the surface around a spot faces (average world-space normal of the vertices near it),
+ * so the camera can look at a bone marking from the side it's on. When the spot sits in a hole
+ * (a foramen), the search widens until it reaches the rim. Null if the meshes have no surface nearby.
+ */
+export function surfaceDirection(meshes: THREE.Mesh[], center: THREE.Vector3, radius: number): THREE.Vector3 | null {
+  const p = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  for (let reach = radius; reach <= radius * 8; reach *= 2) {
+    const sum = new THREE.Vector3();
+    let count = 0;
+    for (const mesh of meshes) {
+      const geometry = mesh.geometry;
+      if (!geometry.attributes.normal) geometry.computeVertexNormals();
+      const pos = geometry.attributes.position;
+      const nor = geometry.attributes.normal;
+      const normalMatrix = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+      for (let i = 0; i < pos.count; i++) {
+        p.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+        if (p.distanceTo(center) > reach) continue;
+        sum.add(n.fromBufferAttribute(nor, i).applyMatrix3(normalMatrix).normalize());
+        count++;
+      }
+    }
+    if (count > 0 && sum.lengthSq() > 1e-12) return sum.normalize();
+  }
+  return null;
+}
+
+const MIN_SAMPLES = 6;
+
+/** Evenly spread directions on a sphere, leaving out near-vertical ones (the orbit controls can't turn around those). */
+const VIEW_CANDIDATES: THREE.Vector3[] = (() => {
+  const out: THREE.Vector3[] = [];
+  const n = 48;
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (2 * (i + 0.5)) / n;
+    const r = Math.sqrt(1 - y * y);
+    const phi = i * Math.PI * (3 - Math.sqrt(5));
+    if (Math.abs(y) < 0.95) out.push(new THREE.Vector3(Math.cos(phi) * r, y, Math.sin(phi) * r));
+  }
+  return out;
+})();
+
+/**
+ * The direction to look from so most of a bone-marking spot can be seen: for each candidate
+ * direction, counts the surface points inside the spot that face that way and aren't hidden behind
+ * another part of the meshes. Among the best directions, picks the one nearest `prefer` (the current
+ * view) so the camera turns as little as possible. When the spot sits in a hole (a foramen), the
+ * search widens to the rim. `facing` limits the spot to surfaces facing that way, as the glow does.
+ */
+export function bestViewDirection(
+  meshes: THREE.Mesh[],
+  center: THREE.Vector3,
+  radius: number,
+  prefer: THREE.Vector3,
+  facing: THREE.Vector3 | null = null,
+): THREE.Vector3 | null {
+  const samples: { p: THREE.Vector3; n: THREE.Vector3; w: number }[] = [];
+  // Widen until there are enough points to judge (a coarse mesh may have none inside a small spot).
+  for (let reach = radius; reach <= radius * 8 && samples.length < MIN_SAMPLES; reach *= 2) {
+    samples.length = 0;
+    for (const mesh of meshes) {
+      const geometry = mesh.geometry;
+      if (!geometry.attributes.normal) geometry.computeVertexNormals();
+      const pos = geometry.attributes.position;
+      const nor = geometry.attributes.normal;
+      const normalMatrix = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+      for (let i = 0; i < pos.count; i++) {
+        const p = new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+        if (p.distanceTo(center) > reach) continue;
+        const n = new THREE.Vector3().fromBufferAttribute(nor, i).applyMatrix3(normalMatrix).normalize();
+        if (facing && n.dot(facing) <= 0) continue;
+        // Points inside the spot glow; points found by widening only help aim at a hole.
+        samples.push({ p, n, w: p.distanceTo(center) <= radius ? 1 : 0.2 });
+      }
+    }
+  }
+  if (samples.length === 0) return null;
+  // Thin the points to judge (cheap enough per question), always keeping some that glow. When some
+  // glow, the extra points from widening barely count; they only matter for a spot in a hole.
+  const thin = <T,>(list: T[], max: number) => list.filter((_, i) => i % Math.ceil(list.length / max) === 0);
+  const core = samples.filter((s) => s.w === 1);
+  const rest = samples.filter((s) => s.w !== 1).map((s) => ({ ...s, w: core.length > 0 ? 0.05 : 1 }));
+  const picked = [...thin(core, 40), ...thin(rest, 20)];
+  const ray = new THREE.Raycaster();
+  const eps = radius * 0.02;
+  // Skip hits right next to the point: on a curved surface the neighbouring triangles would count as blocking it.
+  ray.near = radius * 0.3;
+  // The current view comes first, so the camera stays put when it already sees the spot well.
+  const candidates = [prefer.clone().normalize(), ...VIEW_CANDIDATES];
+  const scores = candidates.map((dir) => {
+    let seen = 0; // points seen, counted by how squarely they face the camera
+    for (const { p, n, w } of picked) {
+      const facingCamera = n.dot(dir);
+      if (facingCamera < 0.15) continue;
+      ray.set(p.clone().addScaledVector(dir, eps), dir);
+      if (ray.intersectObjects(meshes, false).length === 0) seen += w * facingCamera;
+    }
+    return seen;
+  });
+  const best = Math.max(...scores);
+  if (best === 0) return null;
+  let choice: THREE.Vector3 | null = null;
+  candidates.forEach((dir, i) => {
+    if (scores[i] >= best * 0.8 && (!choice || dir.dot(prefer) > choice.dot(prefer))) choice = dir;
+  });
+  return choice ? (choice as THREE.Vector3).clone() : null;
+}
+
+/** For a flat sheet (one side much thinner than the other two, like the plantar aponeurosis), the axis to look along to see it face-on. */
+export function flatAxis(box: THREE.Box3): THREE.Vector3 | null {
+  const size = box.getSize(new THREE.Vector3()).toArray();
+  const order = [0, 1, 2].sort((a, b) => size[a] - size[b]);
+  const [thin, mid] = [size[order[0]], size[order[1]]];
+  if (thin >= mid * 0.35) return null;
+  const axis = new THREE.Vector3();
+  axis.setComponent(order[0], 1);
+  return axis;
+}
+
 /** World-space bounding box of a set of meshes. */
 export function meshesBox(meshes: THREE.Mesh[]): THREE.Box3 {
   const box = new THREE.Box3();

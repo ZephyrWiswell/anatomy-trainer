@@ -99,20 +99,6 @@
       }
     },
     {
-      "id": "suspensory-ligament-of-lens-l",
-      "answer": "Left suspensory ligament of lens",
-      "side": "left",
-      "aliases": [
-        "suspensory ligaments",
-        "zonular fibers",
-        "ciliary zonule"
-      ],
-      "target": {
-        "kind": "mesh",
-        "node": "Zonular fibres.l"
-      }
-    },
-    {
       "id": "retina-r",
       "answer": "Right retina",
       "side": "right",
