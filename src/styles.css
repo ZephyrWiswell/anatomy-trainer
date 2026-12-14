@@ -168,6 +168,17 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   background: var(--accent); animation: caret 1s steps(1) infinite;
 }
 .answer-panel .row { justify-content: center; gap: 4px; }
+/* Left/Right: picked separately so the blanks don't give the side away. */
+.side-pick { display: flex; gap: 6px; }
+.side-pick[hidden] { display: none; }
+.side-btn {
+  padding: 4px 14px; border-radius: 999px; border: 1px solid var(--muted); background: var(--viewer-bg);
+  color: var(--muted); font-size: 0.95rem; font-weight: 600;
+}
+.side-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.side-btn:disabled:not(.on) { opacity: 0.45; }
+.side-btn.on:disabled { opacity: 1; } /* the correct side, shown after answering */
+.side-pick.need .side-btn { border-color: var(--close); color: var(--close); animation: shake 0.3s; }
 /* Short visible area (phone keyboard open): give the bone the space. */
 .study.compact .divider, .study.compact .body-pane { display: none; }
 .study.compact .bone-pane { flex: 1 1 auto; }
