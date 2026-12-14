@@ -212,7 +212,9 @@ export class Locator {
     if (!body || !target || target.isEmpty()) return body;
     const height = body.getSize(new THREE.Vector3()).y;
     const size = target.getSize(new THREE.Vector3());
-    if (Math.max(size.x, size.y, size.z) >= height * SMALL_FRACTION) return body;
+    // The middle dimension: a structure that's tiny from the front but long front-to-back still counts as tiny.
+    const typical = [size.x, size.y, size.z].sort((x, y) => x - y)[1];
+    if (typical >= height * SMALL_FRACTION) return body;
     const center = target.getCenter(new THREE.Vector3());
     return new THREE.Box3().setFromCenterAndSize(center, new THREE.Vector3().setScalar(height * REGION_FRACTION));
   }

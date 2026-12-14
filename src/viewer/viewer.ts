@@ -6,9 +6,11 @@ import { targetNodes, type Target } from '../content/types.ts';
 import { Locator, type LayerId } from './locator.ts';
 import { colorFor } from './colors.ts';
 import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
-import { indexNodes, meshesBox, nodeName, ownMeshes, splitNestedMeshes, VIEW_FRONT } from './nodes.ts';
+import { bestViewDirection, flatAxis, indexNodes, meshesBox, nodeName, ownMeshes, splitNestedMeshes, surfaceDirection, VIEW_FRONT } from './nodes.ts';
 
 const FLY_MS = 800;
+// Smallest glow, as a share of the bone's bounding radius: big bones framed whole otherwise make small markings a few pixels.
+const MIN_GLOW_FRACTION = 0.07;
 const FRONT = VIEW_FRONT;
 
 type LandmarkTarget = Extract<Target, { kind: 'landmark' }>;
@@ -159,7 +161,7 @@ export class Viewer {
     this.locator?.show(this.current?.name ?? '', parts);
     this.controls.autoRotate = true;
     const sphere = this.sphereOf(parts);
-    return this.flyTo(sphere.center, sphere.radius);
+    return this.flyTo(sphere.center, sphere.radius, this.viewDirection(target, parts));
   }
 
   previewLandmark(node: string, point: [number, number, number] | null, radius: number): void {
@@ -200,6 +202,14 @@ export class Viewer {
     return null;
   }
 
+  /** A marking's glow radius in world units, at least a small share of its bone so it never shows as a dot. */
+  private glowRadius(target: LandmarkTarget): number {
+    const node = this.nodes.get(target.node);
+    if (!node) return 0;
+    const own = target.radius * node.matrixWorld.getMaxScaleOnAxis();
+    return Math.max(own, this.sphereOf([target.node]).radius * MIN_GLOW_FRACTION);
+  }
+
   private applyGlow(target: LandmarkTarget | null): void {
     if (this.glowNode) for (const m of this.meshes.get(this.glowNode) ?? []) setGlow(m.material, null, 0);
     this.glowNode = null;
@@ -207,7 +217,7 @@ export class Viewer {
     const node = this.nodes.get(target.node);
     if (!node) return;
     const center = node.localToWorld(new THREE.Vector3(...target.point));
-    const radius = target.radius * node.matrixWorld.getMaxScaleOnAxis();
+    const radius = this.glowRadius(target);
     const facing = target.facing ? new THREE.Vector3(...target.facing).transformDirection(node.matrixWorld) : null;
     for (const m of this.meshes.get(target.node) ?? []) setGlow(m.material, center, radius, facing);
     this.glowNode = target.node;
@@ -245,9 +255,46 @@ export class Viewer {
     this.controls.update();
   }
 
-  private flyTo(center: THREE.Vector3, radius: number): Promise<void> {
+  /**
+   * Where to look from so the structure can be seen: the angle that shows most of a bone marking's spot
+   * (see `bestViewDirection`), or face-on for a flat sheet. Null keeps the current angle, so most questions
+   * follow on from the last view.
+   */
+  private viewDirection(target: Target, parts: string[]): THREE.Vector3 | null {
+    const current = this.camera.position.clone().sub(this.controls.target).normalize();
+    let dir: THREE.Vector3 | null = null;
+    if (target.kind === 'landmark') {
+      const node = this.nodes.get(target.node);
+      if (!node) return null;
+      const facing = target.facing ? new THREE.Vector3(...target.facing).transformDirection(node.matrixWorld) : null;
+      const center = node.localToWorld(new THREE.Vector3(...target.point));
+      const radius = this.glowRadius(target);
+      dir = bestViewDirection(this.meshes.get(target.node) ?? [], center, radius, current, facing) ?? facing;
+    } else {
+      const meshes = parts.flatMap((name) => this.meshes.get(name) ?? []);
+      const box = meshesBox(meshes);
+      const axis = flatAxis(box);
+      if (axis) {
+        // Sheets are often drawn on one side only, so look at the side their surface faces
+        // (or, if both sides are drawn, the side nearer the current view).
+        const facing = surfaceDirection(meshes, box.getCenter(new THREE.Vector3()), box.getSize(new THREE.Vector3()).length());
+        const toward = facing && Math.abs(facing.dot(axis)) > 0.2 ? facing : current;
+        dir = axis.dot(toward) < 0 ? axis.negate() : axis;
+      }
+    }
+    if (!dir) return null;
+    // Keep a little off straight up or down: the orbit controls can't turn around a camera on the vertical axis.
+    const flat = Math.hypot(dir.x, dir.z);
+    if (flat < 0.3) {
+      const around = flat > 1e-6 ? new THREE.Vector3(dir.x, 0, dir.z).normalize() : new THREE.Vector3(0, 0, 1);
+      dir = around.multiplyScalar(0.3).add(new THREE.Vector3(0, Math.sign(dir.y) * Math.sqrt(1 - 0.09), 0));
+    }
+    return dir.normalize();
+  }
+
+  private flyTo(center: THREE.Vector3, radius: number, toward: THREE.Vector3 | null = null): Promise<void> {
     this.finishFlight();
-    const direction = this.camera.position.clone().sub(this.controls.target).normalize();
+    const direction = toward ?? this.camera.position.clone().sub(this.controls.target).normalize();
     if (direction.lengthSq() === 0) direction.copy(FRONT);
     const distance = this.distanceFor(radius);
     this.setClipping(Math.max(distance, this.camera.position.distanceTo(this.controls.target)));

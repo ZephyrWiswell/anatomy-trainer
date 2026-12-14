@@ -5,7 +5,7 @@ Read on 2026-12-11 from the labeled photos of the lab models on Dr. Allan Forsma
 models, the circle of Willis model, the brain, brainstem and ventricle models, and the skull and hyoid.
 Check this list against the official lab handouts when you have them.
 
-## In the app (8 units, 309 items)
+## In the app (8 units, 308 items)
 - **Face, jaw & eye muscles:** frontalis, occipitalis, epicranial aponeurosis, orbicularis oculi, corrugator
   supercilii, procerus, nasalis, levator labii superioris, levator anguli oris, zygomaticus major and minor,
   risorius, orbicularis oris, depressor anguli oris, depressor labii inferioris, mentalis, masseter,
@@ -22,7 +22,8 @@ Check this list against the official lab handouts when you have them.
   pyramids, cerebellum, vermis, superior cerebellar peduncle, lateral, third and fourth ventricles, choroid
   plexus, central canal, falx cerebri, tentorium cerebelli.
 - **Cranial nerves I–XII**, plus the ophthalmic, maxillary and mandibular divisions of the trigeminal nerve.
-- **Eye & ear:** cornea, sclera, iris, lens, suspensory ligament, retina, vitreous body, anterior chamber,
+- **Eye & ear:** cornea, sclera, iris, lens, suspensory ligament (right eye only: the model's left one is a broken
+  fragment), retina, vitreous body, anterior chamber,
   lacrimal gland, canaliculus, sac and nasolacrimal duct; tympanic membrane, cochlea, vestibule,
   pharyngotympanic (auditory) tube. (The malleus, incus and stapes are already in Skull.)
 - **Head & neck vessels:** internal and external carotid, facial, superficial temporal, supratrochlear,
