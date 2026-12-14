@@ -1,5 +1,5 @@
 import { targetNodes, type Item } from '../content/types.ts';
-import { maskHint } from '../quiz/hint.ts';
+import { hintSteps, maskHint } from '../quiz/hint.ts';
 import { checkAnswer, type Mode, type Verdict } from '../quiz/match.ts';
 import { buildQueue, Session } from '../quiz/session.ts';
 import { gradeFor, newCard, review } from '../srs/scheduler.ts';
@@ -400,7 +400,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   moreHint.onclick = () => {
     const item = session.current();
     if (!item || phase !== 'answer') return;
-    const longest = Math.max(...item.answer.split(' ').map((w) => w.replace(/[^a-z0-9]/gi, '').length));
+    const longest = hintSteps(item.answer);
     revealed = Math.min(revealed + 1, longest);
     setGuide(maskHint(item.answer, revealed), false);
     if (revealed >= longest) moreHint.disabled = true;
