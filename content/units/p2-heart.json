@@ -311,6 +311,56 @@
         "kind": "mesh",
         "node": "Inferior vein of left ventricle"
       }
+    },
+    {
+      "id": "right-auricle",
+      "answer": "Right auricle",
+      "aliases": [
+        "right atrial appendage",
+        "auricle of right atrium"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Right atrium",
+        "point": [
+          0.0052,
+          0.05891,
+          -1.32868
+        ],
+        "radius": 0.008
+      }
+    },
+    {
+      "id": "conus-arteriosus",
+      "answer": "Conus arteriosus",
+      "aliases": [
+        "infundibulum"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Right ventricle",
+        "point": [
+          0.03325,
+          0.06439,
+          -1.32726
+        ],
+        "radius": 0.009
+      }
+    },
+    {
+      "id": "ligamentum-arteriosum",
+      "answer": "Ligamentum arteriosum",
+      "aliases": [],
+      "target": {
+        "kind": "landmark",
+        "node": "Aortic arch",
+        "point": [
+          0.00993,
+          -0.01194,
+          -0.02246
+        ],
+        "radius": 0.005
+      }
     }
   ]
 }

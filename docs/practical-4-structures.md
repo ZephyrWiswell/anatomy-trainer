@@ -5,7 +5,9 @@ Read on 2026-12-11 from the labeled photos of the lab models on Dr. Allan Forsma
 models, the circle of Willis model, the brain, brainstem and ventricle models, and the skull and hyoid.
 Check this list against the official lab handouts when you have them.
 
-## In the app (8 units, 308 items)
+## In the app (8 units, 318 items)
+- **Marked as spots:** pupil (the inner edge of the iris), optic disc (on the retina), and the anterior,
+  posterior and inferior horns of each lateral ventricle.
 - **Face, jaw & eye muscles:** frontalis, occipitalis, epicranial aponeurosis, orbicularis oculi, corrugator
   supercilii, procerus, nasalis, levator labii superioris, levator anguli oris, zygomaticus major and minor,
   risorius, orbicularis oris, depressor anguli oris, depressor labii inferioris, mentalis, masseter,
@@ -48,7 +50,7 @@ Check this list against the official lab handouts when you have them.
 - **Not in the 3D models:** auricularis muscles, buccinator, styloglossus, tensor tympani; supraorbital
   artery, confluence of sinuses; pharyngeal, palatine and lingual tonsils; vestibular and vocal folds;
   hard palate (the palatine bones and maxillae are in Skull), palatoglossal and palatopharyngeal arches;
-  auricle, external auditory canal, semicircular canals; choroid, ciliary body, ora serrata, optic disc,
+  auricle, external auditory canal, semicircular canals; choroid, ciliary body, ora serrata,
   macula lutea and fovea, tarsal plates, lacrimal caruncle; massa intermedia, interventricular foramen,
   middle cerebellar peduncle, arbor vitae, decussation of the pyramids; arachnoid villi.
-- **Spots rather than separate pieces:** the pupil, palpebral fissure, and the horns of the lateral ventricles.
+- **Spots rather than separate pieces:** the palpebral fissure (the eyelids aren't in the models).

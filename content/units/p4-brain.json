@@ -678,6 +678,120 @@
           "Tentorium cerebelli.l"
         ]
       }
+    },
+    {
+      "id": "anterior-horn-of-lateral-ventricle-r",
+      "answer": "Right anterior horn of lateral ventricle",
+      "side": "right",
+      "aliases": [
+        "frontal horn",
+        "anterior horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Lateral ventricle.r",
+        "point": [
+          0.00211,
+          0.00921,
+          0.04327
+        ],
+        "radius": 0.00618
+      }
+    },
+    {
+      "id": "posterior-horn-of-lateral-ventricle-r",
+      "answer": "Right posterior horn of lateral ventricle",
+      "side": "right",
+      "aliases": [
+        "occipital horn",
+        "posterior horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Lateral ventricle.r",
+        "point": [
+          0.00018,
+          -0.01026,
+          -0.06581
+        ],
+        "radius": 0.00618
+      }
+    },
+    {
+      "id": "inferior-horn-of-lateral-ventricle-r",
+      "answer": "Right inferior horn of lateral ventricle",
+      "side": "right",
+      "aliases": [
+        "temporal horn",
+        "inferior horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Lateral ventricle.r",
+        "point": [
+          -0.00888,
+          -0.02451,
+          0.0197
+        ],
+        "radius": 0.00618
+      }
+    },
+    {
+      "id": "anterior-horn-of-lateral-ventricle-l",
+      "answer": "Left anterior horn of lateral ventricle",
+      "side": "left",
+      "aliases": [
+        "frontal horn",
+        "anterior horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Lateral ventricle.l",
+        "point": [
+          0.00211,
+          0.00921,
+          0.04327
+        ],
+        "radius": 0.00618
+      }
+    },
+    {
+      "id": "posterior-horn-of-lateral-ventricle-l",
+      "answer": "Left posterior horn of lateral ventricle",
+      "side": "left",
+      "aliases": [
+        "occipital horn",
+        "posterior horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Lateral ventricle.l",
+        "point": [
+          0.00018,
+          -0.01026,
+          -0.06581
+        ],
+        "radius": 0.00618
+      }
+    },
+    {
+      "id": "inferior-horn-of-lateral-ventricle-l",
+      "answer": "Left inferior horn of lateral ventricle",
+      "side": "left",
+      "aliases": [
+        "temporal horn",
+        "inferior horn"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Lateral ventricle.l",
+        "point": [
+          -0.00888,
+          -0.02451,
+          0.0197
+        ],
+        "radius": 0.00618
+      }
     }
   ]
 }

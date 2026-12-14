@@ -5,7 +5,9 @@ Read on 2026-12-10 from the labeled photos of the lab models on Dr. Allan Forsma
 GI plaque, stomach, liver, viscera series, posterior abdominal wall and abdominal vessels.
 Check this list against the official lab handouts when you have them.
 
-## In the app (8 units, 180 items)
+## In the app (8 units, 184 items)
+- **Marked as spots:** right auricle (on the right atrium), conus arteriosus (right ventricle), ligamentum
+  arteriosum (its attachment under the aortic arch), cecum (bottom of the ascending colon).
 - **Heart:** right and left atria and ventricles; tricuspid, mitral, aortic and pulmonary valves; papillary
   muscles; ascending aorta; pulmonary trunk and arteries; pulmonary veins; superior and inferior venae cavae;
   right and left coronary arteries, anterior interventricular, circumflex and marginal arteries; great and
@@ -32,9 +34,8 @@ Check this list against the official lab handouts when you have them.
 
 ## On the lab models but not in the app (study these from the photos)
 - **Not in the 3D models:**
-  - Heart: right auricle, chordae tendineae, trabeculae carneae, conus arteriosus, interventricular septum,
-    ligamentum arteriosum, fossa ovalis, pectinate muscles, small and anterior cardiac veins.
+  - Heart: chordae tendineae, trabeculae carneae, interventricular septum, fossa ovalis, pectinate muscles, small and anterior cardiac veins.
   - Diaphragm: crura, the caval, esophageal and aortic hiatuses, and the arcuate ligaments.
-  - Gut: ileum, cecum, ileocecal valve, rectum and anus, haustra, teniae coli, plicae circulares and duodenal papillae.
+  - Gut: ileum, ileocecal valve, rectum and anus, haustra, teniae coli, plicae circulares and duodenal papillae.
   - Ducts and vessels: hepatic and cystic ducts, thoracic duct, right gastric and gastro-omental arteries.
   - Other: falciform ligament, psoas minor, the internal parts of the kidney.

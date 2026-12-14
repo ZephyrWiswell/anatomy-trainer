@@ -1723,6 +1723,44 @@
         ],
         "radius": 0.00951
       }
+    },
+    {
+      "id": "pes-anserinus-r",
+      "answer": "Right pes anserinus",
+      "side": "right",
+      "aliases": [
+        "pes anserine",
+        "pes anserinus insertion"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.r",
+        "point": [
+          0.01349,
+          0.07316,
+          0.01836
+        ],
+        "radius": 0.012
+      }
+    },
+    {
+      "id": "pes-anserinus-l",
+      "answer": "Left pes anserinus",
+      "side": "left",
+      "aliases": [
+        "pes anserine",
+        "pes anserinus insertion"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Tibia.l",
+        "point": [
+          0.01349,
+          0.07316,
+          0.01836
+        ],
+        "radius": 0.012
+      }
     }
   ]
 }
