@@ -59,7 +59,7 @@ async function start(): Promise<void> {
           cleanup = renderHome(app);
           break;
         case 'study':
-          cleanup = renderStudy(app, screen.unitIds, screen.mode);
+          cleanup = renderStudy(app, screen.unitIds, screen.mode, screen.missed ?? false);
           break;
         case 'progress':
           cleanup = renderProgress(app);

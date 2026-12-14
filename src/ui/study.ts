@@ -2,6 +2,7 @@ import { targetNodes, type Item } from '../content/types.ts';
 import { maskHint } from '../quiz/hint.ts';
 import { checkAnswer, type Mode, type Verdict } from '../quiz/match.ts';
 import { buildQueue, Session } from '../quiz/session.ts';
+import { MISSED_SESSION_SIZE, troubleItems } from '../quiz/stats.ts';
 import { gradeFor, newCard, review } from '../srs/scheduler.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup } from './app.ts';
@@ -94,7 +95,7 @@ function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
   });
 }
 
-export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
+export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = false): Cleanup {
   const maybeViewer = app.viewer;
   if (!maybeViewer) {
     queueMicrotask(() => app.go({ name: 'home' }));
@@ -146,7 +147,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
   const studyEl = h('div', { className: 'study' },
     stage,
     h('div', { className: 'study-top' },
-      h('strong', { textContent: mode === 'strict' ? 'Strict spelling' : 'Lenient spelling' }),
+      h('strong', { textContent: `${missed ? 'Missed most · ' : ''}${mode === 'strict' ? 'Strict spelling' : 'Lenient spelling'}` }),
       counter,
       h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) }),
     ),
@@ -412,9 +413,15 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode): Cleanup {
     if (!alive) return;
     const now = new Date();
     const usedToday = settings.newToday.date === dayKey(now) ? settings.newToday.count : 0;
-    session = new Session(buildQueue(items, progress, now, settings.newPerDay - usedToday));
+    session = new Session(
+      missed
+        ? troubleItems(items, progress, MISSED_SESSION_SIZE)
+        : buildQueue(items, progress, now, settings.newPerDay - usedToday),
+    );
     if (session.remaining() === 0) {
-      finish('Nothing is due right now. Come back later, or raise "New items per day" on the home screen.');
+      finish(missed
+        ? 'No missed items in these units yet.'
+        : 'Nothing is due right now. Come back later, or raise "New items per day" on the home screen.');
       return;
     }
     await showItem();
