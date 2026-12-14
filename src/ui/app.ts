@@ -6,7 +6,8 @@ import type { Viewer } from '../viewer/viewer.ts';
 
 export type Screen =
   | { name: 'home' }
-  | { name: 'study'; unitIds: string[]; mode: Mode }
+  /** `missed`: practice the most-missed items of these units now, whether or not they're due. */
+  | { name: 'study'; unitIds: string[]; mode: Mode; missed?: boolean }
   | { name: 'progress' }
   | { name: 'settings' }
   | { name: 'about' }

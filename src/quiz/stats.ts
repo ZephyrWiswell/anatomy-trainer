@@ -20,6 +20,9 @@ export function unitStats(items: Item[], progress: Map<string, ItemProgress>): U
   return stats;
 }
 
+/** How many items a "Review missed" session covers. */
+export const MISSED_SESSION_SIZE = 20;
+
 export function troubleItems(items: Item[], progress: Map<string, ItemProgress>, limit = 10): Item[] {
   return items
     .filter((i) => {

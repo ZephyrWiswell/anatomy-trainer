@@ -1,5 +1,5 @@
 import { backfillActivity, greeting, practicalGroups, type DayActivity } from '../quiz/activity.ts';
-import { unitStats } from '../quiz/stats.ts';
+import { MISSED_SESSION_SIZE, troubleItems, unitStats } from '../quiz/stats.ts';
 import { isDue } from '../srs/scheduler.ts';
 import { backupOverdue } from '../storage/backup.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
@@ -113,6 +113,17 @@ export function renderHome(app: App): Cleanup {
     }
     start.onclick = () => app.go({ name: 'study', unitIds: [...selected], mode: settings.mode });
 
+    // Extra practice on the items missed most, any time (not only when they're due).
+    const missedCount = troubleItems(chosenItems, progress, MISSED_SESSION_SIZE).length;
+    const reviewMissed = app.viewer && missedCount > 0
+      ? h('button', {
+          className: 'link-btn',
+          textContent: `Review missed (${missedCount})`,
+          title: 'Practice the items you have missed most in the chosen units',
+          onclick: () => app.go({ name: 'study', unitIds: [...selected], mode: settings.mode, missed: true }),
+        })
+      : null;
+
     const summary = selected.size === 0 ? 'No units chosen' : `${due} due today · ${fresh} new available`;
     const chooserToggle = h('button', {
       className: 'link-btn',
@@ -135,6 +146,7 @@ export function renderHome(app: App): Cleanup {
       h('h1', { textContent: greeting(now.getHours()) }),
       h('div', { className: 'muted', textContent: summary }),
       start,
+      reviewMissed ? h('div', {}, reviewMissed) : '',
       h('div', {}, chooserToggle),
     ));
     if (chooserOpen) page.append(unitChooser(selected, progress, now));
