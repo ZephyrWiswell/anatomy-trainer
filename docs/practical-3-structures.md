@@ -6,7 +6,8 @@ femur, tibia, fibula, patella and foot bones, the pelvis models, the lower-limb 
 plaque, and the male and female reproductive models. Check this list against the official lab handouts
 when you have them.
 
-## In the app (7 units, 317 items)
+## In the app (7 units, 322 items)
+- **Marked as spots:** pes anserinus (its insertion on the tibia), prostatic and spongy urethra, corona of the glans.
 - **Gluteal & thigh muscles:** gluteus maximus, medius and minimus; piriformis; superior and inferior
   gemellus; obturator internus and externus; quadratus femoris; tensor fasciae latae; iliotibial tract;
   iliopsoas; sartorius; rectus femoris; vastus lateralis, medialis and intermedius; pectineus; adductor
@@ -44,8 +45,8 @@ when you have them.
   round ligaments, uterine tube (infundibulum, fimbriae), uterus (fundus, body, cervix, perimetrium,
   myometrium, endometrium), broad ligament, vagina and fornices, clitoris, labia, mons pubis and vestibular
   glands from the female model photos.
-- **Not in the 3D models:** patellar ligament and tendon, pes anserinus tendon, the named tendons of the
+- **Not in the 3D models:** patellar ligament and tendon, the named tendons of the
   leg muscles, sural arteries, nerve to vastus medialis and nerve to pectineus, inferior gluteal nerve,
   the rectum and anus, scrotum, spermatic cord, pampiniform plexus.
-- **Parts of an organ rather than separate pieces:** the trigone and rugae of the bladder, the prostatic and
-  spongy urethra, the corona of the glans.
+- **Parts of an organ rather than separate pieces:** the trigone and rugae of the bladder (inside, so a spot
+  can't show them).

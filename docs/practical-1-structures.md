@@ -79,3 +79,4 @@ spinal nerve, dorsal ramus, ventral ramus, white and gray rami communicantes, sy
 ligamentum flavum, posterior longitudinal ligament.
 In the models: dorsal (posterior) and ventral (anterior) horns, spinal ganglion, spinal dura,
 ligamenta flava, posterior longitudinal ligament.
+Marked as spots on the cord (in "Practical 1 · Nerves"): dorsal median sulcus, ventral median fissure.

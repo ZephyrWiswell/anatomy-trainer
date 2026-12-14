@@ -181,6 +181,59 @@
         "kind": "mesh",
         "node": "Glans penis"
       }
+    },
+    {
+      "id": "prostatic-urethra",
+      "answer": "Prostatic urethra",
+      "aliases": [
+        "prostatic part of urethra"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Urethra",
+        "point": [
+          0,
+          0.81575,
+          -0.01454
+        ],
+        "radius": 0.007
+      }
+    },
+    {
+      "id": "spongy-urethra",
+      "answer": "Spongy urethra",
+      "aliases": [
+        "penile urethra",
+        "spongy part of urethra"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Urethra",
+        "point": [
+          0,
+          0.80958,
+          0.03129
+        ],
+        "radius": 0.009
+      }
+    },
+    {
+      "id": "corona-of-glans",
+      "answer": "Corona of glans",
+      "aliases": [
+        "corona glandis",
+        "corona of glans penis"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Glans penis",
+        "point": [
+          0.01235,
+          0.01483,
+          0.00828
+        ],
+        "radius": 0.005
+      }
     }
   ]
 }

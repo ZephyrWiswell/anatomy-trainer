@@ -300,6 +300,50 @@
         "kind": "mesh",
         "node": "Posterior horn of spinal cord"
       }
+    },
+    {
+      "id": "dorsal-median-sulcus",
+      "answer": "Dorsal median sulcus",
+      "aliases": [
+        "posterior median sulcus"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "White matter of spinal cord",
+        "point": [
+          -0.00012,
+          0.07504,
+          -0.00371
+        ],
+        "radius": 0.004,
+        "facing": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "id": "ventral-median-fissure",
+      "answer": "Ventral median fissure",
+      "aliases": [
+        "anterior median fissure"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "White matter of spinal cord",
+        "point": [
+          -0.00012,
+          0.07504,
+          0.00124
+        ],
+        "radius": 0.004,
+        "facing": [
+          0,
+          0,
+          1
+        ]
+      }
     }
   ]
 }

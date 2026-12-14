@@ -355,6 +355,82 @@
         "kind": "mesh",
         "node": "Auditory tube.l"
       }
+    },
+    {
+      "id": "pupil-r",
+      "answer": "Right pupil",
+      "side": "right",
+      "aliases": [
+        "pupil"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Iris.r",
+        "point": [
+          -0.00065,
+          0.00068,
+          0.0095
+        ],
+        "radius": 0.00205
+      }
+    },
+    {
+      "id": "pupil-l",
+      "answer": "Left pupil",
+      "side": "left",
+      "aliases": [
+        "pupil"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Iris.l",
+        "point": [
+          -0.00065,
+          0.00068,
+          0.0095
+        ],
+        "radius": 0.00205
+      }
+    },
+    {
+      "id": "optic-disc-r",
+      "answer": "Right optic disc",
+      "side": "right",
+      "aliases": [
+        "optic disk",
+        "blind spot",
+        "optic papilla"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Retina.r",
+        "point": [
+          0.00296,
+          0.00017,
+          -0.01167
+        ],
+        "radius": 0.0018
+      }
+    },
+    {
+      "id": "optic-disc-l",
+      "answer": "Left optic disc",
+      "side": "left",
+      "aliases": [
+        "optic disk",
+        "blind spot",
+        "optic papilla"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Retina.l",
+        "point": [
+          0.00296,
+          0.00017,
+          -0.01167
+        ],
+        "radius": 0.00198
+      }
     }
   ]
 }

@@ -267,6 +267,23 @@
         ],
         "radius": 0.7422
       }
+    },
+    {
+      "id": "cecum",
+      "answer": "Cecum",
+      "aliases": [
+        "caecum"
+      ],
+      "target": {
+        "kind": "landmark",
+        "node": "Ascending colon",
+        "point": [
+          -0.15318,
+          -1.22147,
+          0.1995
+        ],
+        "radius": 0.72
+      }
     }
   ]
 }
