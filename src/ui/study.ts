@@ -9,9 +9,11 @@ import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup } from './app.ts';
 import { dayKey, h } from './dom.ts';
 import { LAYERS, type LayerId } from '../viewer/locator.ts';
+import { buildNameIndex } from '../viewer/labels.ts';
 import type { Viewer } from '../viewer/viewer.ts';
 
 const LAYERS_KEY = 'anatomy-trainer.body-layers';
+const SPREAD_KEY = 'anatomy-trainer.body-spread';
 const CORRECT_PAUSE_MS = 900;
 const CLOSE_PAUSE_MS = 2200;
 const RETYPE_PAUSE_MS = 500;
@@ -55,6 +57,21 @@ function setupLayers(bar: HTMLElement, viewer: Viewer): void {
   };
   bar.append(...buttons);
   update();
+}
+
+/** "Together ↔ Spread" slider that pulls the whole-body view apart around the structure. The setting is remembered. */
+function setupSpread(bar: HTMLElement, viewer: Viewer): HTMLInputElement {
+  const saved = Number(localStorage.getItem(SPREAD_KEY));
+  const start = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0;
+  const slider = h('input', { type: 'range', min: '0', max: '1', step: 'any', value: String(start), className: 'spread-slider' });
+  slider.setAttribute('aria-label', 'Spread the body apart');
+  slider.addEventListener('input', () => viewer.setSpread(Number(slider.value)));
+  slider.addEventListener('change', () => localStorage.setItem(SPREAD_KEY, slider.value));
+  // Hand the keyboard back after a drag, so arrow keys pick Left/Right and typing reaches the answer.
+  slider.addEventListener('pointerup', () => slider.blur());
+  bar.append(h('label', { className: 'spread' }, h('span', { textContent: 'Together' }), slider, h('span', { textContent: 'Spread' })));
+  viewer.setSpread(start);
+  return slider;
 }
 
 function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
@@ -125,6 +142,12 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const warning = h('div', { className: 'banner error', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
   const locatorBox = h('div', { className: 'locator', title: 'Where this is in the body' });
+  const pieceName = h('span', { className: 'piece-name' });
+  const modeBtn = h('button', { className: 'piece-mode', type: 'button', textContent: 'Move', title: 'Drag the piece to move it, or switch to Spin to turn it (spread the body first)' });
+  const pieceLabel = h('div', { className: 'piece-label', hidden: true }, pieceName, modeBtn);
+  const resetPieces = h('button', { className: 'reset-pieces', type: 'button', textContent: 'Reset pieces', hidden: true });
+  locatorBox.append(pieceLabel, resetPieces);
+  let dragMode: 'move' | 'spin' = 'move';
   // The visible line is drawn from `guide` (blanks and hint letters) with the typed text laid over it;
   // the real input sits invisibly on top of it so it keeps keyboard, paste and mobile-keyboard behavior.
   const line = h('div', { className: 'type-line' });
@@ -164,7 +187,43 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   );
   app.root.append(studyEl);
   setupLayers(layerBar, viewer); // before mounting, so switched-off layers are never downloaded
+  const spreadSlider = setupSpread(layerBar, viewer);
   viewer.mount(viewerBox, locatorBox);
+  const body = viewer.body;
+  if (body) {
+    body.setNames(buildNameIndex(app.units));
+    const setMode = (mode: 'move' | 'spin') => {
+      dragMode = mode;
+      modeBtn.textContent = mode === 'move' ? 'Move' : 'Spin';
+      body.setDragMode(mode);
+    };
+    modeBtn.onclick = () => setMode(dragMode === 'move' ? 'spin' : 'move');
+    resetPieces.onclick = () => body.resetPieces();
+    body.onMovedChange = (moved) => (resetPieces.hidden = !moved);
+    let selectedKey: string | null = null;
+    let movable = false;
+    // Move/Spin only does anything while the body is spread and the piece can be moved.
+    const updateModeBtn = () => (modeBtn.hidden = !(movable && Number(spreadSlider.value) > 0));
+    spreadSlider.addEventListener('input', updateModeBtn);
+    body.onSelect = (s) => {
+      pieceLabel.hidden = s === null;
+      if (!s) {
+        selectedKey = null;
+        return;
+      }
+      pieceName.textContent = s.label;
+      movable = s.movable;
+      updateModeBtn();
+      if (s.key !== selectedKey) setMode('move'); // a newly selected piece starts in Move; re-tapping keeps the mode
+      selectedKey = s.key;
+      // Centered above the tap, kept inside the view.
+      const w = pieceLabel.offsetWidth;
+      const left = Math.min(Math.max(s.x, w / 2 + 4), locatorBox.clientWidth - w / 2 - 4);
+      const top = Math.max(s.y - 10, pieceLabel.offsetHeight + 4);
+      pieceLabel.style.left = `${left}px`;
+      pieceLabel.style.top = `${top}px`;
+    };
+  }
 
   // Phone keyboards cover the bottom of the page (iOS keeps the page full-height underneath them),
   // so size the study screen to the area that's actually visible above the keyboard.
@@ -380,6 +439,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
       }
       const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
+      viewer.body?.setRevealed(item.answer); // the answer is on screen now, so names can't give it away
       requeueOnAdvance = false;
       moreHint.disabled = true;
       pickLeft.disabled = pickRight.disabled = true;
@@ -432,7 +492,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const typeAnywhere = (e: KeyboardEvent) => {
     if (input.disabled || document.activeElement === input || e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target as HTMLElement | null;
-    if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+    // A range slider (the spread slider) doesn't take typing, so the keyboard comes back from it.
+    const slider = target instanceof HTMLInputElement && target.type === 'range';
+    if (target && !slider && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
     if (e.key === 'Enter') {
       e.preventDefault();
       void submit();
@@ -481,6 +543,10 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     visible?.removeEventListener('resize', fitToVisibleArea);
     visible?.removeEventListener('scroll', fitToVisibleArea);
     document.removeEventListener('keydown', typeAnywhere);
+    if (viewer.body) {
+      viewer.body.onSelect = null;
+      viewer.body.onMovedChange = null;
+    }
     viewer.unmount();
   };
 }
