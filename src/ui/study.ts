@@ -142,8 +142,11 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const viewerBox = h('div', { className: 'viewer' });
   const locatorBox = h('div', { className: 'locator', title: 'Where this is in the body' });
   const pieceName = h('span', { className: 'piece-name' });
-  const pieceLabel = h('div', { className: 'piece-label', hidden: true }, pieceName);
-  locatorBox.append(pieceLabel);
+  const modeBtn = h('button', { className: 'piece-mode', type: 'button', textContent: 'Move', title: 'Drag the piece to move it, or switch to Spin to turn it (spread the body first)' });
+  const pieceLabel = h('div', { className: 'piece-label', hidden: true }, pieceName, modeBtn);
+  const resetPieces = h('button', { className: 'reset-pieces', type: 'button', textContent: 'Reset pieces', hidden: true });
+  locatorBox.append(pieceLabel, resetPieces);
+  let dragMode: 'move' | 'spin' = 'move';
   // The visible line is drawn from `guide` (blanks and hint letters) with the typed text laid over it;
   // the real input sits invisibly on top of it so it keeps keyboard, paste and mobile-keyboard behavior.
   const line = h('div', { className: 'type-line' });
@@ -188,10 +191,20 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const body = viewer.body;
   if (body) {
     body.setNames(buildNameIndex(app.units));
+    const setMode = (mode: 'move' | 'spin') => {
+      dragMode = mode;
+      modeBtn.textContent = mode === 'move' ? 'Move' : 'Spin';
+      body.setDragMode(mode);
+    };
+    modeBtn.onclick = () => setMode(dragMode === 'move' ? 'spin' : 'move');
+    resetPieces.onclick = () => body.resetPieces();
+    body.onMovedChange = (moved) => (resetPieces.hidden = !moved);
     body.onSelect = (s) => {
       pieceLabel.hidden = s === null;
       if (!s) return;
       pieceName.textContent = s.label;
+      modeBtn.hidden = !s.movable;
+      setMode('move'); // each new selection starts in Move
       // Centered above the tap, kept inside the view.
       const w = pieceLabel.offsetWidth;
       const left = Math.min(Math.max(s.x, w / 2 + 4), locatorBox.clientWidth - w / 2 - 4);
@@ -517,7 +530,10 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     visible?.removeEventListener('resize', fitToVisibleArea);
     visible?.removeEventListener('scroll', fitToVisibleArea);
     document.removeEventListener('keydown', typeAnywhere);
-    if (viewer.body) viewer.body.onSelect = null;
+    if (viewer.body) {
+      viewer.body.onSelect = null;
+      viewer.body.onMovedChange = null;
+    }
     viewer.unmount();
   };
 }

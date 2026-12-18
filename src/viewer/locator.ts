@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SPREAD_GAP, SPREAD_SCALE, spreadOffset } from './explode.ts';
 import { displayName, HIDDEN_LABEL, hiddenNodes, pieceKey, QUIZZED_LABEL } from './labels.ts';
-import { PieceDrag } from './pieceDrag.ts';
+import { PieceDrag, slideAmounts, spinAngles, type DragMode } from './pieceDrag.ts';
 import { indexNodes, meshesBox, nodeName, ownMeshes, VIEW_FRONT } from './nodes.ts';
 
 /** The body systems the whole-body view can show, each one model file. */
@@ -78,6 +78,9 @@ export class Locator {
   private revealed = false;
   private selected: { key: string; meshes: THREE.Mesh[] } | null = null;
   private drag: PieceDrag | null = null;
+  /** Pieces the student has moved on this item: extra offset and rotation about the piece's resting center. */
+  private readonly manual = new Map<string, { offset: THREE.Vector3; rotation: THREE.Quaternion; pivot: THREE.Vector3 }>();
+  onMovedChange: ((moved: boolean) => void) | null = null;
   onSelect: ((s: BodySelection | null) => void) | null = null;
   private readonly fadedByColor = new Map<number, THREE.MeshStandardMaterial>();
   private readonly models = new Map<string, LocatorModel>();
@@ -117,10 +120,10 @@ export class Locator {
     this.container = container;
     container.append(this.renderer.domElement);
     this.drag = new PieceDrag(container, this.renderer.domElement, {
-      canDrag: () => false, // Task 6 turns on moving pieces
+      canDrag: (x, y) => this.canDragAt(x, y),
       tap: (x, y) => this.tap(x, y),
-      slide: () => {},
-      spin: () => {},
+      slide: (dx, dy) => this.slideSelected(dx, dy),
+      spin: (dx, dy) => this.spinSelected(dx, dy),
     });
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(container);
@@ -143,6 +146,7 @@ export class Locator {
     this.drag?.dispose();
     this.drag = null;
     this.select(null);
+    this.resetPieces();
     this.renderer.domElement.remove();
     this.container = null;
   }
@@ -192,23 +196,92 @@ export class Locator {
       for (const mesh of meshes) {
         if (lit.has(mesh)) continue;
         const offset = this.spread > 0 ? spreadOffset(mesh.userData.pieceCenter as THREE.Vector3, focus, this.spread, height) : new THREE.Vector3();
-        this.placeMesh(mesh, offset);
+        const moved = this.manual.get(mesh.userData.pieceKey as string);
+        if (moved) this.placeMesh(mesh, offset.add(moved.offset), moved.rotation, moved.pivot);
+        else this.placeMesh(mesh, offset);
       }
     }
   }
 
-  /** world = translate(offset) · rest world. Writes both the local and the world matrix (meshes are leaves). */
-  private placeMesh(mesh: THREE.Mesh, offset: THREE.Vector3): void {
-    const world = new THREE.Matrix4().makeTranslation(offset.x, offset.y, offset.z).multiply(mesh.userData.restWorld as THREE.Matrix4);
+  /**
+   * world = translate(offset) · [rotate `rotation` about `pivot`] · rest world.
+   * Writes both the local and the world matrix (meshes are leaves).
+   */
+  private placeMesh(mesh: THREE.Mesh, offset: THREE.Vector3, rotation?: THREE.Quaternion, pivot?: THREE.Vector3): void {
+    const world = new THREE.Matrix4().makeTranslation(offset.x, offset.y, offset.z);
+    if (rotation && pivot) {
+      world
+        .multiply(new THREE.Matrix4().makeTranslation(pivot.x, pivot.y, pivot.z))
+        .multiply(new THREE.Matrix4().makeRotationFromQuaternion(rotation))
+        .multiply(new THREE.Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z));
+    }
+    world.multiply(mesh.userData.restWorld as THREE.Matrix4);
     mesh.matrix.multiplyMatrices(mesh.userData.parentInverse as THREE.Matrix4, world);
     mesh.matrixWorld.copy(world);
     mesh.matrixWorldNeedsUpdate = false;
+  }
+
+  setDragMode(mode: DragMode): void {
+    if (this.drag) this.drag.mode = mode;
+  }
+
+  /** Puts every moved piece back (it stays spread). */
+  resetPieces(): void {
+    if (this.manual.size === 0) return;
+    this.manual.clear();
+    this.applySpread();
+    this.onMovedChange?.(false);
+  }
+
+  private canDragAt(x: number, y: number): boolean {
+    if (this.spread <= 0 || !this.selected) return false;
+    const hit = this.pieceAt(x, y);
+    return hit?.kind === 'piece' && hit.key === this.selected.key;
+  }
+
+  private movedSelected(): { offset: THREE.Vector3; rotation: THREE.Quaternion; pivot: THREE.Vector3 } | null {
+    const selected = this.selected;
+    if (!selected || selected.meshes.length === 0) return null;
+    let moved = this.manual.get(selected.key);
+    if (!moved) {
+      const pivot = (selected.meshes[0].userData.pieceCenter as THREE.Vector3).clone();
+      moved = { offset: new THREE.Vector3(), rotation: new THREE.Quaternion(), pivot };
+      this.manual.set(selected.key, moved);
+      this.onMovedChange?.(true);
+    }
+    return moved;
+  }
+
+  private slideSelected(dx: number, dy: number): void {
+    const moved = this.movedSelected();
+    if (!moved || !this.container) return;
+    const center = meshesBox(this.selected!.meshes).getCenter(new THREE.Vector3());
+    const forward = this.camera.getWorldDirection(new THREE.Vector3());
+    const depth = Math.max(this.camera.near, center.clone().sub(this.camera.position).dot(forward));
+    const { right, up } = slideAmounts(dx, dy, this.container.clientHeight, this.camera.fov, depth);
+    const rightAxis = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0);
+    const upAxis = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1);
+    moved.offset.addScaledVector(rightAxis, right).addScaledVector(upAxis, up);
+    this.applySpread();
+  }
+
+  private spinSelected(dx: number, dy: number): void {
+    const moved = this.movedSelected();
+    if (!moved || !this.container) return;
+    const { yaw, pitch } = spinAngles(dx, dy, this.container.clientWidth);
+    const rightAxis = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0).normalize();
+    const upAxis = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1).normalize();
+    const turn = new THREE.Quaternion().setFromAxisAngle(upAxis, yaw).multiply(new THREE.Quaternion().setFromAxisAngle(rightAxis, pitch));
+    moved.rotation.premultiply(turn);
+    this.applySpread();
   }
 
   /** Highlights the pieces that make up one structure of `model` (none to clear). */
   show(model: string, nodes: string[]): void {
     this.select(null);
     this.onSelect?.(null); // the next item hides the old piece's name too
+    this.manual.clear();
+    this.onMovedChange?.(false);
     this.quizModel = model;
     this.quizNodes = nodes;
     this.hidden = hiddenNodes(nodes);

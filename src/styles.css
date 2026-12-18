@@ -148,6 +148,16 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .piece-label[hidden] { display: none; }
 .piece-name { overflow: hidden; text-overflow: ellipsis; }
+.piece-mode {
+  pointer-events: auto; padding: 1px 8px; border-radius: 8px; font-size: 0.75rem;
+  background: #d23cd2; color: #fff; border: none;
+}
+.piece-mode[hidden] { display: none; }
+.reset-pieces {
+  position: absolute; z-index: 1; right: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.8rem; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text);
+}
+.reset-pieces[hidden] { display: none; }
 .locator {
   position: relative; flex: 1; min-height: 0;
   border-radius: 14px; overflow: hidden; touch-action: none; cursor: grab;
