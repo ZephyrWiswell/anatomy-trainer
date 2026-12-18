@@ -12,6 +12,7 @@ import { LAYERS, type LayerId } from '../viewer/locator.ts';
 import type { Viewer } from '../viewer/viewer.ts';
 
 const LAYERS_KEY = 'anatomy-trainer.body-layers';
+const SPREAD_KEY = 'anatomy-trainer.body-spread';
 const CORRECT_PAUSE_MS = 900;
 const CLOSE_PAUSE_MS = 2200;
 const RETYPE_PAUSE_MS = 500;
@@ -55,6 +56,20 @@ function setupLayers(bar: HTMLElement, viewer: Viewer): void {
   };
   bar.append(...buttons);
   update();
+}
+
+/** "Together ↔ Spread" slider that pulls the whole-body view apart around the structure. The setting is remembered. */
+function setupSpread(bar: HTMLElement, viewer: Viewer): void {
+  const saved = Number(localStorage.getItem(SPREAD_KEY));
+  const start = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0;
+  const slider = h('input', { type: 'range', min: '0', max: '1', step: 'any', value: String(start), className: 'spread-slider' });
+  slider.setAttribute('aria-label', 'Spread the body apart');
+  slider.addEventListener('input', () => viewer.setSpread(Number(slider.value)));
+  slider.addEventListener('change', () => localStorage.setItem(SPREAD_KEY, slider.value));
+  // Hand the keyboard back after a drag, so arrow keys pick Left/Right and typing reaches the answer.
+  slider.addEventListener('pointerup', () => slider.blur());
+  bar.append(h('label', { className: 'spread' }, h('span', { textContent: 'Together' }), slider, h('span', { textContent: 'Spread' })));
+  viewer.setSpread(start);
 }
 
 function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
@@ -164,6 +179,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   );
   app.root.append(studyEl);
   setupLayers(layerBar, viewer); // before mounting, so switched-off layers are never downloaded
+  setupSpread(layerBar, viewer);
   viewer.mount(viewerBox, locatorBox);
 
   // Phone keyboards cover the bottom of the page (iOS keeps the page full-height underneath them),

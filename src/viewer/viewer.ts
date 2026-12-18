@@ -60,6 +60,7 @@ export class Viewer {
   private raf = 0;
   private locator: Locator | null = null;
   private layers: LayerId[] | null = null;
+  private spread = 0;
 
   constructor() {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -85,6 +86,7 @@ export class Viewer {
     if (locatorContainer) {
       this.locator ??= new Locator((name) => this.getModel(name));
       if (this.layers) this.locator.setLayers(this.layers);
+      this.locator.setSpread(this.spread);
       this.locator.mount(locatorContainer);
       this.locator.setVisible(false);
       if (this.current) this.locator.setModel(this.current.name, this.current.root);
@@ -113,6 +115,17 @@ export class Viewer {
   setLayers(layers: Iterable<LayerId>): void {
     this.layers = [...layers];
     this.locator?.setLayers(this.layers);
+  }
+
+  /** How far the whole-body view is spread apart (0–1). */
+  setSpread(t: number): void {
+    this.spread = t;
+    this.locator?.setSpread(t);
+  }
+
+  /** The whole-body view, once mounted with one. */
+  get body(): Locator | null {
+    return this.locator;
   }
 
   /** Loads (once) and returns a prepared model; the whole-body view uses this for its layers too. */

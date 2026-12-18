@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { indexNodes, meshesBox, ownMeshes, VIEW_FRONT } from './nodes.ts';
+import { SPREAD_GAP, SPREAD_SCALE, spreadOffset } from './explode.ts';
+import { pieceKey } from './labels.ts';
+import { indexNodes, meshesBox, nodeName, ownMeshes, VIEW_FRONT } from './nodes.ts';
 
 /** The body systems the whole-body view can show, each one model file. */
 export const LAYERS = [
@@ -25,6 +27,13 @@ const AUTO_ROTATE_SPEED = 2; // per drawn frame (every other frame), i.e. slower
 // at a capped resolution to stay smooth on phones.
 const DRAW_EVERY = 2;
 const MAX_PIXEL_RATIO = 1.5;
+
+/** The nearest object at or above `obj` that carries a Z-Anatomy name: the piece a mesh belongs to. */
+function namedOwner(obj: THREE.Object3D): THREE.Object3D | null {
+  let o: THREE.Object3D | null = obj;
+  while (o && nodeName(o) === undefined) o = o.parent;
+  return o;
+}
 
 interface LocatorModel {
   root: THREE.Object3D;
@@ -52,6 +61,7 @@ export class Locator {
   private readonly loading = new Map<string, Promise<void>>();
   private enabled = new Set<string>(LAYERS.map((l) => l.model));
   private highlighted: THREE.Mesh[] = [];
+  private spread = 0;
   private framedBox: THREE.Box3 | null = null; // the whole body
   private smallTarget: THREE.Box3 | null = null; // the highlighted structure; framed up close if it's tiny
   private container: HTMLElement | null = null;
@@ -123,6 +133,36 @@ export class Locator {
     if (!this.models.has(name)) this.add(name, source);
   }
 
+  /** How far the body is pulled apart around the highlighted structure, 0 (together) to 1. */
+  setSpread(t: number): void {
+    this.spread = Math.min(1, Math.max(0, Number.isFinite(t) ? t : 0));
+    this.applySpread();
+  }
+
+  /** Puts every mesh where it belongs: at rest for the highlighted structure, moved away from it for the rest. */
+  private applySpread(): void {
+    if (!this.framedBox) return;
+    const lit = new Set<THREE.Object3D>(this.highlighted);
+    for (const mesh of this.highlighted) this.placeMesh(mesh, new THREE.Vector3());
+    const focus = this.highlighted.length > 0 ? meshesBox(this.highlighted).getCenter(new THREE.Vector3()) : this.framedBox.getCenter(new THREE.Vector3());
+    const height = this.framedBox.getSize(new THREE.Vector3()).y;
+    for (const { meshes } of this.models.values()) {
+      for (const mesh of meshes) {
+        if (lit.has(mesh)) continue;
+        const offset = this.spread > 0 ? spreadOffset(mesh.userData.pieceCenter as THREE.Vector3, focus, this.spread, height) : new THREE.Vector3();
+        this.placeMesh(mesh, offset);
+      }
+    }
+  }
+
+  /** world = translate(offset) · rest world. Writes both the local and the world matrix (meshes are leaves). */
+  private placeMesh(mesh: THREE.Mesh, offset: THREE.Vector3): void {
+    const world = new THREE.Matrix4().makeTranslation(offset.x, offset.y, offset.z).multiply(mesh.userData.restWorld as THREE.Matrix4);
+    mesh.matrix.multiplyMatrices(mesh.userData.parentInverse as THREE.Matrix4, world);
+    mesh.matrixWorld.copy(world);
+    mesh.matrixWorldNeedsUpdate = false;
+  }
+
   /** Highlights the pieces that make up one structure of `model` (none to clear). */
   show(model: string, nodes: string[]): void {
     for (const mesh of this.highlighted) {
@@ -136,6 +176,7 @@ export class Locator {
       mesh.material = this.highlight;
       mesh.renderOrder = 1;
     }
+    this.applySpread(); // the new structure sits at rest; the box below is measured there
     this.applyVisibility();
     // A new structure starts from the whole body again (or the region around a tiny structure),
     // seen from the angle the student left it at.
@@ -166,7 +207,9 @@ export class Locator {
   /** Uses a clone of the viewer's model so this view's materials never affect the main view. */
   private add(model: string, source: THREE.Object3D): void {
     const root = source.clone(true);
+    root.updateMatrixWorld(true);
     const meshes: THREE.Mesh[] = [];
+    const byPiece = new Map<string, THREE.Mesh[]>();
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
@@ -174,9 +217,24 @@ export class Locator {
       const color = (mesh.material as THREE.MeshStandardMaterial).color?.getHex() ?? 0xe9dfc9;
       mesh.userData.locatorColor = color;
       mesh.material = this.fadedFor(mesh);
+      // Meshes are leaves (splitNestedMeshes), so each one is placed by writing its matrix directly.
+      mesh.matrixAutoUpdate = false;
+      mesh.userData.restWorld = mesh.matrixWorld.clone();
+      mesh.userData.parentInverse = mesh.parent!.matrixWorld.clone().invert();
+      mesh.userData.locatorModel = model;
+      const owner = namedOwner(mesh);
+      const key = owner ? pieceKey(model, nodeName(owner)!) : `${model}/#${mesh.uuid}`;
+      mesh.userData.pieceKey = key;
+      const group = byPiece.get(key) ?? [];
+      group.push(mesh);
+      byPiece.set(key, group);
       meshes.push(mesh);
     });
-    root.updateMatrixWorld(true);
+    // Every mesh of a piece spreads by the piece's center, so split pieces never come apart.
+    for (const group of byPiece.values()) {
+      const center = meshesBox(group).getCenter(new THREE.Vector3());
+      for (const mesh of group) mesh.userData.pieceCenter = center;
+    }
     this.scene.add(root);
     this.models.set(model, { root, nodes: indexNodes(root), meshes });
     // Frame on the skeleton (or the first model to arrive); every system shares the same body.
@@ -185,6 +243,7 @@ export class Locator {
       if (!this.userMoved) this.frame();
     }
     this.applyVisibility();
+    this.applySpread();
   }
 
   private fadedFor(mesh: THREE.Mesh): THREE.MeshStandardMaterial {
@@ -242,7 +301,8 @@ export class Locator {
     this.camera.updateProjectionMatrix();
     this.controls.target.copy(center);
     this.controls.minDistance = distance * 0.15; // close enough to see a small bone
-    this.controls.maxDistance = bodyDistance * 2; // a zoomed-in start can still zoom out to the whole body
+    // A zoomed-in start can still zoom out to the whole body, fully spread.
+    this.controls.maxDistance = bodyDistance * 2 * (1 + SPREAD_SCALE + SPREAD_GAP);
     this.controls.update();
   }
 

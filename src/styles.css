@@ -137,6 +137,8 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .layer-nerves { --dot: #e9c544; }
 .layer-organs { --dot: #d98f8a; }
 .layer-vessels[aria-pressed='true'] { border-color: #d0353b; }
+.spread { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.spread-slider { width: 120px; accent-color: #1fd65f; }
 .locator {
   position: relative; flex: 1; min-height: 0;
   border-radius: 14px; overflow: hidden; touch-action: none; cursor: grab;
