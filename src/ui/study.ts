@@ -9,6 +9,7 @@ import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup } from './app.ts';
 import { dayKey, h } from './dom.ts';
 import { LAYERS, type LayerId } from '../viewer/locator.ts';
+import { buildNameIndex } from '../viewer/labels.ts';
 import type { Viewer } from '../viewer/viewer.ts';
 
 const LAYERS_KEY = 'anatomy-trainer.body-layers';
@@ -140,6 +141,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const warning = h('div', { className: 'banner error', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
   const locatorBox = h('div', { className: 'locator', title: 'Where this is in the body' });
+  const pieceName = h('span', { className: 'piece-name' });
+  const pieceLabel = h('div', { className: 'piece-label', hidden: true }, pieceName);
+  locatorBox.append(pieceLabel);
   // The visible line is drawn from `guide` (blanks and hint letters) with the typed text laid over it;
   // the real input sits invisibly on top of it so it keeps keyboard, paste and mobile-keyboard behavior.
   const line = h('div', { className: 'type-line' });
@@ -181,6 +185,21 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   setupLayers(layerBar, viewer); // before mounting, so switched-off layers are never downloaded
   setupSpread(layerBar, viewer);
   viewer.mount(viewerBox, locatorBox);
+  const body = viewer.body;
+  if (body) {
+    body.setNames(buildNameIndex(app.units));
+    body.onSelect = (s) => {
+      pieceLabel.hidden = s === null;
+      if (!s) return;
+      pieceName.textContent = s.label;
+      // Centered above the tap, kept inside the view.
+      const w = pieceLabel.offsetWidth;
+      const left = Math.min(Math.max(s.x, w / 2 + 4), locatorBox.clientWidth - w / 2 - 4);
+      const top = Math.max(s.y - 10, pieceLabel.offsetHeight + 4);
+      pieceLabel.style.left = `${left}px`;
+      pieceLabel.style.top = `${top}px`;
+    };
+  }
 
   // Phone keyboards cover the bottom of the page (iOS keeps the page full-height underneath them),
   // so size the study screen to the area that's actually visible above the keyboard.
@@ -396,6 +415,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
       }
       const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
+      viewer.body?.setRevealed(true); // the answer is on screen now, so names can't give it away
       requeueOnAdvance = false;
       moreHint.disabled = true;
       pickLeft.disabled = pickRight.disabled = true;
@@ -497,6 +517,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     visible?.removeEventListener('resize', fitToVisibleArea);
     visible?.removeEventListener('scroll', fitToVisibleArea);
     document.removeEventListener('keydown', typeAnywhere);
+    if (viewer.body) viewer.body.onSelect = null;
     viewer.unmount();
   };
 }

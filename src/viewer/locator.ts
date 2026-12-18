@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SPREAD_GAP, SPREAD_SCALE, spreadOffset } from './explode.ts';
-import { pieceKey } from './labels.ts';
+import { displayName, HIDDEN_LABEL, hiddenNodes, pieceKey, QUIZZED_LABEL } from './labels.ts';
+import { PieceDrag } from './pieceDrag.ts';
 import { indexNodes, meshesBox, nodeName, ownMeshes, VIEW_FRONT } from './nodes.ts';
 
 /** The body systems the whole-body view can show, each one model file. */
@@ -16,6 +17,8 @@ export type LayerId = (typeof LAYERS)[number]['id'];
 
 // Bright green stands out against every system color (ivory, red, blue, yellow, pink).
 const HIGHLIGHT_COLOR = 0x1fd65f;
+// Magenta: unlike any system color (a blue would read as a vein) and unlike the green quiz highlight.
+const SELECT_COLOR = 0xd23cd2;
 const FADED_OPACITY = 0.35;
 const FRAME_PADDING = 1.08;
 // Structures smaller than this fraction of the body's height (the ossicles) would be a pixel or
@@ -33,6 +36,14 @@ function namedOwner(obj: THREE.Object3D): THREE.Object3D | null {
   let o: THREE.Object3D | null = obj;
   while (o && nodeName(o) === undefined) o = o.parent;
   return o;
+}
+
+/** What the name label shows after a tap. x/y are relative to the view's container. */
+export interface BodySelection {
+  label: string;
+  movable: boolean;
+  x: number;
+  y: number;
 }
 
 interface LocatorModel {
@@ -56,6 +67,18 @@ export class Locator {
     color: HIGHLIGHT_COLOR, emissive: HIGHLIGHT_COLOR, emissiveIntensity: 0.45,
     transparent: true, depthTest: false,
   });
+  private readonly selectMaterial = new THREE.MeshStandardMaterial({
+    color: SELECT_COLOR, emissive: SELECT_COLOR, emissiveIntensity: 0.35, transparent: true, depthTest: false,
+  });
+  private readonly raycaster = new THREE.Raycaster();
+  private names = new Map<string, string>();
+  private quizModel = '';
+  private quizNodes: string[] = [];
+  private hidden = new Set<string>(); // node names of quizModel
+  private revealed = false;
+  private selected: { key: string; meshes: THREE.Mesh[] } | null = null;
+  private drag: PieceDrag | null = null;
+  onSelect: ((s: BodySelection | null) => void) | null = null;
   private readonly fadedByColor = new Map<number, THREE.MeshStandardMaterial>();
   private readonly models = new Map<string, LocatorModel>();
   private readonly loading = new Map<string, Promise<void>>();
@@ -93,6 +116,12 @@ export class Locator {
   mount(container: HTMLElement): void {
     this.container = container;
     container.append(this.renderer.domElement);
+    this.drag = new PieceDrag(container, this.renderer.domElement, {
+      canDrag: () => false, // Task 6 turns on moving pieces
+      tap: (x, y) => this.tap(x, y),
+      slide: () => {},
+      spin: () => {},
+    });
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(container);
     this.resize();
@@ -111,8 +140,21 @@ export class Locator {
     cancelAnimationFrame(this.raf);
     this.observer?.disconnect();
     this.observer = null;
+    this.drag?.dispose();
+    this.drag = null;
+    this.select(null);
     this.renderer.domElement.remove();
     this.container = null;
+  }
+
+  /** Course names for pieces (see buildNameIndex). */
+  setNames(index: Map<string, string>): void {
+    this.names = index;
+  }
+
+  /** After the item is answered, the quizzed structure and its mirror can be named. */
+  setRevealed(on: boolean): void {
+    this.revealed = on;
   }
 
   /** Blanks the picture but keeps its pane, so the split layout doesn't jump between questions. */
@@ -165,6 +207,11 @@ export class Locator {
 
   /** Highlights the pieces that make up one structure of `model` (none to clear). */
   show(model: string, nodes: string[]): void {
+    this.select(null);
+    this.quizModel = model;
+    this.quizNodes = nodes;
+    this.hidden = hiddenNodes(nodes);
+    this.revealed = false;
     for (const mesh of this.highlighted) {
       mesh.material = this.fadedFor(mesh);
       mesh.renderOrder = 0;
@@ -244,6 +291,63 @@ export class Locator {
     }
     this.applyVisibility();
     this.applySpread();
+  }
+
+  /** What's under a screen point: the quizzed structure (drawn on top, so any hit counts), another piece, or nothing. */
+  private pieceAt(clientX: number, clientY: number): { kind: 'quizzed' } | { kind: 'piece'; model: string; node: string | null; key: string; mesh: THREE.Mesh } | null {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const ndc = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const visible: THREE.Mesh[] = [];
+    for (const { meshes } of this.models.values()) for (const mesh of meshes) if (mesh.visible) visible.push(mesh);
+    const hits = this.raycaster.intersectObjects(visible, false);
+    if (hits.length === 0) return null;
+    const lit = new Set<THREE.Object3D>(this.highlighted);
+    if (hits.some((hit) => lit.has(hit.object))) return { kind: 'quizzed' };
+    const mesh = hits[0].object as THREE.Mesh;
+    const owner = namedOwner(mesh);
+    return { kind: 'piece', model: mesh.userData.locatorModel as string, node: owner ? nodeName(owner)! : null, key: mesh.userData.pieceKey as string, mesh };
+  }
+
+  private tap(clientX: number, clientY: number): void {
+    const hit = this.pieceAt(clientX, clientY);
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const at = { x: clientX - rect.left, y: clientY - rect.top };
+    if (!hit) {
+      this.select(null);
+      this.onSelect?.(null);
+      return;
+    }
+    if (hit.kind === 'quizzed') {
+      this.select(null);
+      const label = this.revealed && this.quizNodes[0] ? displayName(this.names, this.quizModel, this.quizNodes[0]) : QUIZZED_LABEL;
+      this.onSelect?.({ label, movable: false, ...at });
+      return;
+    }
+    this.select(hit.key, hit.mesh);
+    const secret = !this.revealed && hit.model === this.quizModel && hit.node !== null && this.hidden.has(hit.node);
+    const label = secret ? HIDDEN_LABEL : hit.node !== null ? displayName(this.names, hit.model, hit.node) : 'Unnamed piece';
+    this.onSelect?.({ label, movable: true, ...at });
+  }
+
+  /** Lights up one piece (all its meshes) in the selection color; null clears. Auto-spin pauses while a piece is selected. */
+  private select(key: string | null, sample?: THREE.Mesh): void {
+    for (const mesh of this.selected?.meshes ?? []) {
+      mesh.material = this.fadedFor(mesh);
+      mesh.renderOrder = 0;
+    }
+    this.selected = null;
+    if (key !== null && sample) {
+      const model = this.models.get(sample.userData.locatorModel as string);
+      const meshes = (model?.meshes ?? []).filter((m) => m.userData.pieceKey === key);
+      for (const mesh of meshes) {
+        mesh.material = this.selectMaterial;
+        mesh.renderOrder = 1;
+      }
+      this.selected = { key, meshes };
+    }
+    this.controls.autoRotate = this.selected === null;
   }
 
   private fadedFor(mesh: THREE.Mesh): THREE.MeshStandardMaterial {
