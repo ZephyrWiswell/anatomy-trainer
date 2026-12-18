@@ -52,6 +52,11 @@ describe('buildNameIndex', () => {
   it('keeps the first item in unit order when two claim a piece', () => {
     expect(index.get(pieceKey('skeletal', 'Femur.l'))).toBe('Left femur');
   });
+  it('lets the lower-order unit win even when it is listed later', () => {
+    const claim = (answer: string) => [{ id: answer, answer, aliases: [], target: { kind: 'mesh' as const, node: 'Sternum' } }];
+    const sorted = buildNameIndex([unit('late', 5, 'skeletal', claim('Late name')), unit('early', 2, 'skeletal', claim('Early name'))]);
+    expect(sorted.get(pieceKey('skeletal', 'Sternum'))).toBe('Early name');
+  });
   it('ignores landmark targets', () => {
     expect(index.has(pieceKey('skeletal', 'Femur.r'))).toBe(false);
   });

@@ -41,6 +41,8 @@ function namedOwner(obj: THREE.Object3D): THREE.Object3D | null {
 /** What the name label shows after a tap. x/y are relative to the view's container. */
 export interface BodySelection {
   label: string;
+  /** The selected piece, or null for the quizzed structure (which can't be selected). */
+  key: string | null;
   movable: boolean;
   x: number;
   y: number;
@@ -75,7 +77,9 @@ export class Locator {
   private quizModel = '';
   private quizNodes: string[] = [];
   private hidden = new Set<string>(); // node names of quizModel
-  private revealed = false;
+  private revealedAs: string | null = null; // the item's answer once it's been answered
+  private focus = new THREE.Vector3(); // what applySpread last spread around
+  private height = 1; // and the body height it scaled by
   private selected: { key: string; meshes: THREE.Mesh[] } | null = null;
   private drag: PieceDrag | null = null;
   /** Pieces the student has moved on this item: extra offset and rotation about the piece's resting center. */
@@ -156,9 +160,9 @@ export class Locator {
     this.names = index;
   }
 
-  /** After the item is answered, the quizzed structure and its mirror can be named. */
-  setRevealed(on: boolean): void {
-    this.revealed = on;
+  /** After the item is answered, the quizzed structure and its mirror can be named; `answer` names the quizzed one (null while hidden). */
+  setRevealed(answer: string | null): void {
+    this.revealedAs = answer;
   }
 
   /** Blanks the picture but keeps its pane, so the split layout doesn't jump between questions. */
@@ -172,6 +176,10 @@ export class Locator {
     this.enabled = new Set(LAYERS.filter((l) => ids.has(l.id)).map((l) => l.model));
     for (const model of this.enabled) void this.ensure(model);
     this.applyVisibility();
+    if (this.selected && !this.enabled.has(this.selected.meshes[0]?.userData.locatorModel as string)) {
+      this.select(null);
+      this.onSelect?.(null);
+    }
   }
 
   /** Adds the model the main view is showing (even if its layer is off, its highlight must show). */
@@ -190,17 +198,28 @@ export class Locator {
     if (!this.framedBox) return;
     const lit = new Set<THREE.Object3D>(this.highlighted);
     for (const mesh of this.highlighted) this.placeMesh(mesh, new THREE.Vector3());
-    const focus = this.highlighted.length > 0 ? meshesBox(this.highlighted).getCenter(new THREE.Vector3()) : this.framedBox.getCenter(new THREE.Vector3());
-    const height = this.framedBox.getSize(new THREE.Vector3()).y;
+    this.focus = this.highlighted.length > 0 ? meshesBox(this.highlighted).getCenter(new THREE.Vector3()) : this.framedBox.getCenter(new THREE.Vector3());
+    this.height = this.framedBox.getSize(new THREE.Vector3()).y;
     for (const { meshes } of this.models.values()) {
       for (const mesh of meshes) {
-        if (lit.has(mesh)) continue;
-        const offset = this.spread > 0 ? spreadOffset(mesh.userData.pieceCenter as THREE.Vector3, focus, this.spread, height) : new THREE.Vector3();
-        const moved = this.manual.get(mesh.userData.pieceKey as string);
-        if (moved) this.placeMesh(mesh, offset.add(moved.offset), moved.rotation, moved.pivot);
-        else this.placeMesh(mesh, offset);
+        if (!lit.has(mesh)) this.placePiece(mesh, this.focus, this.height);
       }
     }
+  }
+
+  /** Places one (non-highlighted) mesh: spread away from `focus`, plus whatever the student moved it by. */
+  private placePiece(mesh: THREE.Mesh, focus: THREE.Vector3, height: number): void {
+    const offset = this.spread > 0 ? spreadOffset(mesh.userData.pieceCenter as THREE.Vector3, focus, this.spread, height) : new THREE.Vector3();
+    const moved = this.manual.get(mesh.userData.pieceKey as string);
+    if (moved) this.placeMesh(mesh, offset.add(moved.offset), moved.rotation, moved.pivot);
+    else this.placeMesh(mesh, offset);
+  }
+
+  /** Re-places just the selected piece (a slide or spin changes nothing else). */
+  private replaceSelected(): void {
+    if (!this.selected || !this.framedBox) return;
+    const lit = new Set<THREE.Object3D>(this.highlighted);
+    for (const mesh of this.selected.meshes) if (!lit.has(mesh)) this.placePiece(mesh, this.focus, this.height);
   }
 
   /**
@@ -235,8 +254,9 @@ export class Locator {
 
   private canDragAt(x: number, y: number): boolean {
     if (this.spread <= 0 || !this.selected) return false;
-    const hit = this.pieceAt(x, y);
-    return hit?.kind === 'piece' && hit.key === this.selected.key;
+    // The selected piece is drawn on top of everything, so grab it wherever it shows, even behind other pieces.
+    if (!this.aimRaycaster(x, y)) return false;
+    return this.raycaster.intersectObjects(this.selected.meshes.filter((m) => m.visible), false).length > 0;
   }
 
   private movedSelected(): { offset: THREE.Vector3; rotation: THREE.Quaternion; pivot: THREE.Vector3 } | null {
@@ -253,6 +273,7 @@ export class Locator {
   }
 
   private slideSelected(dx: number, dy: number): void {
+    if (dx === 0 && dy === 0) return;
     const moved = this.movedSelected();
     if (!moved || !this.container) return;
     const center = meshesBox(this.selected!.meshes).getCenter(new THREE.Vector3());
@@ -262,10 +283,11 @@ export class Locator {
     const rightAxis = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0);
     const upAxis = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1);
     moved.offset.addScaledVector(rightAxis, right).addScaledVector(upAxis, up);
-    this.applySpread();
+    this.replaceSelected();
   }
 
   private spinSelected(dx: number, dy: number): void {
+    if (dx === 0 && dy === 0) return;
     const moved = this.movedSelected();
     if (!moved || !this.container) return;
     const { yaw, pitch } = spinAngles(dx, dy, this.container.clientWidth);
@@ -273,7 +295,7 @@ export class Locator {
     const upAxis = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1).normalize();
     const turn = new THREE.Quaternion().setFromAxisAngle(upAxis, yaw).multiply(new THREE.Quaternion().setFromAxisAngle(rightAxis, pitch));
     moved.rotation.premultiply(turn);
-    this.applySpread();
+    this.replaceSelected();
   }
 
   /** Highlights the pieces that make up one structure of `model` (none to clear). */
@@ -285,7 +307,7 @@ export class Locator {
     this.quizModel = model;
     this.quizNodes = nodes;
     this.hidden = hiddenNodes(nodes);
-    this.revealed = false;
+    this.revealedAs = null;
     for (const mesh of this.highlighted) {
       mesh.material = this.fadedFor(mesh);
       mesh.renderOrder = 0;
@@ -367,12 +389,18 @@ export class Locator {
     this.applySpread();
   }
 
-  /** What's under a screen point: the quizzed structure (drawn on top, so any hit counts), another piece, or nothing. */
-  private pieceAt(clientX: number, clientY: number): { kind: 'quizzed' } | { kind: 'piece'; model: string; node: string | null; key: string; mesh: THREE.Mesh } | null {
+  /** Points the raycaster through a screen point; false when the view has no size. */
+  private aimRaycaster(clientX: number, clientY: number): boolean {
     const rect = this.renderer.domElement.getBoundingClientRect();
-    if (!rect.width || !rect.height) return null;
+    if (!rect.width || !rect.height) return false;
     const ndc = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     this.raycaster.setFromCamera(ndc, this.camera);
+    return true;
+  }
+
+  /** What's under a screen point: the quizzed structure (drawn on top, so any hit counts), another piece, or nothing. */
+  private pieceAt(clientX: number, clientY: number): { kind: 'quizzed' } | { kind: 'piece'; model: string; node: string | null; key: string; mesh: THREE.Mesh } | null {
+    if (!this.aimRaycaster(clientX, clientY)) return null;
     const visible: THREE.Mesh[] = [];
     for (const { meshes } of this.models.values()) for (const mesh of meshes) if (mesh.visible) visible.push(mesh);
     const hits = this.raycaster.intersectObjects(visible, false);
@@ -395,14 +423,14 @@ export class Locator {
     }
     if (hit.kind === 'quizzed') {
       this.select(null);
-      const label = this.revealed && this.quizNodes[0] ? displayName(this.names, this.quizModel, this.quizNodes[0]) : QUIZZED_LABEL;
-      this.onSelect?.({ label, movable: false, ...at });
+      const label = this.revealedAs ?? QUIZZED_LABEL;
+      this.onSelect?.({ label, key: null, movable: false, ...at });
       return;
     }
     this.select(hit.key, hit.mesh);
-    const secret = !this.revealed && hit.model === this.quizModel && hit.node !== null && this.hidden.has(hit.node);
+    const secret = this.revealedAs === null && hit.model === this.quizModel && hit.node !== null && this.hidden.has(hit.node);
     const label = secret ? HIDDEN_LABEL : hit.node !== null ? displayName(this.names, hit.model, hit.node) : 'Unnamed piece';
-    this.onSelect?.({ label, movable: true, ...at });
+    this.onSelect?.({ label, key: hit.key, movable: true, ...at });
   }
 
   /** Lights up one piece (all its meshes) in the selection color; null clears. Auto-spin pauses while a piece is selected. */

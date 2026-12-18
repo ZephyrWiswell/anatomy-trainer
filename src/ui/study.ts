@@ -60,7 +60,7 @@ function setupLayers(bar: HTMLElement, viewer: Viewer): void {
 }
 
 /** "Together ↔ Spread" slider that pulls the whole-body view apart around the structure. The setting is remembered. */
-function setupSpread(bar: HTMLElement, viewer: Viewer): void {
+function setupSpread(bar: HTMLElement, viewer: Viewer): HTMLInputElement {
   const saved = Number(localStorage.getItem(SPREAD_KEY));
   const start = Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0;
   const slider = h('input', { type: 'range', min: '0', max: '1', step: 'any', value: String(start), className: 'spread-slider' });
@@ -71,6 +71,7 @@ function setupSpread(bar: HTMLElement, viewer: Viewer): void {
   slider.addEventListener('pointerup', () => slider.blur());
   bar.append(h('label', { className: 'spread' }, h('span', { textContent: 'Together' }), slider, h('span', { textContent: 'Spread' })));
   viewer.setSpread(start);
+  return slider;
 }
 
 function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
@@ -186,7 +187,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   );
   app.root.append(studyEl);
   setupLayers(layerBar, viewer); // before mounting, so switched-off layers are never downloaded
-  setupSpread(layerBar, viewer);
+  const spreadSlider = setupSpread(layerBar, viewer);
   viewer.mount(viewerBox, locatorBox);
   const body = viewer.body;
   if (body) {
@@ -199,12 +200,22 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     modeBtn.onclick = () => setMode(dragMode === 'move' ? 'spin' : 'move');
     resetPieces.onclick = () => body.resetPieces();
     body.onMovedChange = (moved) => (resetPieces.hidden = !moved);
+    let selectedKey: string | null = null;
+    let movable = false;
+    // Move/Spin only does anything while the body is spread and the piece can be moved.
+    const updateModeBtn = () => (modeBtn.hidden = !(movable && Number(spreadSlider.value) > 0));
+    spreadSlider.addEventListener('input', updateModeBtn);
     body.onSelect = (s) => {
       pieceLabel.hidden = s === null;
-      if (!s) return;
+      if (!s) {
+        selectedKey = null;
+        return;
+      }
       pieceName.textContent = s.label;
-      modeBtn.hidden = !s.movable;
-      setMode('move'); // each new selection starts in Move
+      movable = s.movable;
+      updateModeBtn();
+      if (s.key !== selectedKey) setMode('move'); // a newly selected piece starts in Move; re-tapping keeps the mode
+      selectedKey = s.key;
       // Centered above the tap, kept inside the view.
       const w = pieceLabel.offsetWidth;
       const left = Math.min(Math.max(s.x, w / 2 + 4), locatorBox.clientWidth - w / 2 - 4);
@@ -428,7 +439,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
       }
       const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
-      viewer.body?.setRevealed(true); // the answer is on screen now, so names can't give it away
+      viewer.body?.setRevealed(item.answer); // the answer is on screen now, so names can't give it away
       requeueOnAdvance = false;
       moreHint.disabled = true;
       pickLeft.disabled = pickRight.disabled = true;
@@ -481,7 +492,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const typeAnywhere = (e: KeyboardEvent) => {
     if (input.disabled || document.activeElement === input || e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target as HTMLElement | null;
-    if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+    // A range slider (the spread slider) doesn't take typing, so the keyboard comes back from it.
+    const slider = target instanceof HTMLInputElement && target.type === 'range';
+    if (target && !slider && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
     if (e.key === 'Enter') {
       e.preventDefault();
       void submit();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTap, slideAmounts, spinAngles, TAP_SLOP_PX } from './pieceDrag.ts';
+import { isTap, pastSlop, slideAmounts, spinAngles, TAP_SLOP_PX } from './pieceDrag.ts';
 
 describe('isTap', () => {
   it('counts tiny movements as a tap and larger ones as a drag', () => {
@@ -23,5 +23,14 @@ describe('slideAmounts', () => {
     const { right, up } = slideAmounts(50, 50, 100, 90, 1);
     expect(right).toBeCloseTo(1);
     expect(up).toBeCloseTo(-1); // screen y grows downward
+  });
+});
+
+describe('pastSlop', () => {
+  it('is false inside the tap slop and true at or beyond it', () => {
+    expect(pastSlop(10, 10, 10, 10)).toBe(false);
+    expect(pastSlop(10, 10, 13, 14)).toBe(false); // 5 px
+    expect(pastSlop(10, 10, 10 + TAP_SLOP_PX, 10)).toBe(true);
+    expect(pastSlop(10, 10, 4, 10)).toBe(true); // either direction
   });
 });
