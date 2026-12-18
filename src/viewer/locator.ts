@@ -208,6 +208,7 @@ export class Locator {
   /** Highlights the pieces that make up one structure of `model` (none to clear). */
   show(model: string, nodes: string[]): void {
     this.select(null);
+    this.onSelect?.(null); // the next item hides the old piece's name too
     this.quizModel = model;
     this.quizNodes = nodes;
     this.hidden = hiddenNodes(nodes);
