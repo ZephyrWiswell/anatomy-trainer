@@ -27,7 +27,8 @@ Three features for the whole-body view (the corner / split locator). The big stu
   invalid stored value reads as 0.
 - Every mesh in the locator except the highlighted ones is moved away from the **focus**, the center
   of the highlighted structure's bounding box. All pieces of a multi-piece structure count as
-  highlighted and stay together.
+  highlighted and stay together. Meshes that belong to the same named node move by the same offset
+  (computed from the node's center), so a piece split into several meshes never comes apart.
 - Offset for a mesh whose (unspread) world-space center is `c`, with `d = c − focus`:
 
   `offset = t · (GAP · bodyHeight · d̂ + SCALE · d)`
@@ -65,8 +66,8 @@ Three features for the whole-body view (the corner / split locator). The big stu
   view. It stays until another tap, the next item, or the view unmounts.
 - **Hidden names:** before the item is answered, the hidden set is the quizzed item's target nodes
   plus their **mirror nodes** (the same name with `.l` ↔ `.r` swapped). The side is picked with
-  buttons, so naming the other side would give away the answer. A tapped hidden piece shows the
-  "?" label. Hidden pieces other than the quizzed structure itself can still be selected and moved;
+  buttons, so naming the other side would give away the answer. A tapped mirror piece shows
+  "? — hidden until you answer". Hidden pieces other than the quizzed structure itself can still be selected and moved;
   only their name is withheld.
 - **After the item is graded or revealed,** nothing is hidden: tapping the quizzed structure or its
   mirror shows the real name.
@@ -74,14 +75,15 @@ Three features for the whole-body view (the corner / split locator). The big stu
 ### Names
 
 - **Course name first:** an index built once from all units maps `model` + node name → display
-  name for every **mesh** target (its `node` and every one of its `parts`). The display name is
-  `answer`, prefixed with "Left " / "Right " when the item has a `side`. If several items claim the
+  name for every **mesh** target (its `node` and every one of its `parts`). The display name is the
+  item's `answer`, which already includes the side ("Right calcaneus"). If several items claim the
   same node, the first in unit order wins. Landmark targets are points on a bone, not pieces, so
   they don't enter the index.
 - **Otherwise the model's name,** cleaned: strip a trailing `.l` / `.r` / `.g` suffix, prefix
   "Left " / "Right " for `.l` / `.r`, and lowercase the first letter of the original name after the
-  prefix (e.g. `Rectus femoris muscle.l` → "Left rectus femoris muscle"). With no suffix the name is
-  shown as is.
+  prefix unless the second letter is also a capital or a digit, so abbreviations like "C3" or "CN"
+  are kept (e.g. `Rectus femoris muscle.l` → "Left rectus femoris muscle"). With no suffix the name
+  is shown as is.
 - The name comes from `nodeName` of the nearest ancestor that has one (as `prepare` does for colors).
 
 ---
@@ -122,7 +124,7 @@ Three features for the whole-body view (the corner / split locator). The big stu
   the constants `SPREAD_GAP` and `SPREAD_SCALE`.
 - **`src/viewer/labels.ts`** (new, pure): `cleanName(zaName)`, `mirrorName(zaName)`,
   `buildNameIndex(units)` → `Map<string, string>` keyed `${model}/${node}`, `displayName(index, model, node)`,
-  and `hiddenNodes(target)` (target nodes plus mirrors).
+  and `hiddenNodes(nodes)` (the target's nodes plus their mirrors).
 - **`src/viewer/pieceDrag.ts`** (new): turns pointer events on the locator canvas into tap / slide /
   spin. It owns the 6 px tap threshold, the mode, and the drag math, and calls back into the
   locator through a small interface (`pick(x, y)`, `moveBy(world delta)`, `spinBy(quaternion)`).
