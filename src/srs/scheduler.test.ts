@@ -39,6 +39,39 @@ describe('review', () => {
   });
 });
 
+describe('isDue', () => {
+  // Local times: "the next day" means the next calendar day where the user is.
+  const afternoon = new Date(2027, 0, 10, 15, 0);
+  const laterToday = new Date(2027, 0, 10, 23, 59);
+  const nextMorning = new Date(2027, 0, 11, 7, 0);
+
+  for (const grade of [Rating.Again, Rating.Hard, Rating.Good] as const) {
+    it(`holds a new item graded ${Rating[grade]} until the next day`, () => {
+      const card = review(newCard(afternoon), grade, afternoon);
+      expect(isDue(card, laterToday)).toBe(false);
+      expect(isDue(card, nextMorning)).toBe(true);
+    });
+  }
+
+  it('holds a missed review until the next day', () => {
+    const card = { ...review(newCard(afternoon), Rating.Good, new Date(2027, 0, 1)), state: State.Review, stability: 5, learning_steps: 0 };
+    const missed = review(card, Rating.Again, afternoon);
+    expect(isDue(missed, laterToday)).toBe(false);
+    expect(isDue(missed, nextMorning)).toBe(true);
+  });
+
+  it('is due all day, not only from the hour it was last studied', () => {
+    const card = { ...newCard(afternoon), last_review: afternoon, due: new Date(2027, 0, 11, 15, 0) };
+    expect(isDue(card, nextMorning)).toBe(true);
+  });
+
+  it('waits for the due day when it is further off', () => {
+    const card = { ...newCard(afternoon), last_review: afternoon, due: new Date(2027, 0, 13, 15, 0) };
+    expect(isDue(card, nextMorning)).toBe(false);
+    expect(isDue(card, new Date(2027, 0, 13, 0, 1))).toBe(true);
+  });
+});
+
 describe('isMastered', () => {
   it('requires the Review state and at least 21 days of stability', () => {
     const base = newCard(now);
