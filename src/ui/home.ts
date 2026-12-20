@@ -1,4 +1,4 @@
-import { backfillActivity, greeting, practicalGroups, type DayActivity } from '../quiz/activity.ts';
+import { upcomingReviews, backfillActivity, greeting, practicalGroups, type DayActivity } from '../quiz/activity.ts';
 import { MISSED_SESSION_SIZE, troubleItems, unitStats } from '../quiz/stats.ts';
 import { isDue } from '../srs/scheduler.ts';
 import { backupOverdue } from '../storage/backup.ts';
@@ -154,7 +154,7 @@ export function renderHome(app: App): Cleanup {
     page.append(
       h('div', { className: 'stats-row' },
         progressRing(unitStats(app.units.flatMap((u) => u.items), progress)),
-        practiceCalendar(activity, now)),
+        practiceCalendar(activity, upcomingReviews(chosenItems, progress, now), now)),
       practicalBars(practicalGroups(app.units), progress),
     );
 

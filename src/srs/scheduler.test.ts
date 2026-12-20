@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Rating, State } from 'ts-fsrs';
-import { gradeFor, isDue, isMastered, newCard, review } from './scheduler.ts';
+import { gradeFor, isDue, isMastered, newCard, nextReviewDay, review } from './scheduler.ts';
 
 const now = new Date('2027-01-10T12:00:00Z');
 
@@ -69,6 +69,21 @@ describe('isDue', () => {
     const card = { ...newCard(afternoon), last_review: afternoon, due: new Date(2027, 0, 13, 15, 0) };
     expect(isDue(card, nextMorning)).toBe(false);
     expect(isDue(card, new Date(2027, 0, 13, 0, 1))).toBe(true);
+  });
+});
+
+describe('nextReviewDay', () => {
+  const today = new Date(2027, 0, 31, 15, 0);
+  const card = (last: Date | undefined, due: Date) => ({ ...newCard(today), last_review: last, due });
+
+  it('is the due day when that is ahead', () => {
+    expect(nextReviewDay(card(new Date(2027, 0, 20), new Date(2027, 1, 4, 9, 0)), today)).toBe('2027-02-04');
+  });
+  it('rolls overdue items to today', () => {
+    expect(nextReviewDay(card(new Date(2027, 0, 20), new Date(2027, 0, 25)), today)).toBe('2027-01-31');
+  });
+  it('moves items studied today to tomorrow at the earliest', () => {
+    expect(nextReviewDay(card(today, new Date(2027, 0, 31, 15, 10)), today)).toBe('2027-02-01');
   });
 });
 

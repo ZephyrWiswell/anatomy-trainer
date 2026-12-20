@@ -19,6 +19,12 @@ export function dayKey(date: Date): string {
   return `${date.getFullYear()}-${mm}-${dd}`;
 }
 
+export function addDays(date: Date, n: number): Date {
+  const d = new Date(date);
+  d.setDate(d.getDate() + n);
+  return d;
+}
+
 export function downloadText(filename: string, text: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   const link = h('a', { href: url, download: filename });
