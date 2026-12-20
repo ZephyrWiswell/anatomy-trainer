@@ -258,8 +258,13 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .cal .l1 { background: color-mix(in srgb, var(--good) 30%, var(--surface)); }
 .cal .l2 { background: color-mix(in srgb, var(--good) 62%, var(--surface)); }
 .cal .l3 { background: var(--good); }
+.cal .u1 { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+.cal .u2 { background: color-mix(in srgb, var(--accent) 62%, var(--surface)); }
+.cal .u3 { background: var(--accent); }
+.cal > .today { box-shadow: 0 0 0 2px var(--text); }
 .cal > button:hover, .cal > button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
-.cal-caption { font-size: 0.85rem; margin-top: 8px; min-height: 1.3em; }
+.cal-ahead { font-size: 0.9rem; margin-top: 10px; }
+.cal-caption { font-size: 0.85rem; margin-top: 2px; min-height: 1.3em; }
 .bars { margin-top: 12px; display: grid; gap: 10px; }
 .bars .stat-title { margin-bottom: 0; }
 .pbar-label { display: flex; justify-content: space-between; font-size: 0.9rem; }

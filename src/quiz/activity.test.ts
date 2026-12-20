@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Unit } from '../content/types.ts';
 import { newCard } from '../srs/scheduler.ts';
 import type { ItemProgress } from '../storage/store.ts';
-import { backfillActivity, calendarWeeks, greeting, practicalGroups, shadeLevel, streak, type DayActivity } from './activity.ts';
+import { backfillActivity, calendarWeeks, greeting, practicalGroups, reviewsBetween, upcomingReviews, shadeLevel, streak, type DayActivity } from './activity.ts';
 
 const day = (date: string, reviews = 5, correct = 4): [string, DayActivity] => [date, { date, reviews, correct }];
 const at = (iso: string) => new Date(`${iso}T12:00:00`);
@@ -51,6 +51,38 @@ describe('calendarWeeks', () => {
     expect(last[0]).toBe('2027-01-10');
     expect(last.slice(4)).toEqual([null, null, null]);
     expect(weeks[0][0]).toBe('2026-10-04');
+  });
+  it('can add whole weeks ahead, filling in the rest of this week', () => {
+    const weeks = calendarWeeks(at('2027-01-13'), 11, 4);
+    expect(weeks).toHaveLength(15);
+    expect(weeks[10][3]).toBe('2027-01-13');
+    expect(weeks[10][6]).toBe('2027-01-16');
+    expect(weeks[14][6]).toBe('2027-02-13');
+    expect(weeks.flat()).not.toContain(null);
+  });
+});
+
+describe('upcomingReviews', () => {
+  const studied = (id: string, last: string, due: string): [string, ItemProgress] => [id, {
+    itemId: id, againCount: 0, card: { ...newCard(at(last)), last_review: at(last), due: at(due) },
+  }];
+  const now = at('2027-01-30');
+  const progress = new Map([
+    studied('overdue', '2027-01-10', '2027-01-12'), studied('justDone', '2027-01-30', '2027-01-30'),
+    studied('feb1', '2027-01-20', '2027-02-01'), studied('week', '2027-01-20', '2027-02-06'),
+    studied('later', '2027-01-20', '2027-02-07'), studied('otherUnit', '2027-01-20', '2027-02-01'),
+  ]);
+  const items = ['overdue', 'justDone', 'feb1', 'week', 'later', 'neverSeen'].map((id) => ({ id }));
+
+  it('counts each studied item of the given units on its next review day', () => {
+    expect([...upcomingReviews(items, progress, now)].sort()).toEqual([
+      ['2027-01-30', 1], ['2027-01-31', 1], ['2027-02-01', 1], ['2027-02-06', 1], ['2027-02-07', 1],
+    ]);
+  });
+  it('totals a range of days ahead', () => {
+    const due = upcomingReviews(items, progress, now);
+    expect(reviewsBetween(due, now, 1, 1)).toBe(1);
+    expect(reviewsBetween(due, now, 1, 7)).toBe(3);
   });
 });
 

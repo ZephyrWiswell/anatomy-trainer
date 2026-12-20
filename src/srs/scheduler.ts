@@ -1,6 +1,6 @@
 import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type Grade } from 'ts-fsrs';
 import type { Verdict } from '../quiz/match.ts';
-import { dayKey } from '../ui/dom.ts';
+import { addDays, dayKey } from '../ui/dom.ts';
 
 export type { Card };
 
@@ -27,11 +27,18 @@ export function isMastered(card: Card): boolean {
 }
 
 /**
- * Due by local calendar day, not by the minute. FSRS's short learning steps (1–10 minutes) would otherwise
- * bring items back the same day; the session already repeats misses, so anything studied today waits until tomorrow.
+ * The local day (`YYYY-MM-DD`) an item next comes up. Goes by calendar day, not by the minute: FSRS's short
+ * learning steps (1–10 minutes) would otherwise bring items back the same day. The session already repeats
+ * misses, so anything studied today waits until tomorrow. Overdue items count as today.
  */
-export function isDue(card: Card, now: Date): boolean {
+export function nextReviewDay(card: Card, now: Date): string {
   const today = dayKey(now);
-  if (card.last_review && dayKey(card.last_review) === today) return false;
-  return dayKey(card.due) <= today;
+  const studiedToday = card.last_review !== undefined && dayKey(card.last_review) === today;
+  const earliest = studiedToday ? dayKey(addDays(now, 1)) : today;
+  const due = dayKey(card.due);
+  return due > earliest ? due : earliest;
+}
+
+export function isDue(card: Card, now: Date): boolean {
+  return nextReviewDay(card, now) === dayKey(now);
 }

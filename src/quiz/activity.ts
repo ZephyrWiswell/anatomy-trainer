@@ -1,6 +1,7 @@
 import type { Item, Unit } from '../content/types.ts';
 import type { ItemProgress } from '../storage/store.ts';
-import { dayKey } from '../ui/dom.ts';
+import { nextReviewDay } from '../srs/scheduler.ts';
+import { addDays, dayKey } from '../ui/dom.ts';
 
 /** How much was practiced on one local day (`YYYY-MM-DD`). */
 export interface DayActivity {
@@ -24,12 +25,6 @@ export function shadeLevel(reviews: number): 0 | 1 | 2 | 3 {
   return 3;
 }
 
-function addDays(date: Date, n: number): Date {
-  const d = new Date(date);
-  d.setDate(d.getDate() + n);
-  return d;
-}
-
 const practiced = (a: Map<string, DayActivity>, date: Date) => (a.get(dayKey(date))?.reviews ?? 0) > 0;
 
 /** Days in a row with practice, ending today (or yesterday, if today hasn't been practiced yet). */
@@ -43,21 +38,43 @@ export function streak(activity: Map<string, DayActivity>, today: Date): number 
   return count;
 }
 
-/** Week columns (Sunday..Saturday) of day keys, oldest first; the last column holds today. Future days are null. */
-export function calendarWeeks(today: Date, weeks: number): (string | null)[][] {
+/**
+ * Week columns (Sunday..Saturday) of day keys, oldest first: `weeks` columns ending with the one that holds
+ * today, then `ahead` more. With no weeks ahead, the days after today are null.
+ */
+export function calendarWeeks(today: Date, weeks: number, ahead = 0): (string | null)[][] {
   const lastSunday = addDays(today, -today.getDay());
   const todayKey = dayKey(today);
   const columns: (string | null)[][] = [];
-  for (let w = weeks - 1; w >= 0; w--) {
+  for (let w = weeks - 1; w >= -ahead; w--) {
     const sunday = addDays(lastSunday, -7 * w);
     const column: (string | null)[] = [];
     for (let i = 0; i < 7; i++) {
       const d = addDays(sunday, i);
-      column.push(w === 0 && dayKey(d) > todayKey ? null : dayKey(d));
+      column.push(ahead === 0 && dayKey(d) > todayKey ? null : dayKey(d));
     }
     columns.push(column);
   }
   return columns;
+}
+
+/** How many of these items come up for review on each day, by day key. Overdue ones count as today. */
+export function upcomingReviews(items: { id: string }[], progress: Map<string, ItemProgress>, now: Date): Map<string, number> {
+  const days = new Map<string, number>();
+  for (const { id } of items) {
+    const p = progress.get(id);
+    if (!p) continue;
+    const day = nextReviewDay(p.card, now);
+    days.set(day, (days.get(day) ?? 0) + 1);
+  }
+  return days;
+}
+
+/** Reviews due from `from` to `to` days after today, inclusive. */
+export function reviewsBetween(due: Map<string, number>, today: Date, from: number, to: number): number {
+  let total = 0;
+  for (let n = from; n <= to; n++) total += due.get(dayKey(addDays(today, n))) ?? 0;
+  return total;
 }
 
 /** Units grouped by their "Practical N" title prefix; other units form "Skeleton", listed first. */

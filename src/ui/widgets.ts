@@ -1,8 +1,8 @@
 import type { Item } from '../content/types.ts';
-import { calendarWeeks, shadeLevel, streak, type DayActivity } from '../quiz/activity.ts';
+import { calendarWeeks, reviewsBetween, shadeLevel, streak, type DayActivity } from '../quiz/activity.ts';
 import { unitStats, type UnitStats } from '../quiz/stats.ts';
 import type { ItemProgress } from '../storage/store.ts';
-import { h } from './dom.ts';
+import { dayKey, h } from './dom.ts';
 
 const pct = (n: number, total: number) => (total === 0 ? 0 : Math.round((100 * n) / total));
 
@@ -30,26 +30,39 @@ function describe(key: string, day: DayActivity | undefined): string {
   return `${label(key)} · ${day.reviews} review${day.reviews === 1 ? '' : 's'} · ${pct(day.correct, day.reviews)}% correct`;
 }
 
-/** Last 15 weeks of practice, darker for more reviews, with the current streak. */
-export function practiceCalendar(activity: Map<string, DayActivity>, today: Date): HTMLElement {
+const reviewsDue = (n: number) => (n === 0 ? 'no reviews due' : `${n} review${n === 1 ? '' : 's'} due`);
+
+/** Recent practice (green) and the reviews due over the next weeks (blue), darker for more, with the current streak. */
+export function practiceCalendar(activity: Map<string, DayActivity>, due: Map<string, number>, today: Date): HTMLElement {
   const days = streak(activity, today);
-  const caption = h('div', { className: 'cal-caption muted', textContent: 'Tap a day to see what you did' });
+  const caption = h('div', { className: 'cal-caption muted', textContent: 'Tap a day for details' });
   const grid = h('div', { className: 'cal' });
-  for (const week of calendarWeeks(today, 15)) {
+  const todayKey = dayKey(today);
+  for (const week of calendarWeeks(today, 11, 4)) {
     for (const key of week) {
       if (!key) {
         grid.append(h('i', { className: 'empty' }));
         continue;
       }
       const day = activity.get(key);
-      const text = describe(key, day);
-      const cell = h('button', { className: `l${shadeLevel(day?.reviews ?? 0)}`, title: text, ariaLabel: text, type: 'button' });
+      const dueThen = due.get(key) ?? 0;
+      const future = key > todayKey;
+      let text = describe(key, day);
+      if (future) text = `${label(key)} · ${reviewsDue(dueThen)}`;
+      else if (key === todayKey) text = `Today · ${day?.reviews ?? 0} done · ${dueThen} still due`;
+      const shade = future ? `u${shadeLevel(dueThen)}` : `l${shadeLevel(day?.reviews ?? 0)}`;
+      const cell = h('button', { className: key === todayKey ? `${shade} today` : shade, title: text, ariaLabel: text, type: 'button' });
       cell.onmouseenter = cell.onfocus = cell.onclick = () => { caption.textContent = text; };
       grid.append(cell);
     }
   }
   const title = h('div', { className: 'stat-title', textContent: days > 0 ? `${days}-day streak` : 'Start a streak today' });
-  return h('section', { className: 'stat-card cal-card' }, title, grid, caption);
+  const ahead = h('div', {
+    className: 'cal-ahead',
+    textContent: `Tomorrow: ${reviewsBetween(due, today, 1, 1)} · Next 7 days: ${reviewsBetween(due, today, 1, 7)}`,
+    title: 'Reviews due in the chosen units',
+  });
+  return h('section', { className: 'stat-card cal-card' }, title, grid, ahead, caption);
 }
 
 /** One bar per practical showing how much of it is mastered. */
