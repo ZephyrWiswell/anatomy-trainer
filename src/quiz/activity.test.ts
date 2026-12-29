@@ -27,17 +27,33 @@ describe('shadeLevel', () => {
 });
 
 describe('streak', () => {
+  const on = (...dates: number[]) => new Map(dates.map((d) => day(`2027-01-${String(d).padStart(2, '0')}`)));
+  const days = (activity: Map<string, DayActivity>, today: string) => streak(activity, at(today)).days;
   it('counts consecutive days ending today', () => {
-    const a = new Map([day('2027-01-08'), day('2027-01-09'), day('2027-01-10')]);
-    expect(streak(a, at('2027-01-10'))).toBe(3);
+    expect(streak(on(8, 9, 10), at('2027-01-10'))).toEqual({ days: 3, frozen: [], readyOn: null });
   });
   it('keeps counting through yesterday when today has no practice yet', () => {
-    const a = new Map([day('2027-01-08'), day('2027-01-09')]);
-    expect(streak(a, at('2027-01-10'))).toBe(2);
+    expect(streak(on(8, 9), at('2027-01-10'))).toEqual({ days: 2, frozen: [], readyOn: null });
   });
-  it('is 0 after a missed day and ignores empty days', () => {
-    expect(streak(new Map([day('2027-01-07')]), at('2027-01-10'))).toBe(0);
-    expect(streak(new Map([day('2027-01-10', 0, 0)]), at('2027-01-10'))).toBe(0);
+  it('survives one missed day, which adds nothing', () => {
+    expect(streak(on(7, 8, 10), at('2027-01-10'))).toEqual({ days: 3, frozen: ['2027-01-09'], readyOn: '2027-01-16' });
+    expect(days(on(7, 8), '2027-01-10')).toBe(2); // missed yesterday, not practiced yet today
+  });
+  it('ends after two missed days in a row, and the next streak has its own freeze', () => {
+    expect(streak(on(7), at('2027-01-10'))).toEqual({ days: 0, frozen: [], readyOn: null });
+    expect(streak(on(5, 8, 10), at('2027-01-10'))).toMatchObject({ days: 2, frozen: ['2027-01-09'] });
+  });
+  it('ends on a second miss within a week, but not a week later', () => {
+    expect(days(on(1, 3, 4, 5, 6, 7, 9), '2027-01-09')).toBe(1); // missed the 2nd and 8th
+    expect(streak(on(1, 3, 4, 5, 6, 7, 8, 10), at('2027-01-10'))).toMatchObject({ days: 8, frozen: ['2027-01-02', '2027-01-09'] });
+  });
+  it('is ready again on the seventh day', () => {
+    expect(streak(on(1, 3, 4, 5, 6, 7, 8), at('2027-01-08')).readyOn).toBe('2027-01-09');
+    expect(streak(on(1, 3, 4, 5, 6, 7, 8, 9), at('2027-01-09')).readyOn).toBeNull();
+  });
+  it('ignores empty and future days and a clock change', () => {
+    expect(days(new Map([day('2027-01-10', 0, 0), day('2027-01-12')]), '2027-01-10')).toBe(0);
+    expect(days(new Map(['2027-03-13', '2027-03-14', '2027-03-15'].map((d) => day(d))), '2027-03-15')).toBe(3);
   });
 });
 

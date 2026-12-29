@@ -32,9 +32,9 @@ function describe(key: string, day: DayActivity | undefined): string {
 
 const reviewsDue = (n: number) => (n === 0 ? 'no reviews due' : `${n} review${n === 1 ? '' : 's'} due`);
 
-/** Recent practice (green) and the reviews due over the next weeks (blue), darker for more, with the current streak. */
+/** Recent practice (green) and the reviews due over the next weeks (blue), darker for more, with the current streak and its freeze. */
 export function practiceCalendar(activity: Map<string, DayActivity>, due: Map<string, number>, today: Date): HTMLElement {
-  const days = streak(activity, today);
+  const { days, frozen, readyOn } = streak(activity, today);
   const caption = h('div', { className: 'cal-caption muted', textContent: 'Tap a day for details' });
   const grid = h('div', { className: 'cal', role: 'group', ariaLabel: 'Practice calendar. Use the arrow keys to move between days.' });
   const cells: HTMLButtonElement[] = [];
@@ -49,9 +49,10 @@ export function practiceCalendar(activity: Map<string, DayActivity>, due: Map<st
       const dueThen = due.get(key) ?? 0;
       const future = key > todayKey;
       let text = describe(key, day);
+      if (frozen.includes(key)) text = `${label(key)} · missed, streak kept by your freeze`;
       if (future) text = `${label(key)} · ${reviewsDue(dueThen)}`;
       else if (key === todayKey) text = `Today · ${day?.reviews ?? 0} done · ${dueThen} still due`;
-      const shade = future ? `u${shadeLevel(dueThen)}` : `l${shadeLevel(day?.reviews ?? 0)}`;
+      const shade = future ? `u${shadeLevel(dueThen)}` : frozen.includes(key) ? 'frozen' : `l${shadeLevel(day?.reviews ?? 0)}`;
       const cell = h('button', { className: key === todayKey ? `${shade} today` : shade, title: text, ariaLabel: text, type: 'button', id: `day-${key}` });
       cell.tabIndex = key === todayKey ? 0 : -1; // one Tab stop for the whole calendar
       cells.push(cell);
@@ -67,12 +68,18 @@ export function practiceCalendar(activity: Map<string, DayActivity>, due: Map<st
     cells[from + step]?.focus();
   };
   const title = h('div', { className: 'stat-title', textContent: days > 0 ? `${days}-day streak` : 'Start a streak today' });
+  const freeze = h('div', {
+    className: 'cal-freeze muted',
+    hidden: days === 0,
+    textContent: readyOn ? `Streak freeze used · ready again ${label(readyOn)}` : 'Streak freeze ready',
+    title: 'One missed day a week won’t end your streak',
+  });
   const ahead = h('div', {
     className: 'cal-ahead',
     textContent: `Tomorrow: ${reviewsBetween(due, today, 1, 1)} · Next 7 days: ${reviewsBetween(due, today, 1, 7)}`,
     title: 'Reviews due in the chosen units',
   });
-  return h('section', { className: 'stat-card cal-card' }, title, grid, ahead, caption);
+  return h('section', { className: 'stat-card cal-card' }, title, freeze, grid, ahead, caption);
 }
 
 /** One bar per practical showing how much of it is mastered. */
