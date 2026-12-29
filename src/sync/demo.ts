@@ -12,7 +12,7 @@ interface Data {
 export function demoChallenges(data: Pick<Data, 'boards' | 'lists'> = { boards: {}, lists: {} }, save = () => {}): ChallengeStore {
   const list = (uid: string, id: string, made: boolean) => ((data.lists[uid] ??= {})[id] = { id, made, at: Date.now() });
   const refuse = () => Object.assign(new Error('refused'), { code: 'permission-denied' });
-  return {
+  const store: ChallengeStore = {
     async create(uid, challenge, name, right) {
       const id = Array.from({ length: 20 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
       data.boards[id] = { challenge: { ...challenge, owner: uid }, scores: [{ uid, name, right, total: challenge.itemIds.length, at: Date.now() }] };
@@ -50,7 +50,14 @@ export function demoChallenges(data: Pick<Data, 'boards' | 'lists'> = { boards: 
       delete data.lists[uid]?.[id];
       save();
     },
+    async removeAll(uid) {
+      for (const { id } of await store.mine(uid)) {
+        if (data.boards[id]?.challenge.owner === uid) await store.remove(uid, id);
+        else await store.removeScore(uid, id, uid);
+      }
+    },
   };
+  return store;
 }
 
 export function createDemoBackend(): Backend {
@@ -83,6 +90,8 @@ export function createDemoBackend(): Backend {
       tell(null);
     },
     async deleteAccount() {
+      const email = localStorage.getItem(`${KEY}-user`);
+      if (email) await this.challenges.removeAll(`u-${email}`);
       localStorage.removeItem(`${KEY}-user`);
       tell(null);
     },

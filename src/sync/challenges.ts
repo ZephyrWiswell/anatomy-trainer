@@ -44,6 +44,8 @@ export interface ChallengeStore {
   remove(uid: string, id: string): Promise<void>;
   /** The challenges someone made or joined, newest first. */
   mine(uid: string): Promise<MyChallenge[]>;
+  /** Deletes every challenge someone made and every score they posted. */
+  removeAll(uid: string): Promise<void>;
   /** Takes a challenge off that list. */
   forget(uid: string, id: string): Promise<void>;
 }

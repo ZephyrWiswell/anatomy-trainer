@@ -55,7 +55,7 @@ function needConnection(): void {
  * challenges/{id} holds the questions, challenges/{id}/scores/{uid} one score per person, and
  * users/{uid}/data/challenges the ones that person made or joined. firestore.rules says who can do what.
  */
-function firebaseChallenges(db: Firestore): ChallengeStore {
+export function firebaseChallenges(db: Firestore): ChallengeStore {
   const challengeDoc = (id: string) => doc(db, 'challenges', id);
   const scores = (id: string) => collection(db, 'challenges', id, 'scores');
   const listDoc = (uid: string) => doc(db, 'users', uid, 'data', 'challenges');
@@ -124,6 +124,14 @@ function firebaseChallenges(db: Firestore): ChallengeStore {
       needConnection();
       await setDoc(listDoc(uid), { [id]: deleteField() }, { merge: true });
     },
+    async removeAll(uid) {
+      for (const { id } of await store.mine(uid)) {
+        const owner = (await getDoc(challengeDoc(id))).data()?.owner;
+        if (owner === uid) await store.remove(uid, id);
+        else if (owner !== undefined) await store.removeScore(uid, id, uid);
+      }
+      await deleteDoc(listDoc(uid));
+    },
   };
   return store;
 }
@@ -180,12 +188,7 @@ export function createFirebaseBackend(): Backend {
       // Checked before anything is deleted, so a refusal can't leave an account with its progress already gone.
       const signedInAt = Date.parse(user.metadata.lastSignInTime ?? '');
       if (!(Date.now() - signedInAt < RECENT_SIGN_IN_MS)) throw Object.assign(new Error('Sign in again first.'), { code: 'auth/requires-recent-login' });
-      for (const { id } of await challenges.mine(user.uid)) {
-        const board = await challenges.read(id);
-        if (board?.challenge.owner === user.uid) await challenges.remove(user.uid, id);
-        else if (board) await challenges.removeScore(user.uid, id, user.uid);
-      }
-      await deleteDoc(doc(db, 'users', user.uid, 'data', 'challenges'));
+      await challenges.removeAll(user.uid);
       await deleteDoc(progressDoc(user.uid));
       await deleteUser(user);
     },

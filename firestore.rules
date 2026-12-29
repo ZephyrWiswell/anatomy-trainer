@@ -16,7 +16,7 @@ service cloud.firestore {
           && c.owner == request.auth.uid
           && c.kind in ['daily', 'find', 'practical']
           && c.itemIds is list && c.itemIds.size() >= 1 && c.itemIds.size() <= 50
-          && c.itemIds.join('').size() <= 5000
+          && c.itemIds.join(',').size() <= 5000 && c.itemIds.join(',').matches('^[a-z][a-z0-9-]*(,[a-z][a-z0-9-]*)*$')
           && c.mode in ['lenient', 'strict']
           && c.seconds is int && c.seconds >= 0 && c.seconds <= 600
           && c.created == request.time;
