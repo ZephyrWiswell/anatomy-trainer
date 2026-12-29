@@ -33,12 +33,12 @@ function savedLayers(): Map<string, LayerState> {
   return states;
 }
 
-/** A muscle's origin, insertion, nerve and action, or a note on what a band or tendon does. */
+/** What a part card says: a note, or labeled rows such as a muscle's origin or what an artery supplies. */
 function factList(facts: Facts): HTMLElement {
   if ('note' in facts) return h('p', { textContent: facts.note });
-  const rows: [string, string][] = [['Origin', facts.origin], ['Insertion', facts.insertion], ['Nerve', facts.nerve], ['Action', facts.action]];
+  const rows = Object.entries(facts).flatMap(([name, text]) => [h('dt', { textContent: name.charAt(0).toUpperCase() + name.slice(1) }), h('dd', { textContent: text })]);
   return h('div', {},
-    h('dl', { className: 'facts' }, ...rows.flatMap(([name, text]) => [h('dt', { textContent: name }), h('dd', { textContent: text })])),
+    h('dl', { className: 'facts' }, ...rows),
     h('p', { className: 'muted small', textContent: 'Textbooks differ on some details. Go with your course if it says something else.' }));
 }
 
@@ -213,10 +213,10 @@ export function renderExplore(app: App): Cleanup {
     rows.push(h('p', { className: 'small', textContent: units.length > 0 ? `${units.join(' · ')}${main ? ` · ${standing(main)}` : ''}` : 'Not in your units' }));
     const facts = h('div');
     rows.push(facts);
-    if (main && model === 'muscular') {
-      factsFor(main).then((found) => {
+    if (main) {
+      factsFor(main, model).then((found) => {
         if (found) facts.replaceChildren(factList(found)); // a card replaced meanwhile just isn't on the page
-      }).catch(() => facts.replaceChildren(h('p', { className: 'muted small', textContent: "Couldn't load this muscle's details." })));
+      }).catch(() => facts.replaceChildren(h('p', { className: 'muted small', textContent: "Couldn't load the details for this part." })));
     }
     const only = h('button', { type: 'button', textContent: 'Show only this' });
     only.onclick = () => {
