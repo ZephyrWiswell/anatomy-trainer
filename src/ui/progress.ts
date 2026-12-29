@@ -1,10 +1,10 @@
 import { troubleItems, unitStats } from '../quiz/stats.ts';
 import type { App, Cleanup } from './app.ts';
-import { h } from './dom.ts';
+import { backHome, h } from './dom.ts';
 
 export function renderProgress(app: App): Cleanup {
   const page = h('main', { className: 'page' },
-    h('p', {}, h('button', { textContent: '← Back', onclick: () => app.go({ name: 'home' }) })),
+    backHome(app),
     h('h1', { textContent: 'Progress' }),
   );
   app.root.append(page);
@@ -16,12 +16,12 @@ export function renderProgress(app: App): Cleanup {
     for (const unit of app.units) {
       const s = unitStats(unit.items, progress);
       body.append(h('tr', {},
-        h('td', { textContent: unit.title }),
+        h('th', { scope: 'row', textContent: unit.title }),
         ...[s.total, s.fresh, s.learning, s.mastered].map((n) => h('td', { className: 'num', textContent: String(n) })),
       ));
     }
     const table = h('table', {},
-      h('thead', {}, h('tr', {}, ...headers.map((t, i) => h('th', { className: i ? 'num' : '', textContent: t })))),
+      h('thead', {}, h('tr', {}, ...headers.map((t, i) => h('th', { scope: 'col', className: i ? 'num' : '', textContent: t })))),
       body,
     );
 
@@ -29,14 +29,14 @@ export function renderProgress(app: App): Cleanup {
     const troubleView = trouble.length
       ? h('table', {},
           h('thead', {}, h('tr', {},
-            h('th', { textContent: 'Structure' }),
-            h('th', { className: 'num', textContent: 'Lapses' }),
-            h('th', { className: 'num', textContent: 'Misses' }),
+            h('th', { scope: 'col', textContent: 'Structure' }),
+            h('th', { scope: 'col', className: 'num', textContent: 'Lapses' }),
+            h('th', { scope: 'col', className: 'num', textContent: 'Misses' }),
           )),
           h('tbody', {}, ...trouble.map((item) => {
             const p = progress.get(item.id)!;
             return h('tr', {},
-              h('td', { textContent: item.answer }),
+              h('th', { scope: 'row', textContent: item.answer }),
               h('td', { className: 'num', textContent: String(p.card.lapses) }),
               h('td', { className: 'num', textContent: String(p.againCount) }),
             );

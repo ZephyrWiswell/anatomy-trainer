@@ -9,6 +9,12 @@
   --good: #1f8a4c;
   --close: #b7791f;
   --bad: #c53030;
+  /* Darker versions for words, so small text stays readable (at least 4.5:1). */
+  --good-text: #17703c;
+  --close-text: #7f530d;
+  --bad-text: #b92c2c;
+  --link: #2459bd;
+  --field-border: #857f74;
   --viewer-bg: #ece8df;
   --glass: color-mix(in srgb, var(--surface) 38%, transparent);
   --glass-border: color-mix(in srgb, var(--border) 70%, transparent);
@@ -28,6 +34,11 @@
     --good: #4ade80;
     --close: #f6c453;
     --bad: #f87171;
+    --good-text: var(--good);
+    --close-text: var(--close);
+    --bad-text: var(--bad);
+    --link: var(--accent);
+    --field-border: #7a746a;
     --viewer-bg: #1a1917;
     color-scheme: dark;
   }
@@ -59,10 +70,14 @@ button {
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
 }
 button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+main:focus { outline: none; } /* focused only to move screen readers to a new page */
+.viewer canvas:focus-visible, .locator canvas:focus-visible { outline-offset: -3px; }
 button:disabled { opacity: 0.5; cursor: default; }
 input[type='text'], input[type='number'], select {
   font: inherit; padding: 8px 10px; border-radius: 8px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border: 1px solid var(--field-border); background: var(--surface); color: var(--text);
 }
 input[type='number'] { width: 6em; }
 
@@ -76,6 +91,7 @@ input[type='number'] { width: 6em; }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+tbody th { font-weight: inherit; }
 th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Study screen: the 3D view fills the window and everything else floats over it, so nothing scrolls. */
@@ -150,7 +166,7 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .piece-name { overflow: hidden; text-overflow: ellipsis; }
 .piece-mode {
   pointer-events: auto; padding: 1px 8px; border-radius: 8px; font-size: 0.75rem;
-  background: #d23cd2; color: #fff; border: none;
+  background: #b02ab0; color: #fff; border: none;
 }
 .piece-mode[hidden] { display: none; }
 .reset-pieces {
@@ -199,7 +215,7 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .side-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .side-btn:disabled:not(.on) { opacity: 0.45; }
 .side-btn.on:disabled { opacity: 1; } /* the correct side, shown after answering */
-.side-pick.need .side-btn { border-color: var(--close); color: var(--close); animation: shake 0.3s; }
+.side-pick.need .side-btn { border-color: var(--close-text); color: var(--close-text); animation: shake 0.3s; }
 /* Short visible area (phone keyboard open): give the bone the space. */
 .study.compact .divider, .study.compact .body-pane { display: none; }
 .study.compact .bone-pane { flex: 1 1 auto; }
@@ -211,9 +227,9 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .typing::after { content: '▍'; margin-left: 2px; opacity: 0.6; animation: caret 0.8s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .feedback { min-height: 1.5em; font-weight: 600; }
-.feedback.correct { color: var(--good); }
-.feedback.close { color: var(--close); }
-.feedback.wrong { color: var(--bad); }
+.feedback.correct { color: var(--good-text); }
+.feedback.close { color: var(--close-text); }
+.feedback.wrong { color: var(--bad-text); }
 .shake { animation: shake 0.3s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
@@ -280,7 +296,25 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .sync-box { display: grid; gap: 6px; }
 .sync-box p { margin: 0; }
 .email-form { display: grid; gap: 8px; max-width: 360px; margin-top: 6px; }
+.email-form label { display: grid; gap: 4px; font-size: 0.9rem; }
 .email-form input { width: 100%; }
-input[type='email'], input[type='password'] { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.consent { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0; }
+.consent input { margin-top: 5px; flex: 0 0 auto; }
+input[type='email'], input[type='password'] { font: inherit; padding: 8px 10px; border: 1px solid var(--field-border); border-radius: 8px; background: var(--surface); color: var(--text); }
 .sync-msg { font-weight: 500; }
 .small { font-size: 0.85rem; }
+
+/* Read out by screen readers, not shown. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Privacy, terms, credits */
+.prose li { margin-bottom: 6px; }
+.prose ul { padding-left: 1.3em; }
+.prose a { overflow-wrap: anywhere; }
+.prose summary { cursor: pointer; padding: 6px 0; }
+.site-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 28px; font-size: 0.85rem; }
+.site-links a { color: var(--muted); padding: 4px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

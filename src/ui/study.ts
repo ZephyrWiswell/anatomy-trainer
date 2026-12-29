@@ -1,5 +1,5 @@
 import { targetNodes, type Item, type Side } from '../content/types.ts';
-import { hintSteps, maskHint } from '../quiz/hint.ts';
+import { describeHint, hintSteps, maskHint } from '../quiz/hint.ts';
 import { checkAnswer, type Mode, type Verdict } from '../quiz/match.ts';
 import { buildQueue, Session } from '../quiz/session.ts';
 import { hasSideWord, splitSide, withSide, type SideSlot } from '../quiz/side.ts';
@@ -10,6 +10,7 @@ import type { App, Cleanup } from './app.ts';
 import { dayKey, h } from './dom.ts';
 import { LAYERS, type LayerId } from '../viewer/locator.ts';
 import { buildNameIndex } from '../viewer/labels.ts';
+import { prefersLessMotion, saveSpin, spinOn } from '../viewer/motion.ts';
 import type { Viewer } from '../viewer/viewer.ts';
 
 const LAYERS_KEY = 'anatomy-trainer.body-layers';
@@ -139,7 +140,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const items = units.flatMap((u) => u.items);
 
   const counter = h('span', { className: 'muted' });
-  const warning = h('div', { className: 'banner error', hidden: true });
+  const warning = h('div', { className: 'banner error', role: 'alert', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
   const locatorBox = h('div', { className: 'locator', title: 'Where this is in the body' });
   const pieceName = h('span', { className: 'piece-name' });
@@ -150,13 +151,15 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   let dragMode: 'move' | 'spin' = 'move';
   // The visible line is drawn from `guide` (blanks and hint letters) with the typed text laid over it;
   // the real input sits invisibly on top of it so it keeps keyboard, paste and mobile-keyboard behavior.
-  const line = h('div', { className: 'type-line' });
-  const feedback = h('div', { className: 'feedback' });
+  const line = h('div', { className: 'type-line', ariaHidden: 'true' });
+  // The visible messages type out letter by letter, so screen readers get each one whole from here instead.
+  const spoken = h('div', { className: 'sr-only', role: 'status' });
+  const feedback = h('div', { className: 'feedback', ariaHidden: 'true' });
   const input = h('input', { type: 'text', className: 'type-input', autocomplete: 'off', spellcheck: false, disabled: true });
   input.setAttribute('autocapitalize', 'off');
   input.setAttribute('aria-label', 'Your answer');
   const entry = h('div', { className: 'type-entry' }, line, input);
-  const check = h('button', { textContent: 'Check ↵', disabled: true });
+  const check = h('button', { textContent: 'Check ↵', ariaLabel: 'Check answer', disabled: true });
   const moreHint = h('button', { textContent: 'More hint', disabled: true });
   // The side is picked here rather than typed into the blanks, whose length would give it away (Right/Left).
   const pickLeft = h('button', { className: 'side-btn', textContent: '← Left', title: 'Left (← key)' });
@@ -170,18 +173,37 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const bonePane = h('div', { className: 'bone-pane' }, viewerBox, panel);
   const divider = h('div', { className: 'divider', tabIndex: 0, title: 'Drag to resize (double-click to reset)' });
   divider.setAttribute('role', 'separator');
+  divider.setAttribute('aria-valuemin', String(SPLIT_MIN * 100));
+  divider.setAttribute('aria-valuemax', String(SPLIT_MAX * 100));
   divider.setAttribute('aria-label', 'Resize the bone and whole-body views');
   const layerBar = h('div', { className: 'layer-bar', role: 'group' } as Partial<HTMLDivElement>);
   layerBar.setAttribute('aria-label', 'Body systems to show');
   const stage = h('div', { className: 'stage' }, bonePane, divider, h('div', { className: 'body-pane' }, layerBar, locatorBox));
   setupSplit(stage, divider);
 
-  const studyEl = h('div', { className: 'study' },
+  const spinBtn = h('button', { type: 'button' });
+  const setSpin = (on: boolean) => {
+    spinBtn.textContent = on ? 'Pause' : 'Rotate';
+    spinBtn.ariaLabel = on ? 'Pause rotation' : 'Rotate the models';
+    spinBtn.title = spinBtn.ariaLabel;
+    viewer.setSpin(on);
+  };
+  let spinning = spinOn();
+  setSpin(spinning);
+  spinBtn.onclick = () => {
+    spinning = !spinning;
+    setSpin(spinning);
+    saveSpin(spinning);
+  };
+
+  const studyEl = h('main', { className: 'study' },
+    h('h1', { className: 'sr-only', textContent: 'Study' }),
+    spoken,
     stage,
     h('div', { className: 'study-top' },
       h('strong', { textContent: `${missed ? 'Missed most · ' : ''}${mode === 'strict' ? 'Strict spelling' : 'Lenient spelling'}` }),
       counter,
-      h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) }),
+      h('div', { className: 'row' }, spinBtn, h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) })),
     ),
     warning,
   );
@@ -190,11 +212,33 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const spreadSlider = setupSpread(layerBar, viewer);
   viewer.mount(viewerBox, locatorBox);
   const body = viewer.body;
+  // Each 3D view can be reached with Tab; arrow keys then turn it and + and − zoom.
+  const setupCanvas = (canvas: HTMLCanvasElement | null, onKey: (key: string) => boolean) => {
+    if (!canvas) return;
+    canvas.tabIndex = 0;
+    canvas.setAttribute('role', 'img');
+    canvas.onkeydown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || !onKey(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation(); // otherwise the arrows would also pick Left or Right
+    };
+  };
+  const bodyCanvas = locatorBox.querySelector('canvas');
+  setupCanvas(viewer.canvas, (key) => viewer.key(key));
+  setupCanvas(bodyCanvas, (key) => body?.key(key) ?? false);
+  /** Alt text for the 3D views; `answer` is only given once it's on screen. */
+  const describeViews = (answer: string | null) => {
+    const what = answer ?? 'the structure to name';
+    viewer.canvas.setAttribute('aria-label', `3D model of ${what}. Arrow keys turn it, plus and minus zoom.`);
+    bodyCanvas?.setAttribute('aria-label', `Whole body with ${what} highlighted. Arrow keys turn it, plus and minus zoom.`);
+  };
+  describeViews(null);
   if (body) {
     body.setNames(buildNameIndex(app.units));
     const setMode = (mode: 'move' | 'spin') => {
       dragMode = mode;
       modeBtn.textContent = mode === 'move' ? 'Move' : 'Spin';
+      modeBtn.ariaLabel = `${modeBtn.textContent}: what dragging the piece does`;
       body.setDragMode(mode);
     };
     modeBtn.onclick = () => setMode(dragMode === 'move' ? 'spin' : 'move');
@@ -241,7 +285,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
 
   // Each element's latest run wins, so a new message cancels one still typing.
   const typingRuns = new WeakMap<HTMLElement, number>();
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = prefersLessMotion();
 
   function setText(el: HTMLElement, text: string): void {
     typingRuns.set(el, (typingRuns.get(el) ?? 0) + 1);
@@ -310,6 +354,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
 
   function setFeedback(kind: Verdict, text: string): void {
     feedback.className = `feedback ${kind}`;
+    spoken.textContent = text;
     typeText(feedback, text);
   }
 
@@ -325,6 +370,8 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     picked = side;
     pickLeft.classList.toggle('on', side === 'left');
     pickRight.classList.toggle('on', side === 'right');
+    pickLeft.ariaPressed = String(side === 'left');
+    pickRight.ariaPressed = String(side === 'right');
     sidePick.classList.remove('need');
   }
 
@@ -340,10 +387,10 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   function finish(message = `Session complete: ${answered} answers.`): void {
     phase = 'done';
     counter.textContent = '';
-    panel.replaceChildren(
-      h('p', { textContent: message }),
-      h('button', { className: 'primary', textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) }),
-    );
+    const home = h('button', { className: 'primary', textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) });
+    panel.replaceChildren(h('p', { textContent: message }), home);
+    spoken.textContent = message;
+    home.focus();
   }
 
   async function showItem(): Promise<void> {
@@ -364,7 +411,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     try {
       await viewer.loadModel(modelOf.get(item.id)!);
     } catch {
-      showWarning('Could not load the 3D model. Make sure the dev server is running, then reload.');
+      showWarning('Could not load the 3D model. Check your connection, then reload the page.');
       return;
     }
     if (!alive) return;
@@ -383,6 +430,8 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     sidePick.hidden = slot.side === null;
     setPicked(null);
     setGuide(maskHint(slot.name, revealed), true);
+    describeViews(null);
+    spoken.textContent = `Name this structure. ${describeHint(guide)}.${slot.side === null ? '' : ' Pick Left or Right too.'}`;
     phase = 'answer';
     setInputs(true);
     input.focus();
@@ -410,7 +459,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
         await app.store.putSettings(settings);
       }
     } catch {
-      showWarning('Progress could not be saved. Export a backup from the home screen.');
+      showWarning('Progress could not be saved. Export a backup from Settings.');
     }
   }
 
@@ -439,6 +488,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
       }
       const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
+      describeViews(item.answer);
       viewer.body?.setRevealed(item.answer); // the answer is on screen now, so names can't give it away
       requeueOnAdvance = false;
       moreHint.disabled = true;
@@ -452,7 +502,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
       if (!alive || session.current() !== item) return;
       if (verdict === 'wrong') {
         const side = slot.side ? ` It's the ${slot.side} one.` : '';
+        const say = `The answer is ${item.answer}. Type it to continue.`;
         setFeedback('wrong', dontKnow ? `Here it is.${side} Type it out to continue.` : `✗${side} Type the correct name over it to continue.`);
+        spoken.textContent = dontKnow ? say : `Not quite. ${say}`; // the visible message relies on seeing the name
         return;
       }
       if (verdict === 'correct') setFeedback('correct', '✓ Correct');
@@ -469,6 +521,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
         pending = setTimeout(() => next(requeueOnAdvance), RETYPE_PAUSE_MS);
       } else {
         input.classList.remove('shake');
+        spoken.textContent = `Not yet. Type ${slot.name}.`;
         void input.offsetWidth; // restart the animation
         input.classList.add('shake');
       }
@@ -513,6 +566,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     const longest = hintSteps(slot.name);
     revealed = Math.min(revealed + 1, longest);
     setGuide(maskHint(slot.name, revealed), false);
+    spoken.textContent = describeHint(guide);
     if (revealed >= longest) moreHint.disabled = true;
     input.focus();
   };
@@ -530,7 +584,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     if (session.remaining() === 0) {
       finish(missed
         ? 'No missed items in these units yet.'
-        : 'Nothing is due right now. Come back later, or raise "New items per day" on the home screen.');
+        : 'Nothing is due right now. Come back later, or raise "New items per day" in Settings.');
       return;
     }
     await showItem();

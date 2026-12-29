@@ -47,7 +47,7 @@ function backupText(settings: Settings, now: Date): string {
 
 export function renderHome(app: App): Cleanup {
   const page = h('main', { className: 'page home' });
-  const notice = h('div', { className: 'banner error', hidden: true });
+  const notice = h('div', { className: 'banner error', role: 'alert', hidden: true });
   const showNotice = (text: string) => {
     notice.hidden = false;
     notice.textContent = text;
@@ -98,7 +98,7 @@ export function renderHome(app: App): Cleanup {
     const fresh = Math.min(chosenItems.filter((i) => !progress.has(i.id)).length, Math.max(0, settings.newPerDay - usedToday));
     const total = due + fresh;
 
-    const start = h('button', { className: 'primary study-btn' });
+    const start = h('button', { id: 'study', className: 'primary study-btn' });
     if (!app.viewer) {
       start.textContent = 'Studying needs 3D graphics';
       start.disabled = true;
@@ -126,6 +126,8 @@ export function renderHome(app: App): Cleanup {
 
     const summary = selected.size === 0 ? 'No units chosen' : `${due} due today · ${fresh} new available`;
     const chooserToggle = h('button', {
+      id: 'units-toggle',
+      ariaExpanded: String(chooserOpen),
       className: 'link-btn',
       textContent: chooserOpen ? 'Hide units ▴' : `Choose units (${selected.size} of ${app.units.length}) ▾`,
       onclick: () => {
@@ -134,6 +136,7 @@ export function renderHome(app: App): Cleanup {
       },
     });
 
+    const focused = page.contains(document.activeElement) ? document.activeElement!.id : '';
     page.replaceChildren(notice);
     if (!app.viewer) {
       page.append(h('div', { className: 'banner error', textContent: "3D graphics aren't available in this browser, so studying is disabled. You can still back up your progress in Settings." }));
@@ -177,6 +180,11 @@ export function renderHome(app: App): Cleanup {
     }
     foot.append(h('span', { className: 'spacer' }), h('button', { className: 'link-btn', textContent: '⚙ Settings', onclick: toSettings }));
     page.append(foot);
+    page.append(h('nav', { className: 'site-links', ariaLabel: 'About this site' },
+      h('a', { href: '#about', textContent: 'About & credits' }),
+      h('a', { href: '#privacy', textContent: 'Privacy' }),
+      h('a', { href: '#terms', textContent: 'Terms' })));
+    if (focused) document.getElementById(focused)?.focus({ preventScroll: true }); // redrawing removed the focused control
   }
 
   // Redraw when sync finishes or the sign-in state changes (at most every half second).
@@ -196,7 +204,7 @@ export function renderHome(app: App): Cleanup {
       }
       void draw();
     };
-    const all = h('input', { type: 'checkbox', checked: selected.size === app.units.length });
+    const all = h('input', { type: 'checkbox', id: 'unit-all', checked: selected.size === app.units.length });
     all.onchange = () => {
       selected.clear();
       if (all.checked) for (const u of app.units) selected.add(u.id);
@@ -205,7 +213,7 @@ export function renderHome(app: App): Cleanup {
     const list = h('div', { className: 'unit-list chooser' }, h('label', {}, all, h('span', { className: 'title', textContent: 'Everything' })));
     for (const unit of app.units) {
       const stats = unitStats(unit.items, progress);
-      const box = h('input', { type: 'checkbox', checked: selected.has(unit.id) });
+      const box = h('input', { type: 'checkbox', id: `unit-${unit.id}`, checked: selected.has(unit.id) });
       box.onchange = () => {
         if (box.checked) selected.add(unit.id);
         else selected.delete(unit.id);

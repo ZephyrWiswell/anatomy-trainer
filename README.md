@@ -5,7 +5,7 @@ you type its name, and a spaced-repetition schedule (FSRS) decides what to revie
 
 ## Use it online
 
-**https://zephyrwiswell.github.io/anatomy-trainer/** works on any computer or phone, with nothing to install.
+**https://zephyrwiswell.github.io/anatomy-trainer/** works in current browsers on computers and phones, with nothing to install.
 Progress is saved in that browser on that device. Use Export/Import to move it between devices.
 The site updates automatically whenever `main` changes. The Landmark editor is only in the local version.
 
@@ -57,4 +57,10 @@ npm run dev   # opens http://localhost:5173
 3D models: BodyParts3D (The Database Center for Life Science, CC-BY-SA 2.1 Japan) and
 Z-Anatomy (the open source atlas of anatomy, CC-BY-SA 4.0), prepared for the web by
 [3d-anatomy](https://github.com/nqwrc/3d-anatomy) (CC BY-NC-SA 4.0). See `licenses/`.
-For personal, non-commercial use.
+For non-commercial use. The full list of credits is in the app under **About & credits**.
+
+## Privacy and terms
+
+The policies live in `src/ui/legal.ts` ([privacy](https://zephyrwiswell.github.io/anatomy-trainer/#privacy),
+[terms](https://zephyrwiswell.github.io/anatomy-trainer/#terms)). If the app starts storing, sending or loading
+anything new (analytics, embeds, payments), update them and their date in the same change.
