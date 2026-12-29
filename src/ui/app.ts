@@ -10,9 +10,10 @@ export interface StudyOptions {
   mode: Mode;
   /**
    * `review` (default): what's due plus new items. `missed`: the most-missed items, due or not.
+   * `daily`: today's ten, picking up where it was left.
    * `practice`: type over the name shown, without affecting the schedule. `practical`: a mock lab exam.
    */
-  kind?: 'review' | 'missed' | 'practice' | 'practical';
+  kind?: 'review' | 'missed' | 'daily' | 'practice' | 'practical';
   /** Only these items, whether or not they're due. */
   itemIds?: string[];
   /** Mock practical: its name ("Practical 1"), number of stations, and seconds per station (0 for no limit). */

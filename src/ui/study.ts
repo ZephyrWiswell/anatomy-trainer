@@ -1,4 +1,5 @@
 import { targetNodes, type Item, type Side } from '../content/types.ts';
+import { answerDaily, pickDaily, todaysDaily } from '../quiz/daily.ts';
 import { describeHint, hintSteps, maskHint } from '../quiz/hint.ts';
 import { checkAnswer, type Verdict } from '../quiz/match.ts';
 import { clock, pickStations, type StationResult } from '../quiz/practical.ts';
@@ -122,6 +123,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   const { unitIds, mode, kind = 'review' } = options;
   const missed = kind === 'missed';
   const practice = kind === 'practice';
+  const isDaily = kind === 'daily';
   const practical = kind === 'practical';
   const maybeViewer = app.viewer;
   if (!maybeViewer) {
@@ -214,6 +216,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   const heading = {
     review: spelling,
     missed: `Missed most · ${spelling}`,
+    daily: `Daily 10 · ${spelling}`,
     practice: 'Practice with names',
     practical: options.title ?? 'Timed practical',
   }[kind];
@@ -428,6 +431,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     if (practical && results.length > 0) app.go({ name: 'practical-results', results, options });
     else if (practical || (practice && practiced.length === 0)) finish('None of these structures could be shown.');
     else if (practice) finish(`Practice complete: ${practiced.length} name${practiced.length === 1 ? '' : 's'} typed.`);
+    else if (isDaily && settings.daily) finish(`Daily 10 done: ${settings.daily.right} of ${settings.daily.itemIds.length} right on the first try.`);
     else finish();
   }
 
@@ -530,6 +534,10 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
         const today = dayKey(now);
         const count = settings.newToday.date === today ? settings.newToday.count + 1 : 1;
         settings = { ...settings, newToday: { date: today, count } };
+        await app.store.putSettings(settings);
+      }
+      if (isDaily && settings.daily) {
+        settings = { ...settings, daily: answerDaily(settings.daily, item.id, verdict !== 'wrong') };
         await app.store.putSettings(settings);
       }
     } catch {
@@ -684,6 +692,22 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     const usedToday = settings.newToday.date === dayKey(now) ? settings.newToday.count : 0;
     const chosen = options.itemIds?.flatMap((id) => items.find((i) => i.id === id) ?? []);
     let queue: Item[];
+    if (isDaily) {
+      const today = dayKey(now);
+      const everything = app.units.flatMap((u) => u.items);
+      const daily = todaysDaily(settings.daily, today, new Set(everything.map((i) => i.id))) ?? pickDaily(items, progress, today, now);
+      settings = { ...settings, daily };
+      // The set stays the same for the day, even if other units are chosen meanwhile.
+      for (const u of app.units) for (const i of u.items) modelOf.set(i.id, u.model);
+      const left = daily.itemIds.filter((id) => !daily.done.includes(id));
+      queue = left.map((id) => everything.find((i) => i.id === id)!);
+      try {
+        await app.store.putSettings(settings);
+      } catch {
+        showWarning('Progress could not be saved. Export a backup from Settings.');
+      }
+      if (!alive) return;
+    } else
     if (practical) queue = pickStations(chosen ?? items, options.stations ?? DEFAULT_STATIONS);
     else if (missed) queue = troubleItems(items, progress, MISSED_SESSION_SIZE);
     else if (chosen) queue = chosen;
@@ -691,7 +715,8 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     else queue = buildQueue(items, progress, now, settings.newPerDay - usedToday);
     session = new Session(queue);
     if (session.remaining() === 0) {
-      if (missed) finish('No missed items in these units yet.');
+      if (isDaily && settings.daily?.itemIds.length) complete();
+      else if (missed) finish('No missed items in these units yet.');
       else if (practice || practical || chosen) finish('There are no structures to show here.');
       else finish('Nothing is due right now. Come back later, or raise "New items per day" in Settings.');
       return;

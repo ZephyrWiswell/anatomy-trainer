@@ -1,5 +1,6 @@
 import { openDB, type IDBPDatabase } from 'idb';
 import type { DayActivity } from '../quiz/activity.ts';
+import type { Daily } from '../quiz/daily.ts';
 import type { Mode } from '../quiz/match.ts';
 import type { Card } from '../srs/scheduler.ts';
 
@@ -24,6 +25,8 @@ export interface Settings {
   lastSync: string | null;
   /** Exam day (`YYYY-MM-DD`) by practical name ("Practical 1"). */
   examDates: Record<string, string>;
+  /** The latest Daily 10 and how far along it is. */
+  daily: Daily | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,6 +39,7 @@ export const DEFAULT_SETTINGS: Settings = {
   deviceId: null,
   lastSync: null,
   examDates: {},
+  daily: null,
 };
 
 export interface Store {
