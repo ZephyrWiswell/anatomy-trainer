@@ -11,6 +11,8 @@ export type Screen =
   | { name: 'progress' }
   | { name: 'settings' }
   | { name: 'about' }
+  | { name: 'privacy' }
+  | { name: 'terms' }
   | { name: 'editor' };
 
 export type Cleanup = () => void;

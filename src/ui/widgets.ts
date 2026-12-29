@@ -36,7 +36,8 @@ const reviewsDue = (n: number) => (n === 0 ? 'no reviews due' : `${n} review${n 
 export function practiceCalendar(activity: Map<string, DayActivity>, due: Map<string, number>, today: Date): HTMLElement {
   const days = streak(activity, today);
   const caption = h('div', { className: 'cal-caption muted', textContent: 'Tap a day for details' });
-  const grid = h('div', { className: 'cal' });
+  const grid = h('div', { className: 'cal', role: 'group', ariaLabel: 'Practice calendar. Use the arrow keys to move between days.' });
+  const cells: HTMLButtonElement[] = [];
   const todayKey = dayKey(today);
   for (const week of calendarWeeks(today, 11, 4)) {
     for (const key of week) {
@@ -51,11 +52,20 @@ export function practiceCalendar(activity: Map<string, DayActivity>, due: Map<st
       if (future) text = `${label(key)} · ${reviewsDue(dueThen)}`;
       else if (key === todayKey) text = `Today · ${day?.reviews ?? 0} done · ${dueThen} still due`;
       const shade = future ? `u${shadeLevel(dueThen)}` : `l${shadeLevel(day?.reviews ?? 0)}`;
-      const cell = h('button', { className: key === todayKey ? `${shade} today` : shade, title: text, ariaLabel: text, type: 'button' });
+      const cell = h('button', { className: key === todayKey ? `${shade} today` : shade, title: text, ariaLabel: text, type: 'button', id: `day-${key}` });
+      cell.tabIndex = key === todayKey ? 0 : -1; // one Tab stop for the whole calendar
+      cells.push(cell);
       cell.onmouseenter = cell.onfocus = cell.onclick = () => { caption.textContent = text; };
       grid.append(cell);
     }
   }
+  grid.onkeydown = (e) => {
+    const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }[e.key];
+    const from = cells.indexOf(e.target as HTMLButtonElement);
+    if (step === undefined || from < 0) return;
+    e.preventDefault();
+    cells[from + step]?.focus();
+  };
   const title = h('div', { className: 'stat-title', textContent: days > 0 ? `${days}-day streak` : 'Start a streak today' });
   const ahead = h('div', {
     className: 'cal-ahead',

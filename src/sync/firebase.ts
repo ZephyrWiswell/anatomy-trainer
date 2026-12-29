@@ -2,6 +2,7 @@
 import { initializeApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
   getAuth,
   getRedirectResult,
   GoogleAuthProvider,
@@ -12,7 +13,7 @@ import {
   signInWithRedirect,
   signOut,
 } from 'firebase/auth';
-import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
 import type { RemoteDoc } from './merge.ts';
 import type { Backend } from './sync.ts';
 
@@ -25,6 +26,9 @@ const config = {
   messagingSenderId: '40617619019',
   appId: '1:40617619019:web:0162af8f5d009b70c1a7ce',
 };
+
+// Firebase only deletes an account soon after sign-in (about 5 minutes); this stays inside that.
+const RECENT_SIGN_IN_MS = 4 * 60_000;
 
 export function createFirebaseBackend(): Backend {
   const app = initializeApp(config);
@@ -69,6 +73,15 @@ export function createFirebaseBackend(): Backend {
     },
     async signOut() {
       await signOut(auth);
+    },
+    async deleteAccount() {
+      const user = auth.currentUser;
+      if (!user) throw new Error('Sign in first.');
+      // Checked before anything is deleted, so a refusal can't leave an account with its progress already gone.
+      const signedInAt = Date.parse(user.metadata.lastSignInTime ?? '');
+      if (!(Date.now() - signedInAt < RECENT_SIGN_IN_MS)) throw Object.assign(new Error('Sign in again first.'), { code: 'auth/requires-recent-login' });
+      await deleteDoc(progressDoc(user.uid));
+      await deleteUser(user);
     },
   };
 }

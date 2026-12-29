@@ -27,3 +27,17 @@ export function hintSteps(answer: string): number {
     .map((word) => word.replace(/[^a-z0-9]/gi, '').length);
   return Math.max(1, ...lengths);
 }
+
+/** The hint line in words for screen readers, e.g. "f____ head" → "f and 4 blanks, head". */
+export function describeHint(guide: string): string {
+  return guide
+    .split(' ')
+    .map((word) => {
+      const blanks = word.split('_').length - 1;
+      const shown = word.replaceAll('_', '');
+      const count = `${blanks} blank${blanks === 1 ? '' : 's'}`;
+      if (blanks === 0) return shown;
+      return shown ? `${shown} and ${count}` : count;
+    })
+    .join(', ');
+}

@@ -9,7 +9,7 @@ const at = (iso: string) => new Date(`${iso}T12:00:00Z`);
 function fakeBackend(start: RemoteDoc | null = null) {
   let saved = start;
   let authCb: ((u: AuthUser | null) => void) | null = null;
-  const calls = { reads: 0, writes: 0, failNext: false };
+  const calls = { reads: 0, writes: 0, failNext: false, refuseDelete: false };
   const backend: Backend = {
     async read() {
       calls.reads += 1;
@@ -32,6 +32,11 @@ function fakeBackend(start: RemoteDoc | null = null) {
     async createAccount() { authCb?.({ uid: 'u1', email: 'me@example.com' }); },
     async resetPassword() {},
     async signOut() { authCb?.(null); },
+    async deleteAccount() {
+      if (calls.refuseDelete) throw Object.assign(new Error('old'), { code: 'auth/requires-recent-login' });
+      saved = null;
+      authCb?.(null);
+    },
   };
   return { backend, calls, saved: () => saved };
 }
@@ -91,6 +96,33 @@ describe('SyncManager', () => {
     expect(sync.status.state).toBe('error');
     await sync.request();
     expect(sync.status.state).toBe('ok');
+  });
+
+  it('deletes the account without a running sync writing the progress back', async () => {
+    const flag = memFlag();
+    const store = memoryStore();
+    await store.putProgress({ itemId: 'local', card: newCard(at('2027-01-01')), againCount: 0 });
+    const fake = fakeBackend();
+    const sync = new SyncManager(store, async () => fake.backend, flag);
+    await sync.signInGoogle();
+    const running = sync.request();
+    await sync.deleteAccount();
+    await running;
+    expect(fake.saved()).toBeNull();
+    expect(sync.user).toBeNull();
+    expect(flag.get()).toBe(false);
+    expect((await store.allProgress()).size).toBe(1);
+  });
+
+  it('stays signed in when the account can’t be deleted yet', async () => {
+    const fake = fakeBackend();
+    const sync = new SyncManager(memoryStore(), async () => fake.backend, memFlag());
+    await sync.signInGoogle();
+    await sync.request();
+    fake.calls.refuseDelete = true;
+    await expect(sync.deleteAccount()).rejects.toThrow();
+    expect(sync.user?.uid).toBe('u1');
+    expect(fake.saved()).not.toBeNull();
   });
 
   it('restores a previous session on start and stops after signing out', async () => {

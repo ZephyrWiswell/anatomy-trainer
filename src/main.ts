@@ -4,13 +4,27 @@ import { memoryStore, openStore, type Store } from './storage/store.ts';
 import { renderAbout } from './ui/about.ts';
 import type { App, Cleanup, Screen } from './ui/app.ts';
 import { renderHome } from './ui/home.ts';
+import { renderPrivacy, renderTerms } from './ui/legal.ts';
 import { renderProgress } from './ui/progress.ts';
 import { renderSettings } from './ui/settings.ts';
 import { SyncManager } from './sync/sync.ts';
 import { renderStudy } from './ui/study.ts';
 import { Viewer } from './viewer/viewer.ts';
 
+/** Pages with their own address (…/#privacy), so they can be linked to and opened in a new tab. */
+const LINKED = ['about', 'privacy', 'terms'] as const;
+const linkedScreen = (): Screen | null => {
+  const name = LINKED.find((n) => location.hash === `#${n}`);
+  return name ? { name } : null;
+};
+
+const TITLES: Partial<Record<Screen['name'], string>> = {
+  study: 'Study', progress: 'Progress', settings: 'Settings', about: 'About & credits', privacy: 'Privacy policy', terms: 'Terms of use',
+};
+
 function initialScreen(): Screen {
+  const linked = linkedScreen();
+  if (linked) return linked;
   try {
     if (import.meta.env.DEV && sessionStorage.getItem('anatomy-editor')) return { name: 'editor' };
   } catch {
@@ -50,7 +64,11 @@ async function start(): Promise<void> {
     sync,
     root,
     go(screen: Screen) {
+      const first = root.childElementCount === 0;
       currentScreen = screen;
+      const hash = LINKED.some((n) => n === screen.name) ? `#${screen.name}` : '';
+      if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+      document.title = TITLES[screen.name] ? `${TITLES[screen.name]} · Anatomy Trainer` : 'Anatomy Trainer';
       cleanup?.();
       cleanup = undefined;
       root.replaceChildren();
@@ -67,6 +85,12 @@ async function start(): Promise<void> {
         case 'about':
           cleanup = renderAbout(app);
           break;
+        case 'privacy':
+          cleanup = renderPrivacy(app);
+          break;
+        case 'terms':
+          cleanup = renderTerms(app);
+          break;
         case 'settings':
           cleanup = renderSettings(app);
           break;
@@ -76,9 +100,23 @@ async function start(): Promise<void> {
           });
           break;
       }
+      if (!first) {
+        // The button that was pressed is gone, so keyboards and screen readers continue from the new page.
+        window.scrollTo(0, 0);
+        const main = root.querySelector('main');
+        if (main) {
+          main.tabIndex = -1;
+          main.focus({ preventScroll: true });
+        }
+      }
     },
   };
   app.go(initialScreen());
+  window.addEventListener('hashchange', () => {
+    const linked = linkedScreen();
+    if (linked) app.go(linked);
+    else if (LINKED.some((n) => n === currentScreen.name)) app.go({ name: 'home' });
+  });
 }
 
 void start();

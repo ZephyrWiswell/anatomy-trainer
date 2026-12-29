@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { moveByKey } from './keys.ts';
 import { addStudioLight } from './shading.ts';
 import { SPREAD_GAP, SPREAD_SCALE, spreadOffset } from './explode.ts';
 import { displayName, HIDDEN_LABEL, hiddenNodes, pieceKey, QUIZZED_LABEL } from './labels.ts';
@@ -93,6 +94,7 @@ export class Locator {
   private enabled = new Set<string>(LAYERS.map((l) => l.model));
   private highlighted: THREE.Mesh[] = [];
   private spread = 0;
+  private spin = true;
   private framedBox: THREE.Box3 | null = null; // the whole body
   private smallTarget: THREE.Box3 | null = null; // the highlighted structure; framed up close if it's tiny
   private container: HTMLElement | null = null;
@@ -164,6 +166,19 @@ export class Locator {
   /** Blanks the picture but keeps its pane, so the split layout doesn't jump between questions. */
   setVisible(visible: boolean): void {
     this.renderer.domElement.style.visibility = visible ? '' : 'hidden';
+  }
+
+  /** Whether the body turns slowly on its own (it still pauses while a piece is selected). */
+  setSpin(on: boolean): void {
+    this.spin = on;
+    this.controls.autoRotate = on && this.selected === null;
+  }
+
+  /** Turns or zooms the view from the keyboard. */
+  key(key: string): boolean {
+    const used = moveByKey(key, this.camera, this.controls);
+    if (used) this.userMoved = true;
+    return used;
   }
 
   /** Which layers to show; layers not loaded yet are loaded in the background. */
@@ -445,7 +460,7 @@ export class Locator {
       }
       this.selected = { key, meshes };
     }
-    this.controls.autoRotate = this.selected === null;
+    this.controls.autoRotate = this.spin && this.selected === null;
   }
 
   private fadedFor(mesh: THREE.Mesh): THREE.MeshStandardMaterial {

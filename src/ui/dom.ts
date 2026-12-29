@@ -1,3 +1,5 @@
+import type { App } from './app.ts';
+
 type Child = Node | string;
 
 export function h<K extends keyof HTMLElementTagNameMap>(
@@ -9,6 +11,15 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   Object.assign(el, props);
   el.append(...children);
   return el;
+}
+
+/** A link to another website, opened in a new tab. */
+export function link(text: string, href: string): HTMLAnchorElement {
+  return h('a', { href, textContent: text, target: '_blank', rel: 'noopener noreferrer' });
+}
+
+export function backHome(app: App): HTMLElement {
+  return h('p', {}, h('button', { textContent: '← Back', onclick: () => app.go({ name: 'home' }) }));
 }
 
 export const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));

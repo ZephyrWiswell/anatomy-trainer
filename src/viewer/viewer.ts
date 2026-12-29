@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { moveByKey } from './keys.ts';
+import { prefersLessMotion } from './motion.ts';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { targetNodes, type Target } from '../content/types.ts';
@@ -64,6 +66,8 @@ export class Viewer {
   private locator: Locator | null = null;
   private layers: LayerId[] | null = null;
   private spread = 0;
+  private readonly jump = prefersLessMotion();
+  private spin = true;
 
   constructor() {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -86,6 +90,7 @@ export class Viewer {
       this.locator ??= new Locator((name) => this.getModel(name));
       if (this.layers) this.locator.setLayers(this.layers);
       this.locator.setSpread(this.spread);
+      this.locator.setSpin(this.spin);
       this.locator.mount(locatorContainer);
       this.locator.setVisible(false);
       if (this.current) this.locator.setModel(this.current.name, this.current.root);
@@ -111,6 +116,19 @@ export class Viewer {
     this.renderer.domElement.remove();
     this.locator?.unmount();
     this.finishFlight();
+  }
+
+  /** Turns the slow rotation of both views on or off. */
+  setSpin(on: boolean): void {
+    this.spin = on;
+    this.controls.autoRotate = on;
+    this.locator?.setSpin(on);
+  }
+
+  /** Turns or zooms the isolated view from the keyboard. */
+  key(key: string): boolean {
+    if (this.flight) return false;
+    return moveByKey(key, this.camera, this.controls);
   }
 
   /** Which body systems the whole-body view shows. */
@@ -174,7 +192,7 @@ export class Viewer {
     this.applyGlow(target.kind === 'landmark' ? target : null);
     this.locator?.setVisible(true);
     this.locator?.show(this.current?.name ?? '', parts);
-    this.controls.autoRotate = true;
+    this.controls.autoRotate = this.spin;
     const sphere = this.sphereOf(parts);
     return this.flyTo(sphere.center, sphere.radius, this.viewDirection(target, parts));
   }
@@ -336,7 +354,7 @@ export class Viewer {
   private step(now: number): void {
     const f = this.flight;
     if (f) {
-      const t = Math.min(1, Math.max(0, (now - f.start) / FLY_MS));
+      const t = Math.min(1, Math.max(0, (now - f.start) / (this.jump ? 1 : FLY_MS)));
       const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       this.camera.position.lerpVectors(f.fromPos, f.toPos, eased);
       this.controls.target.lerpVectors(f.fromTarget, f.toTarget, eased);

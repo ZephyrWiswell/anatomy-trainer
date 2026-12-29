@@ -16,6 +16,8 @@ export interface Backend {
   createAccount(email: string, password: string): Promise<void>;
   resetPassword(email: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Deletes the signed-in user's synced progress, then the account itself. */
+  deleteAccount(): Promise<void>;
 }
 
 export interface SyncStatus {
@@ -59,6 +61,7 @@ const MESSAGES: Record<string, string> = {
   'auth/missing-password': 'Enter a password.',
   'auth/network-request-failed': 'Couldn’t reach the internet. Check your connection.',
   'auth/too-many-requests': 'Too many tries. Wait a minute and try again.',
+  'auth/requires-recent-login': 'For safety, sign out and back in, then delete the account within a few minutes.',
   'auth/popup-closed-by-user': 'Sign-in was closed before it finished.',
   'unavailable': 'Couldn’t reach the server. It will try again later.',
   'permission-denied': 'The server refused access. Try signing out and back in.',
@@ -144,6 +147,23 @@ export class SyncManager {
     this.flag.set(false);
     if (this.backend) await this.backend.signOut();
     this.user = null;
+    this.setStatus({ state: 'off', error: null });
+  }
+
+  /** Deletes the account and everything synced to it. Progress on this device stays. */
+  async deleteAccount(): Promise<void> {
+    const user = this.user;
+    if (!user || !this.backend) return;
+    this.user = null; // no new sync can start and write the progress back
+    try {
+      await this.running;
+      await this.backend.deleteAccount();
+    } catch (e) {
+      this.user = user;
+      this.emit();
+      throw e;
+    }
+    this.flag.set(false);
     this.setStatus({ state: 'off', error: null });
   }
 
