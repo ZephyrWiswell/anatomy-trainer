@@ -1,4 +1,5 @@
 import { openDB, type IDBPDatabase } from 'idb';
+import type { Level } from '../content/levels.ts';
 import type { DayActivity } from '../quiz/activity.ts';
 import type { Daily } from '../quiz/daily.ts';
 import type { Mode } from '../quiz/match.ts';
@@ -13,6 +14,8 @@ export interface ItemProgress {
 export interface Settings {
   newPerDay: number;
   mode: Mode;
+  /** Whether the detailed structures are studied too, or just the core ones. */
+  level: Level;
   lastExport: string | null;
   newToday: { date: string; count: number };
   /** Units the home screen's Study button covers; null means every unit. */
@@ -32,6 +35,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   newPerDay: 20,
   mode: 'lenient',
+  level: 'detailed',
   lastExport: null,
   newToday: { date: '', count: 0 },
   unitSelection: null,

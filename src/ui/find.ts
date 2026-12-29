@@ -1,3 +1,4 @@
+import { isDetailed, type Level } from '../content/levels.ts';
 import './explore.css';
 import { targetNodes, type Item, type Unit } from '../content/types.ts';
 import { findRound, judgeFind } from '../quiz/find.ts';
@@ -83,6 +84,12 @@ export function renderFind(app: App, unitIds: string[], challenge?: { id: string
     buttons.hidden = true;
     counter.textContent = '';
     say('', 'Loading…');
+    let level: Level = 'detailed';
+    try {
+      ({ level } = await app.store.getSettings());
+    } catch {
+      // settings unreadable: ask for everything
+    }
     try {
       await explorer.ensure(unit.model);
     } catch {
@@ -97,7 +104,8 @@ export function renderFind(app: App, unitIds: string[], challenge?: { id: string
     // A faint skeleton shows where in the body this is; the round works without it.
     void explorer.setLayer('skeletal', unit.model === 'skeletal' ? 'off' : 'faint').catch(() => {});
     explorer.frame(undefined, 'front', true);
-    round = challenge ? challenge.itemIds.flatMap((id) => items.find((i) => i.id === id) ?? []) : findRound(items, ROUND);
+    // Detailed structures stay in view at the core level, but aren't asked for.
+    round = challenge ? challenge.itemIds.flatMap((id) => items.find((i) => i.id === id) ?? []) : findRound(items.filter((i) => level === 'detailed' || !isDetailed(unit.id, i)), ROUND);
     at = 0;
     missed = [];
     question();

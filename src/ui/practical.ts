@@ -3,7 +3,9 @@ import { practicalGroups } from '../quiz/activity.ts';
 import { score, type StationResult } from '../quiz/practical.ts';
 import type { App, Cleanup, StudyOptions } from './app.ts';
 import { challengeButton, recordResult } from './challenges.ts';
+import { unitsAt, type Level } from '../content/levels.ts';
 import { backHome, h } from './dom.ts';
+import { choice } from './widgets.ts';
 
 const CHOICES_KEY = 'anatomy-trainer.practical';
 const STATIONS = [10, 25, 50];
@@ -44,27 +46,12 @@ function saveChoices(choices: Choices): void {
   }
 }
 
-/** A labelled set of radio buttons. */
-function choice<T extends string | number>(
-  legend: string,
-  name: string,
-  options: { value: T; label: string }[],
-  selected: T,
-  onChange: (value: T) => void,
-): HTMLElement {
-  const labels = options.map(({ value, label }) => {
-    const radio = h('input', { type: 'radio', name, value: String(value), checked: value === selected });
-    radio.onchange = () => onChange(value);
-    return h('label', {}, radio, label);
-  });
-  return h('fieldset', { className: 'choice' }, h('legend', { textContent: legend }), h('div', { className: 'choice-options' }, ...labels));
-}
-
 export function renderPracticalSetup(app: App): Cleanup {
   let alive = true;
+  let level: Level = 'detailed';
   const groups = practicalGroups(app.units).map(({ name, items }) => {
     const ids = new Set(items.map((i) => i.id));
-    return { name, size: items.length, unitIds: app.units.filter((u) => u.items.some((i) => ids.has(i.id))).map((u) => u.id) };
+    return { name, unitIds: app.units.filter((u) => u.items.some((i) => ids.has(i.id))).map((u) => u.id) };
   });
   const choices = loadChoices(groups.map((g) => g.name));
   const group = () => groups.find((g) => g.name === choices.practical);
@@ -74,11 +61,11 @@ export function renderPracticalSetup(app: App): Cleanup {
   const start = h('button', { className: 'primary', type: 'button', textContent: 'Start' });
 
   const update = () => {
-    const size = group()?.size ?? 0;
+    const size = practicalGroups(unitsAt(app.units, level)).find((g) => g.name === choices.practical)?.items.length ?? 0;
     const stations = Math.min(choices.stations, size);
-    const all = size < choices.stations ? ' (every structure in this practical)' : '';
+    const all = size < choices.stations ? ` (every ${level === 'core' ? 'core ' : ''}structure in this practical)` : '';
     const time = choices.seconds === 0 ? 'no time limit' : `up to ${Math.ceil((stations * choices.seconds) / 60)} minutes`;
-    summary.textContent = `${stations} stations${all}, ${time}.`;
+    summary.textContent = `${stations} stations${all}, ${time}.${level === 'core' ? ' Core structures only, as chosen on the home screen.' : ''}`;
   };
   const set = (change: Partial<Choices>) => {
     Object.assign(choices, change);
@@ -86,6 +73,10 @@ export function renderPracticalSetup(app: App): Cleanup {
     update();
   };
   update();
+  void app.store.getSettings().then((settings) => {
+    level = settings.level;
+    update();
+  }).catch(() => {}); // Start reads the settings again and reports the problem
 
   const fail = (text: string) => {
     problem.textContent = text;
