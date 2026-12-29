@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check": "node scripts/check-content.ts",
+    "smooth": "node scripts/smooth-models.ts",
     "draft": "node scripts/draft-skeleton.ts",
     "app": "zsh scripts/make-mac-app.sh",
     "stop": "lsof -ti:5173 -sTCP:LISTEN | xargs kill 2>/dev/null; echo stopped"
@@ -23,8 +24,11 @@
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
     "@types/node": "^24.19.4",
     "@types/three": "^0.187.0",
+    "draco3dgltf": "^1.5.9",
     "fake-indexeddb": "^6.2.9",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
