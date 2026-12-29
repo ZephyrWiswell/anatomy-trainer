@@ -15,6 +15,7 @@ import { renderSettings } from './ui/settings.ts';
 import { challengeFromHash, challengeHash } from './sync/challenges.ts';
 import { SyncManager } from './sync/sync.ts';
 import { renderStudy } from './ui/study.ts';
+import { applyTheme } from './ui/theme.ts';
 import { Viewer } from './viewer/viewer.ts';
 
 /** Pages with their own address (…/#privacy), so they can be linked to and opened in a new tab. */
@@ -44,6 +45,7 @@ function initialScreen(): Screen {
 }
 
 async function start(): Promise<void> {
+  applyTheme();
   const root = document.getElementById('app')!;
   let store: Store;
   try {

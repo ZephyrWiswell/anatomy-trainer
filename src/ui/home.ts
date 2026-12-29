@@ -130,6 +130,15 @@ export function renderHome(app: App): Cleanup {
         })
       : null;
 
+    const random = app.viewer && chosenItems.length > 0
+      ? h('button', {
+          className: 'link-btn',
+          textContent: 'Random mix',
+          title: 'Any structures from the chosen units, whether or not they are due',
+          onclick: () => app.go({ name: 'study', unitIds: [...selected], mode: settings.mode, kind: 'random' }),
+        })
+      : '';
+
     const summary = selected.size === 0 ? 'No units chosen' : `${due} due today · ${fresh} new available`;
     const chooserToggle = h('button', {
       id: 'units-toggle',
@@ -155,7 +164,7 @@ export function renderHome(app: App): Cleanup {
       h('h1', { textContent: greeting(now.getHours()) }),
       h('div', { className: 'muted', textContent: summary }),
       start,
-      reviewMissed ? h('div', {}, reviewMissed) : '',
+      h('div', {}, random, reviewMissed ?? ''),
       choice('How much to study', 'level', [{ value: 'core', label: 'Core' }, { value: 'detailed', label: 'Core + detailed' }], settings.level, (level) => void (async () => {
         try {
           await app.store.putSettings({ ...(await app.store.getSettings()), level });

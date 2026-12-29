@@ -11,11 +11,11 @@ export interface StudyOptions {
   mode: Mode;
   /**
    * `review` (default): what's due plus new items. `missed`: the most-missed items, due or not.
-   * `daily`: today's ten, picking up where it was left.
+   * `random`: any structures, due or not. `daily`: today's ten, picking up where it was left.
    * `practice`: type over the name shown, without affecting the schedule. `practical`: a mock lab exam.
    * `challenge`: a friend's Daily 10, which leaves the schedule alone.
    */
-  kind?: 'review' | 'missed' | 'daily' | 'practice' | 'practical' | 'challenge';
+  kind?: 'review' | 'missed' | 'random' | 'daily' | 'practice' | 'practical' | 'challenge';
   /** Only these items, whether or not they're due. */
   itemIds?: string[];
   /** Mock practical: its name ("Practical 1"), number of stations, and seconds per station (0 for no limit). */

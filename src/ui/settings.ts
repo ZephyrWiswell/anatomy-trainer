@@ -3,6 +3,8 @@ import { highQualityShading, setHighQualityShading } from '../viewer/shading.ts'
 import type { App, Cleanup } from './app.ts';
 import { accountBox } from './account.ts';
 import { backHome, dayKey, downloadText, h } from './dom.ts';
+import { setSoundOn, soundOn } from './sound.ts';
+import { lightMode, setLightMode } from './theme.ts';
 
 /** Downloads a backup file. Returns false (and reports) if it couldn't be created. */
 export async function downloadBackup(app: App, onError: (text: string) => void): Promise<boolean> {
@@ -93,14 +95,21 @@ export function renderSettings(app: App): Cleanup {
       void save({ newPerDay: n });
     };
 
-    const shading = h('input', { type: 'checkbox', checked: highQualityShading() });
-    shading.onchange = () => {
-      try {
-        setHighQualityShading(shading.checked);
-      } catch {
-        showNotice("Couldn't save that setting.");
-      }
+    /** A switch that's remembered on this device only. */
+    const deviceSwitch = (checked: boolean, set: (on: boolean) => void) => {
+      const box = h('input', { type: 'checkbox', checked });
+      box.onchange = () => {
+        try {
+          set(box.checked);
+        } catch {
+          showNotice("Couldn't save that setting.");
+        }
+      };
+      return box;
     };
+    const shading = deviceSwitch(highQualityShading(), setHighQualityShading);
+    const sound = deviceSwitch(soundOn(), setSoundOn);
+    const light = deviceSwitch(lightMode(), setLightMode);
 
     const backupStatus = h('span', { className: 'muted', role: 'status' });
     const exportBtn = h('button', {
@@ -130,6 +139,8 @@ export function renderSettings(app: App): Cleanup {
       h('h2', { textContent: 'Studying' }),
       h('div', { className: 'row', role: 'radiogroup', ariaLabel: 'Spelling' }, h('label', {}, lenient, ' Lenient spelling'), h('label', {}, strict, ' Strict spelling')),
       h('p', {}, h('label', {}, 'New items per day ', newPerDay)),
+      h('p', {}, h('label', {}, sound, ' Sounds when typing and getting it right')),
+      h('p', {}, h('label', {}, light, ' Light mode')),
       h('p', {}, h('label', {}, shading, ' High-quality shading')),
       h('p', { className: 'muted small', textContent: 'Soft shadows in grooves and hollows. Turn this off on this device if the 3D view feels slow.' }),
       h('h2', { textContent: 'Sync across devices' }),
