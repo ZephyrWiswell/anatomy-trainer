@@ -70,7 +70,11 @@
 }
 
 /* Home: ways to study, and exam dates */
-.mode-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.daily { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; width: 100%; margin-top: 20px; padding: 12px; border-radius: 12px; text-align: left; }
+.daily span { font-size: 0.88rem; color: var(--muted); }
+.daily.done { opacity: 1; border-color: var(--good); }
+.daily.done strong { color: var(--good-text); }
+.mode-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
 .mode-row button { display: grid; gap: 2px; align-content: start; padding: 12px; border-radius: 12px; text-align: left; }
 .mode-row strong { font-weight: 600; }
 .mode-row span { font-size: 0.82rem; line-height: 1.35; color: var(--muted); }

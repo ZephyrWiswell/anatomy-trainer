@@ -1,4 +1,5 @@
 import { upcomingReviews, backfillActivity, greeting, practicalGroups, type DayActivity } from '../quiz/activity.ts';
+import { DAILY_SIZE, todaysDaily } from '../quiz/daily.ts';
 import { MISSED_SESSION_SIZE, troubleItems, unitStats } from '../quiz/stats.ts';
 import { isDue } from '../srs/scheduler.ts';
 import { backupOverdue } from '../storage/backup.ts';
@@ -159,6 +160,16 @@ export function renderHome(app: App): Cleanup {
     const unitIds = [...selected];
     const mode = (title: string, detail: string, open: () => void, needsUnits = false) =>
       h('button', { disabled: !app.viewer || (needsUnits && selected.size === 0), onclick: open }, h('strong', { textContent: title }), h('span', { textContent: detail }));
+    const daily = todaysDaily(settings.daily, dayKey(now), new Set(app.units.flatMap((u) => u.items.map((i) => i.id))));
+    const left = daily ? daily.itemIds.length - daily.done.length : DAILY_SIZE;
+    const dailyText = !daily || daily.done.length === 0 ? 'A quick mixed set, new every day'
+      : left > 0 ? `${left} to go` : `Done for today · ${daily.right} of ${daily.itemIds.length} right on the first try`;
+    page.append(h('button', {
+      id: 'daily',
+      className: left === 0 ? 'daily done' : 'daily',
+      disabled: !app.viewer || left === 0 || (!daily && selected.size === 0),
+      onclick: () => app.go({ name: 'study', unitIds, mode: settings.mode, kind: 'daily' }),
+    }, h('strong', { textContent: left === 0 ? '✓ Daily 10' : 'Daily 10' }), h('span', { textContent: dailyText })));
     page.append(h('nav', { className: 'mode-row', ariaLabel: 'More ways to study' },
       mode('Explore', 'Look around the body and search for any part', () => app.go({ name: 'explore' })),
       mode('Practice with names', 'Type new names while you can see them', () => app.go({ name: 'study', unitIds, mode: settings.mode, kind: 'practice' }), true),
