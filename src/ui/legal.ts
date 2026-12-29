@@ -31,7 +31,7 @@ export function renderPrivacy(app: App): Cleanup {
     p('Anatomy Trainer is a free study tool run by one person, not a company. You can use all of it without an account. There are no ads, no analytics and no tracking, and your information is never sold.'),
 
     h2('If you don’t sign in'),
-    p('Your progress stays in your browser on your device. The app’s owner can’t see it. This covers:'),
+    p('Your progress stays in your browser on your device, and the app’s owner can’t see it. This covers:'),
     list(
       ['which structures you’ve answered, how often you missed them, and when each is due again'],
       ['how many questions you answered each day, and how many were right'],
@@ -49,8 +49,18 @@ export function renderPrivacy(app: App): Cleanup {
       ['your study progress and daily practice counts, with a random ID for each device'],
       ['sign-in times, IP addresses and browser type, which Firebase uses to prevent abuse'],
     ),
-    p('The app’s owner can see account emails, sign-in times and synced progress in Firebase, and uses them only to run sync and fix problems. Other users can’t see your data. Google handles it under the ',
+    p('The app’s owner can see account emails, sign-in times and synced progress in Firebase, and uses them only to run sync and fix problems. Other users can’t see any of this. Google handles it under the ',
       link('Firebase privacy terms', 'https://firebase.google.com/support/privacy'), ' and may store it outside your country.'),
+
+    h2('If you use challenges'),
+    p('A challenge lets friends play the same questions and compare scores. If you make one or add your score to one, Firebase stores:'),
+    list(
+      ['the questions in the challenge, and which account made it'],
+      ['your nickname, your score and when you posted it, with your account’s random ID'],
+      ['a list of the challenges you’ve made or joined'],
+    ),
+    p('Anyone who has the challenge’s link can see the nicknames, scores, posting times and random IDs in it, without signing in. They can’t see your email or your study progress. Pick a nickname that doesn’t identify you if you’d rather stay private.'),
+    p('You can play without an account. Your score then stays on your device unless you sign in and add it. Opening a challenge connects your browser to Firebase, which sees your IP address and browser type.'),
 
     h2('Cookies and device storage'),
     p('The app sets no advertising or tracking cookies, so there is no cookie banner. It uses your browser’s storage only to remember your progress and settings and, if you sign in, to keep you signed in. If you use Google sign-in, Google’s own sign-in window may set Google cookies.'),
@@ -58,13 +68,14 @@ export function renderPrivacy(app: App): Cleanup {
     h2('How long it’s kept'),
     list(
       [b('On your device: '), 'until you clear this site’s data in your browser.'],
-      [b('In your account: '), 'until you delete the account. Google says Firebase clears deleted sign-in data from its systems and backups within 180 days, and keeps logged IP addresses for a few weeks.'],
+      [b('In your account: '), 'until you delete the account. Challenges and scores stay until you delete them, the person who made the challenge deletes it, or you delete your account. Google says Firebase clears deleted sign-in data from its systems and backups within 180 days, and keeps logged IP addresses for a few weeks.'],
     ),
 
     h2('Your choices'),
     list(
       [b('Get a copy: '), 'Settings → Export backup saves your progress as a file.'],
-      [b('Delete your account: '), 'Settings → Delete account removes your sign-in and synced progress from Firebase.'],
+      [b('Delete your account: '), 'Settings → Delete account removes your sign-in, synced progress, challenges and scores from Firebase.'],
+      [b('Remove a score or challenge: '), 'open it from Challenges, then choose Remove my score or Delete challenge.'],
       [b('Delete what’s on this device: '), 'clear this site’s data in your browser settings.'],
       [b('Stop syncing: '), 'sign out. The app keeps working on this device.'],
     ),
@@ -92,10 +103,13 @@ export function renderTerms(app: App): Cleanup {
     p('Don’t use the app for diagnosis, treatment or any other clinical purpose. The models are simplified, and names or markings may be wrong or differ from what your course uses. Check anything important against your course materials. Using the app doesn’t guarantee any grade or result.'),
 
     h2('Accounts'),
-    p('You need an account only to sync. You must be 13 or older, or older where your country requires it. Keep your password to yourself. You can delete your account at any time in Settings.'),
+    p('You need an account only to sync, or to make challenges and post scores. You must be 13 or older, or older where your country requires it. Keep your password to yourself. You can delete your account at any time in Settings.'),
 
     h2('Fair use'),
     p('Don’t try to break the app, overload it, or get into other people’s accounts or data. An account that does may be removed.'),
+
+    h2('Challenges'),
+    p('Keep nicknames polite, and don’t use someone else’s name. The person who made a challenge can remove scores from it, and the app’s owner can remove any challenge or score. Scores are for fun: they come from each player’s own device and aren’t checked.'),
 
     h2('Price and refunds'),
     p('The app is free and sells nothing, so there is nothing to refund.'),

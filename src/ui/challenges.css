@@ -1,0 +1,13 @@
+.challenge .result-line { font-size: 1.15rem; margin: 12px 0; }
+.challenge form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin: 12px 0 6px; }
+.challenge form label { display: grid; gap: 4px; }
+.challenge input[type='text'] { font: inherit; color: inherit; padding: 9px 12px; background: var(--surface); border: 1px solid var(--field-border); border-radius: 10px; }
+.challenge .share { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.challenge .share input { flex: 1 1 220px; min-width: 0; }
+.challenge td, .challenge tbody th { overflow-wrap: anywhere; }
+.challenge td.points { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.challenge tr.me { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.challenge .row { margin-top: 14px; }
+.challenge-list { display: grid; gap: 8px; margin: 16px 0; }
+.challenge-list button { display: grid; gap: 2px; padding: 12px; border-radius: 12px; text-align: left; }
+.challenge-list span { font-size: 0.88rem; color: var(--muted); }

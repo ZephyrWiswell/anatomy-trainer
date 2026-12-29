@@ -1,4 +1,5 @@
 import type { ItemProgress, Store } from '../storage/store.ts';
+import type { ChallengeStore } from './challenges.ts';
 import { buildDoc, docItems, mergeItems, otherDevicesActivity, type RemoteDoc } from './merge.ts';
 
 export interface AuthUser {
@@ -16,7 +17,8 @@ export interface Backend {
   createAccount(email: string, password: string): Promise<void>;
   resetPassword(email: string): Promise<void>;
   signOut(): Promise<void>;
-  /** Deletes the signed-in user's synced progress, then the account itself. */
+  readonly challenges: ChallengeStore;
+  /** Deletes the signed-in user's challenges, scores and synced progress, then the account itself. */
   deleteAccount(): Promise<void>;
 }
 
@@ -148,6 +150,11 @@ export class SyncManager {
     if (this.backend) await this.backend.signOut();
     this.user = null;
     this.setStatus({ state: 'off', error: null });
+  }
+
+  /** Challenges with friends. Loads Firebase if needed, since opening one doesn't take an account. */
+  async challenges(): Promise<ChallengeStore> {
+    return (await this.ensureBackend()).challenges;
   }
 
   /** Deletes the account and everything synced to it. Progress on this device stays. */

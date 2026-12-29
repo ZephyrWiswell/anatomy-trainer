@@ -9,6 +9,7 @@ import { MISSED_SESSION_SIZE, troubleItems } from '../quiz/stats.ts';
 import { gradeFor, newCard, review } from '../srs/scheduler.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup, StudyOptions } from './app.ts';
+import { challengeButton, recordResult } from './challenges.ts';
 import { dayKey, h } from './dom.ts';
 import { LAYERS, type LayerId } from '../viewer/locator.ts';
 import { buildNameIndex } from '../viewer/labels.ts';
@@ -120,11 +121,12 @@ function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
 }
 
 export function renderStudy(app: App, options: StudyOptions): Cleanup {
-  const { unitIds, mode, kind = 'review' } = options;
+  const { unitIds, mode, kind = 'review', challengeId } = options;
   const missed = kind === 'missed';
   const practice = kind === 'practice';
   const isDaily = kind === 'daily';
   const practical = kind === 'practical';
+  const isChallenge = kind === 'challenge';
   const maybeViewer = app.viewer;
   if (!maybeViewer) {
     queueMicrotask(() => app.go({ name: 'home' }));
@@ -145,6 +147,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   let picked: Side | null = null;
   const practiced: string[] = [];
   const results: StationResult[] = [];
+  const firstTries = new Map<string, boolean>(); // in a challenge: whether each item's first answer was right
   let ticker: ReturnType<typeof setInterval> | undefined;
 
   const units = app.units.filter((u) => unitIds.includes(u.id));
@@ -219,6 +222,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     daily: `Daily 10 · ${spelling}`,
     practice: 'Practice with names',
     practical: options.title ?? 'Timed practical',
+    challenge: `Challenge · ${spelling}`,
   }[kind];
   const studyEl = h('main', { className: 'study' },
     h('h1', { className: 'sr-only', textContent: practical ? 'Timed practical' : practice ? 'Practice with names' : 'Study' }),
@@ -411,11 +415,11 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   pickLeft.onclick = () => pick('left');
   pickRight.onclick = () => pick('right');
 
-  function finish(message = `Session complete: ${answered} answers.`): void {
+  function finish(message = `Session complete: ${answered} answers.`, extra: HTMLButtonElement[] = []): void {
     phase = 'done';
     counter.textContent = '';
     const home = h('button', { textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) });
-    const buttons = [home];
+    const buttons = [home, ...extra];
     if (practiced.length > 0) {
       const test = () => app.go({ name: 'study', unitIds, mode, kind: 'review', itemIds: practiced });
       buttons.unshift(h('button', { textContent: 'Now test me on these', onclick: test }));
@@ -431,7 +435,13 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     if (practical && results.length > 0) app.go({ name: 'practical-results', results, options });
     else if (practical || (practice && practiced.length === 0)) finish('None of these structures could be shown.');
     else if (practice) finish(`Practice complete: ${practiced.length} name${practiced.length === 1 ? '' : 's'} typed.`);
-    else if (isDaily && settings.daily) finish(`Daily 10 done: ${settings.daily.right} of ${settings.daily.itemIds.length} right on the first try.`);
+    else if (isDaily && settings.daily) {
+      const { itemIds, right } = settings.daily;
+      finish(`Daily 10 done: ${right} of ${itemIds.length} right on the first try.`, [challengeButton(app, { kind: 'daily', itemIds, mode, seconds: 0, right })]);
+    } else if (isChallenge && challengeId && firstTries.size > 0) {
+      recordResult(challengeId, [...firstTries.values()].filter(Boolean).length, options.itemIds?.length ?? firstTries.size);
+      app.go({ name: 'challenge', id: challengeId });
+    }
     else finish();
   }
 
@@ -605,7 +615,10 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
       // Correct/close: show the full name. Wrong: show it (without the side, shown by the picker) faintly to type over.
       line.classList.toggle('reveal', verdict !== 'wrong');
       setGuide(verdict === 'wrong' ? slot.name : item.answer, true);
-      await record(item, verdict);
+      if (isChallenge) {
+        if (!firstTries.has(item.id)) firstTries.set(item.id, verdict !== 'wrong');
+        await logActivity(verdict === 'correct' && revealed <= 1);
+      } else await record(item, verdict);
       if (!alive || session.current() !== item) return;
       if (verdict === 'wrong') {
         const side = slot.side ? ` It's the ${slot.side} one.` : '';
@@ -707,8 +720,8 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
         showWarning('Progress could not be saved. Export a backup from Settings.');
       }
       if (!alive) return;
-    } else
-    if (practical) queue = pickStations(chosen ?? items, options.stations ?? DEFAULT_STATIONS);
+    } else if (challengeId) queue = chosen ?? [];
+    else if (practical) queue = pickStations(chosen ?? items, options.stations ?? DEFAULT_STATIONS);
     else if (missed) queue = troubleItems(items, progress, MISSED_SESSION_SIZE);
     else if (chosen) queue = chosen;
     else if (practice) queue = practiceQueue(items, progress);
