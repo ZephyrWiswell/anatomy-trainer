@@ -1,9 +1,10 @@
 /**
  * Builds public/models/skeletal.glb from the untouched original in models-src/. Each bone's separate
  * patches are welded into one surface, then coarse bones are subdivided so curves look round.
+ * Bones in models-src/ct-bones.glb (see fit-ct-bones.ts) replace the original's shape on both sides.
  * Node names and transforms don't change, so items and landmarks keep pointing at the right spots.
  */
-import { NodeIO } from '@gltf-transform/core';
+import { NodeIO, type Mesh, type Node } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, KHRDracoMeshCompression } from '@gltf-transform/extensions';
 import draco3d from 'draco3dgltf';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +22,17 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'draco3d.encoder': await draco3d.createEncoderModule(),
 });
 const doc = await io.read(path('models-src/skeletal.glb'));
+const scans = new Map<string, TriMesh>();
+for (const node of (await io.read(path('models-src/ct-bones.glb'))).getRoot().listNodes()) {
+  const prim = node.getMesh()!.listPrimitives()[0];
+  scans.set(node.getName(), {
+    positions: Float64Array.from(prim.getAttribute('POSITION')!.getArray()!),
+    indices: Uint32Array.from(prim.getIndices()!.getArray()!),
+  });
+}
+/** The CT scan for a mesh, if there is one. Left bones mirror the right one's mesh, so they get it too. */
+const scanOf = (mesh: Mesh): TriMesh | undefined =>
+  mesh.listParents().flatMap((p) => scans.get((p as Node).getName()) ?? [])[0];
 const buffer = doc.getRoot().listBuffers()[0];
 let before = 0;
 let after = 0;
@@ -43,7 +55,9 @@ for (const mesh of doc.getRoot().listMeshes()) {
   const size = Math.hypot(...max.map((v, k) => v - min[k]));
   let out: TriMesh = weld({ positions: Float64Array.from(positions), indices: Uint32Array.from(indices) }, size * WELD);
   out = faceOutward(out);
-  for (let r = 0; r < MAX_ROUNDS; r++) {
+  const scan = scanOf(mesh);
+  if (scan) out = scan;
+  for (let r = 0; !scan && r < MAX_ROUNDS; r++) {
     const next = (out.indices.length / 3) * 4;
     const coarse = patchSize(out) > size * COARSE_PATCH;
     if (next > (coarse ? MAX_TRIANGLES_COARSE : MAX_TRIANGLES)) break;
@@ -72,4 +86,4 @@ doc
   .setRequired(true)
   .setEncoderOptions({ quantizationBits: { POSITION: 14, NORMAL: 10 } });
 await io.write(path('public/models/skeletal.glb'), doc);
-console.log(`skeletal.glb: ${before} -> ${after} triangles`);
+console.log(`skeletal.glb: ${before} -> ${after} triangles, ${scans.size} bones from CT`);
