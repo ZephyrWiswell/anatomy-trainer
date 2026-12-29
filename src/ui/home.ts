@@ -5,6 +5,8 @@ import { backupOverdue } from '../storage/backup.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup } from './app.ts';
 import { dayKey, h } from './dom.ts';
+import { examCard } from './exams.ts';
+import './explore.css';
 import { downloadBackup } from './settings.ts';
 import { practicalBars, practiceCalendar, progressRing } from './widgets.ts';
 
@@ -154,11 +156,28 @@ export function renderHome(app: App): Cleanup {
     ));
     if (chooserOpen) page.append(unitChooser(selected, progress, now));
 
+    const unitIds = [...selected];
+    const mode = (title: string, detail: string, open: () => void, needsUnits = false) =>
+      h('button', { disabled: !app.viewer || (needsUnits && selected.size === 0), onclick: open }, h('strong', { textContent: title }), h('span', { textContent: detail }));
+    page.append(h('nav', { className: 'mode-row', ariaLabel: 'More ways to study' },
+      mode('Explore', 'Look around the body and search for any part', () => app.go({ name: 'explore' })),
+      mode('Practice with names', 'Type new names while you can see them', () => app.go({ name: 'study', unitIds, mode: settings.mode, kind: 'practice' }), true),
+      mode('Find it', 'Get a name, click the part', () => app.go({ name: 'find', unitIds }), true),
+      mode('Timed practical', 'A mock lab exam with a score', () => app.go({ name: 'practical-setup' }))));
+
     page.append(
       h('div', { className: 'stats-row' },
         progressRing(unitStats(app.units.flatMap((u) => u.items), progress)),
         practiceCalendar(activity, upcomingReviews(chosenItems, progress, now), now)),
       practicalBars(practicalGroups(app.units), progress),
+      examCard(practicalGroups(app.units), progress, settings, now, (examDates) => void (async () => {
+        try {
+          await app.store.putSettings({ ...(await app.store.getSettings()), examDates });
+          void draw();
+        } catch {
+          showNotice("Couldn't save that date.");
+        }
+      })()),
     );
 
     const toSettings = () => app.go({ name: 'settings' });

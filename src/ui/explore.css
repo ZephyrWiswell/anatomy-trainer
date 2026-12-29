@@ -1,0 +1,78 @@
+/* Explore and Find it: the 3D body fills the window and the controls float over it. */
+.explore { position: fixed; inset: 0; overflow: hidden; background: var(--viewer-bg); }
+.explore-view { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.explore-view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.explore-view canvas:focus-visible { outline-offset: -3px; }
+/* What Enter picks when the keyboard is on the 3D view. */
+.explore-view:has(canvas:focus-visible)::after {
+  content: ''; position: absolute; left: 50%; top: calc(50% + var(--middle, 0px)); width: 18px; height: 18px; transform: translate(-50%, -50%);
+  border: 2px solid var(--link); border-radius: 50%; pointer-events: none;
+}
+.explore-top {
+  position: absolute; z-index: 3; top: 12px; left: 16px; right: 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none;
+}
+.explore-top > * { pointer-events: auto; }
+.explore-top select { min-width: 0; flex: 0 1 340px; }
+.explore-top > .muted { white-space: nowrap; }
+.finder { position: relative; flex: 0 1 340px; min-width: 0; }
+.part-search { width: 100%; }
+.search-results {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: min(420px, 55vh); overflow: auto; padding: 4px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.search-results button { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; border: 0; text-align: left; }
+.search-results button:hover, .search-results button:focus-visible { background: var(--bg); }
+.search-results p { margin: 6px 10px; }
+.explore-tools { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 8px; pointer-events: none; }
+.explore-tools > * { pointer-events: none; margin: 0; }
+.explore-tools button, .explore-tools .spread { pointer-events: auto; }
+.explore-tools .layer { background: var(--surface); }
+.explore-tools .layer[data-state='faint'] { border-style: dashed; }
+.explore-tools .row button { padding: 4px 10px; font-size: 0.85rem; }
+.explore-tools .spread { margin-left: 0; }
+.layer-ligaments { --dot: #a9a48c; }
+.layer-lymph { --dot: #8cbf6e; }
+.view-bar { display: flex; gap: 4px; }
+.explore-status { position: absolute; z-index: 1; top: 62px; left: 16px; color: var(--muted); }
+.part-card {
+  position: absolute; z-index: 2; top: 64px; right: 16px; width: min(320px, calc(100% - 32px)); max-height: calc(100% - 190px); overflow: auto;
+  padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.part-card h2 { margin: 0; }
+.part-card p { margin: 4px 0; }
+.part-card .row { margin-top: 10px; gap: 6px; }
+.part-card button { padding: 5px 10px; font-size: 0.9rem; }
+.part-card details { margin-top: 10px; }
+.part-card summary { cursor: pointer; padding: 4px 0; }
+.marking-list { display: grid; gap: 4px; margin-top: 4px; }
+.marking-list button { text-align: left; }
+.marking-list button[aria-pressed='true'] { border-color: var(--accent); }
+
+.find-panel {
+  position: absolute; z-index: 1; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(560px, calc(100% - 32px));
+  display: grid; gap: 6px; justify-items: center; text-align: center; padding: 12px 16px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--border); border-radius: 12px;
+}
+.find-ask { display: grid; }
+.find-panel .feedback:not(.correct, .close, .wrong) { font-weight: 400; color: var(--muted); }
+.find-ask strong { font-size: 1.35rem; line-height: 1.3; }
+.find-panel .row { justify-content: center; }
+.find-panel .spread { margin: 0; }
+.find-panel button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+@media (max-width: 700px) {
+  /* The card sits at the bottom, over the tools, so the body stays in view above it. */
+  .part-card { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 45%; }
+}
+
+/* Home: ways to study, and exam dates */
+.mode-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.mode-row button { display: grid; gap: 2px; align-content: start; padding: 12px; border-radius: 12px; text-align: left; }
+.mode-row strong { font-weight: 600; }
+.mode-row span { font-size: 0.82rem; line-height: 1.35; color: var(--muted); }
+@media (max-width: 700px) { .mode-row { grid-template-columns: 1fr 1fr; } }
+.exam-row { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
+.exam-row label { display: flex; align-items: center; gap: 10px; }
+.exam-row label span { min-width: 5.5em; }
+.exam-row input { font: inherit; padding: 5px 8px; border: 1px solid var(--field-border); border-radius: 8px; background: var(--surface); color: var(--text); }

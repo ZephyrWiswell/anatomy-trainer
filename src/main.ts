@@ -3,8 +3,11 @@ import { loadUnits } from './content/load.ts';
 import { memoryStore, openStore, type Store } from './storage/store.ts';
 import { renderAbout } from './ui/about.ts';
 import type { App, Cleanup, Screen } from './ui/app.ts';
+import { renderExplore } from './ui/explore.ts';
+import { renderFind } from './ui/find.ts';
 import { renderHome } from './ui/home.ts';
 import { renderPrivacy, renderTerms } from './ui/legal.ts';
+import { renderPracticalResults, renderPracticalSetup } from './ui/practical.ts';
 import { renderProgress } from './ui/progress.ts';
 import { renderSettings } from './ui/settings.ts';
 import { SyncManager } from './sync/sync.ts';
@@ -19,7 +22,7 @@ const linkedScreen = (): Screen | null => {
 };
 
 const TITLES: Partial<Record<Screen['name'], string>> = {
-  study: 'Study', progress: 'Progress', settings: 'Settings', about: 'About & credits', privacy: 'Privacy policy', terms: 'Terms of use',
+  study: 'Study', explore: 'Explore', find: 'Find it', 'practical-setup': 'Timed practical', 'practical-results': 'Practical results', progress: 'Progress', settings: 'Settings', about: 'About & credits', privacy: 'Privacy policy', terms: 'Terms of use',
 };
 
 function initialScreen(): Screen {
@@ -77,7 +80,19 @@ async function start(): Promise<void> {
           cleanup = renderHome(app);
           break;
         case 'study':
-          cleanup = renderStudy(app, screen.unitIds, screen.mode, screen.missed ?? false);
+          cleanup = renderStudy(app, screen);
+          break;
+        case 'explore':
+          cleanup = renderExplore(app);
+          break;
+        case 'find':
+          cleanup = renderFind(app, screen.unitIds);
+          break;
+        case 'practical-setup':
+          cleanup = renderPracticalSetup(app);
+          break;
+        case 'practical-results':
+          cleanup = renderPracticalResults(app, screen.results, screen.options);
           break;
         case 'progress':
           cleanup = renderProgress(app);

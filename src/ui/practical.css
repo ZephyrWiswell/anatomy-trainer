@@ -1,0 +1,31 @@
+/* Setup */
+.choice { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; }
+.choice legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.choice-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice label {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--field-border); border-radius: 10px;
+}
+.choice label:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.choice input { margin: 0; accent-color: var(--accent); }
+
+/* During a practical (study screen) */
+.station-count { display: inline-flex; flex-wrap: wrap; justify-content: center; column-gap: 10px; }
+.station-clock { font-weight: 600; font-variant-numeric: tabular-nums; }
+.station-clock.low { color: var(--bad-text); font-weight: 800; }
+.type-entry.open { border-bottom: 2px solid var(--muted); }
+
+/* Results */
+.practical .score { font-size: 1.15rem; margin: 8px 0 16px; }
+.practical .score strong { font-size: 2.4rem; line-height: 1.2; margin-right: 6px; }
+.practical td, .practical tbody th { overflow-wrap: anywhere; vertical-align: top; }
+.practical .typed-answer { white-space: pre-wrap; }
+.practical .result { white-space: nowrap; font-weight: 600; }
+.practical .correct .result { color: var(--good-text); }
+.practical .close .result { color: var(--close-text); }
+.practical .wrong .result { color: var(--bad-text); }
+.practical tr.wrong { background: color-mix(in srgb, var(--bad) 9%, transparent); }
+@media (max-width: 480px) {
+  .practical .card { padding: 8px; }
+  .practical table { font-size: 0.9rem; }
+}

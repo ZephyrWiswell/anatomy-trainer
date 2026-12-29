@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Item, Target } from '../content/types.ts';
+import { exportBackup, importBackup } from '../storage/backup.ts';
+import { DEFAULT_SETTINGS, memoryStore } from '../storage/store.ts';
 import { newCard } from '../srs/scheduler.ts';
 import type { ItemProgress } from '../storage/store.ts';
 import { findRound, judgeFind } from './find.ts';
@@ -106,5 +108,15 @@ describe('practiceQueue', () => {
   });
   it('falls back to the shakiest ones', () => {
     expect(practiceQueue(items, new Map([seen('a', 9), seen('b', 1), seen('c', 5)]), 2).map((i) => i.id)).toEqual(['b', 'c']);
+  });
+});
+
+describe('exam dates in a backup', () => {
+  it('come back, without unreadable ones', async () => {
+    const source = memoryStore();
+    await source.putSettings({ ...DEFAULT_SETTINGS, examDates: { 'Practical 1': '2027-02-16', 'Practical 2': 'soon' } });
+    const target = memoryStore();
+    await importBackup(target, await exportBackup(source, new Date()));
+    expect((await target.getSettings()).examDates).toEqual({ 'Practical 1': '2027-02-16' });
   });
 });

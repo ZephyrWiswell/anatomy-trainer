@@ -4,6 +4,8 @@ const BONE_COLOR = 0xe9dfc9;
 const HIGHLIGHT_COLOR = 0xff8a3d;
 const GLOW_COLOR = 0xff5a36;
 const FADED_OPACITY = 0.12;
+// Smallest glow, as a share of the bone's bounding radius: big bones framed whole otherwise make small markings a few pixels.
+export const MIN_GLOW_FRACTION = 0.07;
 
 export type Look = 'normal' | 'faded' | 'highlight';
 

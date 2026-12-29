@@ -35,7 +35,7 @@ export function renderPrivacy(app: App): Cleanup {
     list(
       ['which structures you’ve answered, how often you missed them, and when each is due again'],
       ['how many questions you answered each day, and how many were right'],
-      ['your settings, such as spelling mode, chosen units and view options'],
+      ['your settings, such as spelling mode, chosen units, exam dates and view options'],
     ),
     p('The site is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security, as any web host can. See the ',
       link('GitHub privacy statement', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'), '.'),

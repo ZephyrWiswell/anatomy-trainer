@@ -5,15 +5,14 @@ import { prefersLessMotion } from './motion.ts';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { targetNodes, type Target } from '../content/types.ts';
+import { Explorer } from './explorer.ts';
 import { Locator, type LayerId } from './locator.ts';
 import { colorFor } from './colors.ts';
-import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
+import { createBoneMaterial, MIN_GLOW_FRACTION, setGlow, setLook, type BoneMesh } from './material.ts';
 import { addStudioLight, DepthShading, highQualityShading } from './shading.ts';
 import { bestViewDirection, flatAxis, indexNodes, meshesBox, nodeName, ownMeshes, splitNestedMeshes, surfaceDirection, VIEW_FRONT } from './nodes.ts';
 
 const FLY_MS = 800;
-// Smallest glow, as a share of the bone's bounding radius: big bones framed whole otherwise make small markings a few pixels.
-const MIN_GLOW_FRACTION = 0.07;
 const FRONT = VIEW_FRONT;
 
 type LandmarkTarget = Extract<Target, { kind: 'landmark' }>;
@@ -146,6 +145,14 @@ export class Viewer {
   /** The whole-body view, once mounted with one. */
   get body(): Locator | null {
     return this.locator;
+  }
+
+  private explorerView: Explorer | null = null;
+
+  /** The browsable body (Explore and Find it), made the first time it's needed. */
+  get explorer(): Explorer {
+    this.explorerView ??= new Explorer((name) => this.getModel(name));
+    return this.explorerView;
   }
 
   /** Loads (once) and returns a prepared model; the whole-body view uses this for its layers too. */
