@@ -277,6 +277,9 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .cal .u1 { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
 .cal .u2 { background: color-mix(in srgb, var(--accent) 62%, var(--surface)); }
 .cal .u3 { background: var(--accent); }
+/* A missed day the streak survived: an icy ring, so it doesn't read as practiced or due. */
+.cal > .frozen { background: transparent; border: 2px solid var(--accent); }
+.cal-freeze { font-size: 0.85rem; margin: -8px 0 10px; }
 .cal > .today { box-shadow: 0 0 0 2px var(--text); }
 .cal > button:hover, .cal > button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
 .cal-ahead { font-size: 0.9rem; margin-top: 10px; }

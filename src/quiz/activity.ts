@@ -27,15 +27,45 @@ export function shadeLevel(reviews: number): 0 | 1 | 2 | 3 {
 
 const practiced = (a: Map<string, DayActivity>, date: Date) => (a.get(dayKey(date))?.reviews ?? 0) > 0;
 
-/** Days in a row with practice, ending today (or yesterday, if today hasn't been practiced yet). */
-export function streak(activity: Map<string, DayActivity>, today: Date): number {
-  let d = practiced(activity, today) ? today : addDays(today, -1);
-  let count = 0;
-  while (practiced(activity, d)) {
-    count += 1;
-    d = addDays(d, -1);
+/** Days from one freeze until the next is ready. */
+export const FREEZE_EVERY = 7;
+
+export interface Streak {
+  /** Days practiced in the current streak. Frozen days don't add to it. */
+  days: number;
+  /** Missed days the streak survived, oldest first. */
+  frozen: string[];
+  /** The day the freeze is ready again, or null if it's ready now. */
+  readyOn: string | null;
+}
+
+/**
+ * The current streak. A missed day is forgiven when none was in the seven days up to it, so one miss a week
+ * keeps the streak and a second one ends it. Today only counts once it has been practiced.
+ */
+export function streak(activity: Map<string, DayActivity>, today: Date): Streak {
+  const todayKey = dayKey(today);
+  const first = [...activity.values()].filter((d) => d.reviews > 0 && d.date <= todayKey).map((d) => d.date).sort()[0];
+  let days = 0;
+  let frozen: string[] = [];
+  const readyOn = () => {
+    const last = frozen.at(-1);
+    return last === undefined ? null : dayKey(addDays(new Date(`${last}T12:00:00`), FREEZE_EVERY));
+  };
+  if (first === undefined) return { days, frozen, readyOn: null };
+  for (let d = new Date(`${first}T12:00:00`); dayKey(d) <= todayKey; d = addDays(d, 1)) {
+    const key = dayKey(d);
+    const ready = readyOn();
+    if (practiced(activity, d)) days += 1;
+    else if (key === todayKey) break;
+    else if (days > 0 && (ready === null || key >= ready)) frozen.push(key);
+    else {
+      days = 0;
+      frozen = []; // a new streak starts with a fresh freeze
+    }
   }
-  return count;
+  const ready = readyOn();
+  return { days, frozen, readyOn: ready !== null && ready > todayKey ? ready : null };
 }
 
 /**
