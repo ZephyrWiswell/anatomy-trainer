@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { addStudioLight } from './shading.ts';
 import { SPREAD_GAP, SPREAD_SCALE, spreadOffset } from './explode.ts';
 import { displayName, HIDDEN_LABEL, hiddenNodes, pieceKey, QUIZZED_LABEL } from './labels.ts';
 import { PieceDrag, slideAmounts, spinAngles, type DragMode } from './pieceDrag.ts';
@@ -105,12 +106,7 @@ export class Locator {
   constructor(load: (model: string) => Promise<THREE.Object3D>) {
     this.load = load;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f72, 1.8));
-    // The key light rides with the camera so the side facing the student is always lit.
-    const key = new THREE.DirectionalLight(0xffffff, 1.2);
-    key.position.set(1, 1.5, 2);
-    this.camera.add(key);
-    this.scene.add(this.camera);
+    addStudioLight(this.renderer, this.scene, this.camera);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.enablePan = false;

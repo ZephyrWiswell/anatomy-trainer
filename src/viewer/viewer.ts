@@ -6,6 +6,7 @@ import { targetNodes, type Target } from '../content/types.ts';
 import { Locator, type LayerId } from './locator.ts';
 import { colorFor } from './colors.ts';
 import { createBoneMaterial, setGlow, setLook, type BoneMesh } from './material.ts';
+import { addStudioLight, DepthShading, highQualityShading } from './shading.ts';
 import { bestViewDirection, flatAxis, indexNodes, meshesBox, nodeName, ownMeshes, splitNestedMeshes, surfaceDirection, VIEW_FRONT } from './nodes.ts';
 
 const FLY_MS = 800;
@@ -58,17 +59,15 @@ export class Viewer {
   private flight: Flight | null = null;
   private observer: ResizeObserver | null = null;
   private raf = 0;
+  private depth: DepthShading | null = null;
+  private useDepth = false;
   private locator: Locator | null = null;
   private layers: LayerId[] | null = null;
   private spread = 0;
 
   constructor() {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f72, 1.6));
-    const key = new THREE.DirectionalLight(0xffffff, 1.4);
-    key.position.set(1, 1.5, 2);
-    this.camera.add(key);
-    this.scene.add(this.camera);
+    addStudioLight(this.renderer, this.scene, this.camera);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.enablePan = false;
@@ -92,6 +91,9 @@ export class Viewer {
       if (this.current) this.locator.setModel(this.current.name, this.current.root);
     }
     container.append(this.renderer.domElement);
+    // Kept once made; the setting is read on every mount so switching it off takes effect right away.
+    this.useDepth = highQualityShading();
+    if (this.useDepth) this.depth ??= new DepthShading(this.renderer, this.scene, this.camera);
     this.observer = new ResizeObserver(() => this.resize(container));
     this.observer.observe(container);
     this.resize(container);
@@ -254,6 +256,7 @@ export class Viewer {
   }
 
   private setZoomLimits(distance: number): void {
+    this.depth?.setScale(distance * Math.sin(THREE.MathUtils.degToRad(this.camera.fov / 2)));
     this.controls.minDistance = distance * 0.25;
     this.controls.maxDistance = distance * 4;
   }
@@ -346,7 +349,8 @@ export class Viewer {
     } else {
       this.controls.update();
     }
-    this.renderer.render(this.scene, this.camera);
+    if (this.useDepth && this.depth) this.depth.render();
+    else this.renderer.render(this.scene, this.camera);
   }
 
   private resize(container: HTMLElement): void {
@@ -354,6 +358,7 @@ export class Viewer {
     const height = container.clientHeight;
     if (!width || !height) return;
     this.renderer.setSize(width, height, false);
+    this.depth?.setSize(width, height, this.renderer.getPixelRatio());
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
   }

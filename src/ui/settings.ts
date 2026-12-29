@@ -1,5 +1,6 @@
 import { exportBackup, importBackup } from '../storage/backup.ts';
 import { friendlyError } from '../sync/sync.ts';
+import { highQualityShading, setHighQualityShading } from '../viewer/shading.ts';
 import type { App, Cleanup } from './app.ts';
 import { dayKey, downloadText, h } from './dom.ts';
 
@@ -145,6 +146,15 @@ export function renderSettings(app: App): Cleanup {
       void save({ newPerDay: n });
     };
 
+    const shading = h('input', { type: 'checkbox', checked: highQualityShading() });
+    shading.onchange = () => {
+      try {
+        setHighQualityShading(shading.checked);
+      } catch {
+        showNotice("Couldn't save that setting.");
+      }
+    };
+
     const backupStatus = h('span', { className: 'muted' });
     const exportBtn = h('button', {
       textContent: 'Export backup',
@@ -171,6 +181,8 @@ export function renderSettings(app: App): Cleanup {
       h('h2', { textContent: 'Studying' }),
       h('div', { className: 'row' }, h('label', {}, lenient, ' Lenient spelling'), h('label', {}, strict, ' Strict spelling')),
       h('p', {}, h('label', {}, 'New items per day ', newPerDay)),
+      h('p', {}, h('label', {}, shading, ' High-quality shading')),
+      h('p', { className: 'muted small', textContent: 'Soft shadows in grooves and hollows. Turn this off on this device if the 3D view feels slow.' }),
       h('h2', { textContent: 'Sync across devices' }),
       syncBox,
       h('h2', { textContent: 'Backup' }),

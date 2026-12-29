@@ -12,6 +12,7 @@ export function renderAbout(app: App): Cleanup {
       h('p', { textContent: 'BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan' }),
       h('p', { textContent: 'Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0' }),
       h('p', { textContent: 'Prepared for the web by the 3d-anatomy project (github.com/nqwrc/3d-anatomy), distributed under CC BY-NC-SA 4.0.' }),
+      h('p', { textContent: 'Changes made for this app: the skeleton\'s bones were joined into single surfaces and smoothed.' }),
       h('h2', { textContent: 'Full notice' }),
       h('pre', { className: 'card notice', textContent: notice }),
     ),
