@@ -4,14 +4,15 @@ import { findRound, judgeFind } from '../quiz/find.ts';
 import { buildNameIndex, displayName, pieceKey } from '../viewer/labels.ts';
 import type { App, Cleanup } from './app.ts';
 import { dayKey, h } from './dom.ts';
+import { challengeButton, recordResult } from './challenges.ts';
 import { keepClear, setupCanvas, spreadControl } from './explore.ts';
 
 const UNIT_KEY = 'anatomy-trainer.find-unit';
 const ROUND = 10;
 const NEXT_MS = 1100;
 
-/** Shows a unit's structures and asks for them by name, one at a time; the student clicks each one. */
-export function renderFind(app: App, unitIds: string[]): Cleanup {
+/** Shows a unit's structures and asks for them by name, one at a time; the student clicks each one. A challenge fixes which ones. */
+export function renderFind(app: App, unitIds: string[], challenge?: { id: string; itemIds: string[] }): Cleanup {
   if (!app.viewer) {
     queueMicrotask(() => app.go({ name: 'home' }));
     return () => {};
@@ -22,7 +23,7 @@ export function renderFind(app: App, unitIds: string[]): Cleanup {
   let run = 0; // a newer round (another unit picked) cancels one still loading
   let pending: ReturnType<typeof setTimeout> | undefined;
   let unit: Unit = app.units.find((u) => unitIds.includes(u.id)) ?? app.units[0];
-  try {
+  if (!challenge) try {
     unit = app.units.find((u) => u.id === localStorage.getItem(UNIT_KEY) && unitIds.includes(u.id)) ?? unit;
   } catch {
     // storage blocked: start with the first chosen unit
@@ -35,6 +36,7 @@ export function renderFind(app: App, unitIds: string[]): Cleanup {
 
   const picker = h('select', { ariaLabel: 'Unit' }, ...app.units.map((u) => h('option', { value: u.id, textContent: u.title })));
   picker.value = unit.id;
+  picker.disabled = challenge !== undefined;
   const counter = h('span', { className: 'muted' });
   const view = h('div', { className: 'explore-view' });
   const ask = h('div', { className: 'find-ask' });
@@ -94,7 +96,7 @@ export function renderFind(app: App, unitIds: string[]): Cleanup {
     // A faint skeleton shows where in the body this is; the round works without it.
     void explorer.setLayer('skeletal', unit.model === 'skeletal' ? 'off' : 'faint').catch(() => {});
     explorer.frame(undefined, 'front', true);
-    round = findRound(items, ROUND);
+    round = challenge ? challenge.itemIds.flatMap((id) => items.find((i) => i.id === id) ?? []) : findRound(items, ROUND);
     at = 0;
     missed = [];
     question();
@@ -179,18 +181,30 @@ export function renderFind(app: App, unitIds: string[]): Cleanup {
     explorer.mark([]);
     explorer.frame();
     counter.textContent = '';
-    ask.replaceChildren(h('strong', { textContent: `${round.length - missed.length} of ${round.length} on the first try` }));
+    const right = round.length - missed.length;
+    ask.replaceChildren(h('strong', { textContent: `${right} of ${round.length} on the first try` }));
     say('', missed.length > 0 ? `To review: ${missed.map((i) => i.answer).join(', ')}` : 'All correct.');
     const again = h('button', { type: 'button', className: 'primary', textContent: 'Another round', onclick: () => {
       done.remove();
       void start();
     } });
-    const done = h('div', { className: 'row' }, again, h('button', { type: 'button', textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) }));
+    const home = h('button', { type: 'button', textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) });
+    let first = again;
+    const done = h('div', { className: 'row' });
+    if (challenge && round.length > 0) {
+      recordResult(challenge.id, right, challenge.itemIds.length);
+      first = h('button', { type: 'button', className: 'primary', textContent: 'See the scores', onclick: () => app.go({ name: 'challenge', id: challenge.id }) });
+      done.append(first, home);
+    } else {
+      done.append(again);
+      if (round.length > 0) done.append(challengeButton(app, { kind: 'find', itemIds: round.map((i) => i.id), mode: 'lenient', seconds: 0, right }));
+      done.append(home);
+    }
     buttons.hidden = true;
     panel.querySelector('.find-done')?.remove();
     done.classList.add('find-done');
     feedback.after(done);
-    again.focus();
+    first.focus();
   }
 
   picker.onchange = () => {

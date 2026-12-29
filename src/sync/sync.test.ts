@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newCard } from '../srs/scheduler.ts';
 import { memoryStore } from '../storage/store.ts';
+import { demoChallenges } from './demo.ts';
 import type { RemoteDoc } from './merge.ts';
 import { SyncManager, type AuthUser, type Backend } from './sync.ts';
 
@@ -11,6 +12,7 @@ function fakeBackend(start: RemoteDoc | null = null) {
   let authCb: ((u: AuthUser | null) => void) | null = null;
   const calls = { reads: 0, writes: 0, failNext: false, refuseDelete: false };
   const backend: Backend = {
+    challenges: demoChallenges(),
     async read() {
       calls.reads += 1;
       await new Promise((r) => setTimeout(r, 5));

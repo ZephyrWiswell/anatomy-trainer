@@ -176,6 +176,9 @@ export function renderHome(app: App): Cleanup {
       mode('Find it', 'Get a name, click the part', () => app.go({ name: 'find', unitIds }), true),
       mode('Timed practical', 'A mock lab exam with a score', () => app.go({ name: 'practical-setup' }))));
 
+    page.append(h('button', { id: 'challenges', className: 'daily challenges', onclick: () => app.go({ name: 'challenges' }) },
+      h('strong', { textContent: 'Challenges' }), h('span', { textContent: 'Play the same questions as your friends and compare scores' })));
+
     page.append(
       h('div', { className: 'stats-row' },
         progressRing(unitStats(app.units.flatMap((u) => u.items), progress)),

@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Paste this whole file into Firebase console → Firestore Database → Rules, then press Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Synced progress and the list of someone's challenges: only that person.
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // A challenge can be opened by anyone who has its link (its long random id), but challenges can't be listed.
+    match /challenges/{id} {
+      function validChallenge(c) {
+        return c.keys().hasOnly(['owner', 'kind', 'itemIds', 'mode', 'seconds', 'created'])
+          && c.owner == request.auth.uid
+          && c.kind in ['daily', 'find', 'practical']
+          && c.itemIds is list && c.itemIds.size() >= 1 && c.itemIds.size() <= 50
+          && c.itemIds.join('').size() <= 5000
+          && c.mode in ['lenient', 'strict']
+          && c.seconds is int && c.seconds >= 0 && c.seconds <= 600
+          && c.created == request.time;
+      }
+
+      allow get: if true;
+      allow create: if request.auth != null && id.matches('^[A-Za-z0-9]{20}$') && validChallenge(request.resource.data);
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+
+      // One score per person. It can be removed but not changed.
+      match /scores/{uid} {
+        function challengePath() {
+          return /databases/$(database)/documents/challenges/$(id);
+        }
+        function validScore(s) {
+          return s.keys().hasOnly(['name', 'right', 'total', 'at'])
+            && s.name is string && s.name.size() >= 1 && s.name.size() <= 20
+            && s.right is int && s.total is int && s.right >= 0 && s.right <= s.total
+            && s.total == getAfter(challengePath()).data.itemIds.size()
+            && s.at == request.time;
+        }
+
+        allow get: if exists(challengePath());
+        allow list: if exists(challengePath()) && request.query.limit <= 100;
+        // getAfter/existsAfter: a new challenge is saved together with its maker's score.
+        allow create: if request.auth != null && request.auth.uid == uid
+          && existsAfter(challengePath()) && validScore(request.resource.data);
+        allow delete: if request.auth != null
+          && (request.auth.uid == uid || get(challengePath()).data.owner == request.auth.uid);
+      }
+    }
+  }
+}

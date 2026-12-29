@@ -2,6 +2,7 @@ import './practical.css';
 import { practicalGroups } from '../quiz/activity.ts';
 import { score, type StationResult } from '../quiz/practical.ts';
 import type { App, Cleanup, StudyOptions } from './app.ts';
+import { challengeButton, recordResult } from './challenges.ts';
 import { backHome, h } from './dom.ts';
 
 const CHOICES_KEY = 'anatomy-trainer.practical';
@@ -160,6 +161,13 @@ export function renderPracticalResults(app: App, results: StationResult[], optio
   if (missed.length > 0) {
     const practice = () => app.go({ name: 'study', kind: 'practice', unitIds: options.unitIds, mode: options.mode, itemIds: missed });
     buttons.unshift(h('button', { type: 'button', textContent: 'Practice the ones you missed', onclick: practice }));
+  }
+  const { challengeId } = options;
+  if (challengeId) {
+    recordResult(challengeId, right, options.itemIds?.length ?? total);
+    buttons.unshift(h('button', { type: 'button', textContent: 'See the scores', onclick: () => app.go({ name: 'challenge', id: challengeId }) }));
+  } else {
+    buttons.splice(-1, 0, challengeButton(app, { kind: 'practical', itemIds: results.map((r) => r.itemId), mode: options.mode, seconds: options.seconds ?? 0, right }));
   }
   buttons[0].className = 'primary';
 
