@@ -1,0 +1,131 @@
+{
+  "id": "planes",
+  "title": "Body Basics · Planes & Reference Lines",
+  "order": -1,
+  "model": "regions",
+  "overlapping": true,
+  "items": [
+    {
+      "id": "median-plane",
+      "answer": "Median plane",
+      "aliases": [
+        "median",
+        "midsagittal plane",
+        "midsagittal",
+        "median sagittal plane",
+        "mid-sagittal plane"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Median plane"
+      }
+    },
+    {
+      "id": "parasagittal-plane",
+      "answer": "Parasagittal plane",
+      "aliases": [
+        "parasagittal",
+        "sagittal plane",
+        "sagittal",
+        "paramedian plane"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Parasagittal plane"
+      }
+    },
+    {
+      "id": "frontal-plane",
+      "answer": "Frontal plane",
+      "aliases": [
+        "frontal",
+        "coronal plane",
+        "coronal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Frontal plane"
+      }
+    },
+    {
+      "id": "transverse-plane",
+      "answer": "Transverse plane",
+      "aliases": [
+        "transverse",
+        "horizontal plane",
+        "horizontal",
+        "axial plane",
+        "axial",
+        "cross-sectional plane"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transverse plane"
+      }
+    },
+    {
+      "id": "oblique-plane",
+      "answer": "Oblique plane",
+      "aliases": [
+        "oblique"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Oblique plane"
+      }
+    },
+    {
+      "id": "midclavicular-line-r",
+      "answer": "Right midclavicular line",
+      "side": "right",
+      "aliases": [
+        "midclavicular",
+        "midclavicular plane"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Midclavicular line.r"
+      }
+    },
+    {
+      "id": "midclavicular-line-l",
+      "answer": "Left midclavicular line",
+      "side": "left",
+      "aliases": [
+        "midclavicular",
+        "midclavicular plane"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Midclavicular line.l"
+      }
+    },
+    {
+      "id": "subcostal-plane",
+      "answer": "Subcostal plane",
+      "aliases": [
+        "subcostal",
+        "subcostal line"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Subcostal plane"
+      }
+    },
+    {
+      "id": "transtubercular-plane",
+      "answer": "Transtubercular plane",
+      "aliases": [
+        "transtubercular",
+        "intertubercular plane",
+        "intertubercular",
+        "transtubercular line",
+        "intertubercular line"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Transtubercular plane"
+      }
+    }
+  ]
+}

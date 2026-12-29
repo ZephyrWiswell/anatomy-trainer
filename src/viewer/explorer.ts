@@ -18,6 +18,9 @@ export const SYSTEMS = [
   { id: 'lymph', label: 'Lymph', model: 'lymphatic' },
 ] as const;
 
+/** What a model is called on screen, including cavities and planes, which aren't a layer. */
+export const systemLabel = (model: string): string => SYSTEMS.find((s) => s.model === model)?.label ?? 'Body space or plane';
+
 export type LayerState = 'off' | 'faint' | 'solid';
 export type Mark = 'select' | 'good' | 'bad';
 export type ViewSide = 'front' | 'back' | 'left' | 'right';

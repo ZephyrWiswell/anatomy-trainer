@@ -15,6 +15,8 @@ const IRIS = 0x5f86b3;
 const RETINA = 0xd9776c;
 const CLEAR = 0xc9dbe6; // cornea, lens, vitreous body, chambers
 
+const REGION = 0x2f9e9a; // cavities, regions and planes: a teal no body system uses
+
 /** The display color for a piece of a model, from the model it belongs to and its name. */
 export function colorFor(model: string, name = ''): number {
   switch (model) {
@@ -37,6 +39,8 @@ export function colorFor(model: string, name = ''): number {
       return ORGAN;
     case 'lymphatic':
       return LYMPH;
+    case 'regions':
+      return REGION;
     case 'joints':
       return LIGAMENT;
     default:

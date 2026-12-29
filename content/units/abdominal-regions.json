@@ -1,0 +1,130 @@
+{
+  "id": "abdominal-regions",
+  "title": "Body Basics · Abdominal Regions",
+  "order": -3,
+  "model": "regions",
+  "items": [
+    {
+      "id": "hypochondriac-region-r",
+      "answer": "Right hypochondriac region",
+      "side": "right",
+      "aliases": [
+        "hypochondriac",
+        "hypochondrium"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hypochondriac region.r"
+      }
+    },
+    {
+      "id": "hypochondriac-region-l",
+      "answer": "Left hypochondriac region",
+      "side": "left",
+      "aliases": [
+        "hypochondriac",
+        "hypochondrium"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hypochondriac region.l"
+      }
+    },
+    {
+      "id": "epigastric-region",
+      "answer": "Epigastric region",
+      "aliases": [
+        "epigastric",
+        "epigastrium"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Epigastric region"
+      }
+    },
+    {
+      "id": "lumbar-region-r",
+      "answer": "Right lumbar region",
+      "side": "right",
+      "aliases": [
+        "lumbar",
+        "lateral region",
+        "lateral abdominal region",
+        "flank"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lumbar region.r"
+      }
+    },
+    {
+      "id": "lumbar-region-l",
+      "answer": "Left lumbar region",
+      "side": "left",
+      "aliases": [
+        "lumbar",
+        "lateral region",
+        "lateral abdominal region",
+        "flank"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Lumbar region.l"
+      }
+    },
+    {
+      "id": "umbilical-region",
+      "answer": "Umbilical region",
+      "aliases": [
+        "umbilical"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Umbilical region"
+      }
+    },
+    {
+      "id": "iliac-region-r",
+      "answer": "Right iliac region",
+      "side": "right",
+      "aliases": [
+        "iliac",
+        "inguinal region",
+        "inguinal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliac region.r"
+      }
+    },
+    {
+      "id": "iliac-region-l",
+      "answer": "Left iliac region",
+      "side": "left",
+      "aliases": [
+        "iliac",
+        "inguinal region",
+        "inguinal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Iliac region.l"
+      }
+    },
+    {
+      "id": "hypogastric-region",
+      "answer": "Hypogastric region",
+      "aliases": [
+        "hypogastric",
+        "hypogastrium",
+        "pubic region",
+        "pubic",
+        "suprapubic region"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Hypogastric region"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "abdominal-quadrants",
+  "title": "Body Basics · Abdominal Quadrants",
+  "order": -2,
+  "model": "regions",
+  "items": [
+    {
+      "id": "upper-quadrant-r",
+      "answer": "Right upper quadrant",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Upper quadrant.r"
+      }
+    },
+    {
+      "id": "upper-quadrant-l",
+      "answer": "Left upper quadrant",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Upper quadrant.l"
+      }
+    },
+    {
+      "id": "lower-quadrant-r",
+      "answer": "Right lower quadrant",
+      "side": "right",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lower quadrant.r"
+      }
+    },
+    {
+      "id": "lower-quadrant-l",
+      "answer": "Left lower quadrant",
+      "side": "left",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Lower quadrant.l"
+      }
+    }
+  ]
+}

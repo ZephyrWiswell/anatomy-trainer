@@ -22,9 +22,10 @@ export function renderFind(app: App, unitIds: string[], challenge?: { id: string
   let alive = true;
   let run = 0; // a newer round (another unit picked) cancels one still loading
   let pending: ReturnType<typeof setTimeout> | undefined;
-  let unit: Unit = app.units.find((u) => unitIds.includes(u.id)) ?? app.units[0];
+  const units = app.units.filter((u) => !u.overlapping);
+  let unit: Unit = units.find((u) => unitIds.includes(u.id)) ?? units[0];
   if (!challenge) try {
-    unit = app.units.find((u) => u.id === localStorage.getItem(UNIT_KEY) && unitIds.includes(u.id)) ?? unit;
+    unit = units.find((u) => u.id === localStorage.getItem(UNIT_KEY) && unitIds.includes(u.id)) ?? unit;
   } catch {
     // storage blocked: start with the first chosen unit
   }
@@ -34,7 +35,7 @@ export function renderFind(app: App, unitIds: string[], challenge?: { id: string
   let missed: Item[] = [];
   let open = false; // waiting for a click
 
-  const picker = h('select', { ariaLabel: 'Unit' }, ...app.units.map((u) => h('option', { value: u.id, textContent: u.title })));
+  const picker = h('select', { ariaLabel: 'Unit' }, ...units.map((u) => h('option', { value: u.id, textContent: u.title })));
   picker.value = unit.id;
   picker.disabled = challenge !== undefined;
   const counter = h('span', { className: 'muted' });

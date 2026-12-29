@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkAnswer, editDistance, normalize } from './match.ts';
+import { checkAnswer, editDistance, normalize, rivalNames } from './match.ts';
 
 const femur = { answer: 'Right femur', side: 'right' as const, aliases: ['thigh bone'] };
 const c3 = { answer: 'Vertebra C3', aliases: ['c3', 'third cervical vertebra'] };
@@ -79,5 +79,34 @@ describe('checkAnswer', () => {
   it('rejects empty input and a bare side word', () => {
     expect(checkAnswer('   ', c3, 'lenient')).toBe('wrong');
     expect(checkAnswer('right', femur, 'lenient')).toBe('wrong');
+  });
+});
+
+describe('rival names', () => {
+  const mesh = (id: string, answer: string, aliases: string[] = [], node = id, side?: 'left' | 'right') =>
+    ({ id, answer, aliases, side, target: { kind: 'mesh' as const, node } });
+  const all = [mesh('svc', 'Superior vena cava'), mesh('ivc', 'Inferior vena cava'), mesh('ivc2', 'Inferior caval vein', [], 'ivc'),
+    mesh('acl', 'Right anterior cruciate ligament', ['ACL'], 'acl.r', 'right'), mesh('pcl', 'Right posterior cruciate ligament', ['PCL'], 'pcl.r', 'right')];
+  const verdict = (input: string, id: string) => {
+    const item = all.find((i) => i.id === id)!;
+    return checkAnswer(input, item, 'lenient', rivalNames(item, all));
+  };
+  it("doesn't take another structure for a misspelling", () => {
+    expect(verdict('superior vena cava', 'ivc')).toBe('wrong');
+    expect(verdict('superior vena cav', 'ivc')).toBe('wrong');
+    expect(verdict('right posterior cruciate ligament', 'acl')).toBe('wrong');
+  });
+  it('still forgives real misspellings', () => {
+    expect(verdict('inferior vena cavva', 'ivc')).toBe('close');
+    expect(verdict('right anterior crusiate ligament', 'acl')).toBe('close');
+  });
+  it('tells apart two parts that share a short name', () => {
+    const bellies = [mesh('ant', 'Anterior belly of digastric', ['digastric']), mesh('post', 'Posterior belly of digastric', ['digastric'])];
+    const rivals = rivalNames(bellies[0], bellies);
+    expect(checkAnswer('posterior belly of digastric', bellies[0], 'lenient', rivals)).toBe('wrong');
+    expect(checkAnswer('digastric', bellies[0], 'lenient', rivals)).toBe('correct');
+  });
+  it('leaves out other entries for the same structure', () => {
+    expect([...rivalNames(all[1], all)]).not.toContain('inferior caval vein');
   });
 });

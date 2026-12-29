@@ -34,5 +34,7 @@ export interface Unit {
   title: string;
   order: number;
   model: string;
+  /** Its pieces lie inside or through each other, so they can't be told apart by clicking (Find it leaves it out). */
+  overlapping?: boolean;
   items: Item[];
 }

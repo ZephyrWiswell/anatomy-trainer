@@ -107,14 +107,14 @@ export function reviewsBetween(due: Map<string, number>, today: Date, from: numb
   return total;
 }
 
-/** Units grouped by their "Practical N" title prefix; other units form "Skeleton", listed first. */
+/** Units grouped by their "Practical N" or "Body Basics" title prefix; other units form "Skeleton", listed first. */
 export function practicalGroups(units: Unit[]): { name: string; items: Item[] }[] {
   const groups = new Map<string, Item[]>();
   for (const unit of units) {
-    const name = /^Practical \d+/.exec(unit.title)?.[0] ?? 'Skeleton';
+    const name = /^(Practical \d+|Body Basics)/.exec(unit.title)?.[0] ?? 'Skeleton';
     groups.set(name, [...(groups.get(name) ?? []), ...unit.items]);
   }
-  const rank = (name: string) => (name === 'Skeleton' ? 0 : Number(name.split(' ')[1]));
+  const rank = (name: string) => (name === 'Skeleton' ? 0 : name === 'Body Basics' ? 0.5 : Number(name.split(' ')[1]));
   return [...groups].sort(([a], [b]) => rank(a) - rank(b)).map(([name, items]) => ({ name, items }));
 }
 

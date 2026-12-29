@@ -4,7 +4,7 @@ import { targetNodes, type Item, type Target, type Unit } from '../content/types
 import { search, type SearchEntry } from '../quiz/search.ts';
 import { isMastered } from '../srs/scheduler.ts';
 import type { ItemProgress } from '../storage/store.ts';
-import { SYSTEMS, type Explorer, type ExplorerPiece, type LayerState, type ViewSide } from '../viewer/explorer.ts';
+import { SYSTEMS, systemLabel, type Explorer, type ExplorerPiece, type LayerState, type ViewSide } from '../viewer/explorer.ts';
 import { buildNameIndex, displayName, pieceKey } from '../viewer/labels.ts';
 import type { App, Cleanup } from './app.ts';
 import { h } from './dom.ts';
@@ -202,13 +202,12 @@ export function renderExplore(app: App): Cleanup {
     const markings = here.filter(({ item }) => item.target.kind === 'landmark');
     const main = spot ?? whole[0]?.item;
     const partName = displayName(names, model, node);
-    const system = SYSTEMS.find((s) => s.model === model)!;
     const keys = targetNodes(target).map((n) => pieceKey(model, n));
     const units = [...new Set(here.filter(({ item }) => (spot ? item === spot : item.target.kind === 'mesh')).map(({ unit }) => unit.title))];
 
     const rows: Node[] = [
       h('h2', { textContent: spot ? spot.answer : partName }),
-      h('p', { className: 'muted', textContent: spot ? `Marking on: ${partName}` : system.label }),
+      h('p', { className: 'muted', textContent: spot ? `Marking on: ${partName}` : systemLabel(model) }),
     ];
     if (main && main.aliases.length > 0) rows.push(h('p', { textContent: `Also accepted: ${main.aliases.join(', ')}` }));
     rows.push(h('p', { className: 'small', textContent: units.length > 0 ? `${units.join(' · ')}${main ? ` · ${standing(main)}` : ''}` : 'Not in your units' }));
@@ -249,8 +248,7 @@ export function renderExplore(app: App): Cleanup {
 
   /** Brings a looked-up structure into view, with the rest of the body faint around it. */
   async function open(found: Found, item: Item | null): Promise<void> {
-    const system = SYSTEMS.find((s) => s.model === found.model)!;
-    if (!(await load(system.label.toLowerCase(), () => explorer.ensure(found.model)))) return;
+    if (!(await load(systemLabel(found.model).toLowerCase(), () => explorer.ensure(found.model)))) return;
     if (!explorer.has(found.target, found.model)) {
       status.textContent = "That part isn't in the 3D model.";
       return;
@@ -289,8 +287,7 @@ export function renderExplore(app: App): Cleanup {
   const drawResults = () => {
     const matches = search(allEntries(), box.value);
     results.replaceChildren(...matches.map((m) => {
-      const system = SYSTEMS.find((s) => s.model === m.value.found.model)!;
-      const button = h('button', { type: 'button' }, h('span', { textContent: m.label }), h('span', { className: 'muted small', textContent: system.label }));
+      const button = h('button', { type: 'button' }, h('span', { textContent: m.label }), h('span', { className: 'muted small', textContent: systemLabel(m.value.found.model) }));
       button.onclick = () => {
         box.value = '';
         closeResults();

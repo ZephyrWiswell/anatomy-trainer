@@ -49,6 +49,7 @@ npm run dev   # opens http://localhost:5173
 | `npm run dev` | Start the app |
 | `npm test` | Run unit tests |
 | `npm run smooth` | Rebuild the smoothed skeleton from the original in `models-src/` |
+| `npm run regions` | Rebuild the body cavities, abdominal regions and planes from the parts that bound them |
 | `npm run check` | Validate course content against the 3D models |
 | `npm run build` | Type-check and build a static copy in `dist/` |
 
