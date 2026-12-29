@@ -1,3 +1,4 @@
+import { isDetailed } from '../content/levels.ts';
 import './explore.css';
 import { factsFor, type Facts } from '../content/facts.ts';
 import { targetNodes, type Item, type Target, type Unit } from '../content/types.ts';
@@ -205,12 +206,13 @@ export function renderExplore(app: App): Cleanup {
     const keys = targetNodes(target).map((n) => pieceKey(model, n));
     const units = [...new Set(here.filter(({ item }) => (spot ? item === spot : item.target.kind === 'mesh')).map(({ unit }) => unit.title))];
 
+    const extra = here.some(({ item, unit }) => item === main && isDetailed(unit.id, item));
     const rows: Node[] = [
       h('h2', { textContent: spot ? spot.answer : partName }),
       h('p', { className: 'muted', textContent: spot ? `Marking on: ${partName}` : systemLabel(model) }),
     ];
     if (main && main.aliases.length > 0) rows.push(h('p', { textContent: `Also accepted: ${main.aliases.join(', ')}` }));
-    rows.push(h('p', { className: 'small', textContent: units.length > 0 ? `${units.join(' · ')}${main ? ` · ${standing(main)}` : ''}` : 'Not in your units' }));
+    rows.push(h('p', { className: 'small', textContent: units.length > 0 ? `${units.join(' · ')}${main ? ` · ${standing(main)}` : ''}${extra ? ' · Detailed level' : ''}` : 'Not in your units' }));
     const facts = h('div');
     rows.push(facts);
     if (main) {

@@ -1,3 +1,4 @@
+import { unitsAt } from '../content/levels.ts';
 import { troubleItems, unitStats } from '../quiz/stats.ts';
 import type { App, Cleanup } from './app.ts';
 import { backHome, h } from './dom.ts';
@@ -10,10 +11,11 @@ export function renderProgress(app: App): Cleanup {
   app.root.append(page);
 
   void (async () => {
-    const progress = await app.store.allProgress();
+    const [progress, { level }] = await Promise.all([app.store.allProgress(), app.store.getSettings()]);
+    const units = unitsAt(app.units, level);
     const headers = ['Unit', 'Total', 'New', 'Learning', 'Mastered'];
     const body = h('tbody');
-    for (const unit of app.units) {
+    for (const unit of units) {
       const s = unitStats(unit.items, progress);
       body.append(h('tr', {},
         h('th', { scope: 'row', textContent: unit.title }),
@@ -25,7 +27,7 @@ export function renderProgress(app: App): Cleanup {
       body,
     );
 
-    const trouble = troubleItems(app.units.flatMap((u) => u.items), progress);
+    const trouble = troubleItems(units.flatMap((u) => u.items), progress);
     const troubleView = trouble.length
       ? h('table', {},
           h('thead', {}, h('tr', {},
@@ -46,7 +48,7 @@ export function renderProgress(app: App): Cleanup {
 
     page.append(
       h('div', { className: 'card' }, table),
-      h('p', { className: 'muted', textContent: 'Mastered means the review schedule expects you to remember it for at least 21 days.' }),
+      h('p', { className: 'muted', textContent: 'Mastered means the review schedule expects you to remember it for at least 21 days.' + (level === 'core' ? ' Only core structures are counted.' : '') }),
       h('h2', { textContent: 'Trouble items' }),
       h('div', { className: 'card' }, troubleView),
     );

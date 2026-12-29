@@ -1,3 +1,4 @@
+import { unitsAt } from '../content/levels.ts';
 import { targetNodes, type Item, type Side } from '../content/types.ts';
 import { answerDaily, pickDaily, todaysDaily } from '../quiz/daily.ts';
 import { describeHint, hintSteps, maskHint } from '../quiz/hint.ts';
@@ -705,11 +706,13 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     const now = new Date();
     const usedToday = settings.newToday.date === dayKey(now) ? settings.newToday.count : 0;
     const chosen = options.itemIds?.flatMap((id) => items.find((i) => i.id === id) ?? []);
+    // Structures asked for by id (a challenge, a practical's misses) are shown whatever the level.
+    const studied = unitsAt(units, settings.level).flatMap((u) => u.items);
     let queue: Item[];
     if (isDaily) {
       const today = dayKey(now);
       const everything = app.units.flatMap((u) => u.items);
-      const daily = todaysDaily(settings.daily, today, new Set(everything.map((i) => i.id))) ?? pickDaily(items, progress, today, now);
+      const daily = todaysDaily(settings.daily, today, new Set(everything.map((i) => i.id))) ?? pickDaily(studied, progress, today, now);
       settings = { ...settings, daily };
       // The set stays the same for the day, even if other units are chosen meanwhile.
       for (const u of app.units) for (const i of u.items) modelOf.set(i.id, u.model);
@@ -722,11 +725,11 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
       }
       if (!alive) return;
     } else if (challengeId) queue = chosen ?? [];
-    else if (practical) queue = pickStations(chosen ?? items, options.stations ?? DEFAULT_STATIONS);
-    else if (missed) queue = troubleItems(items, progress, MISSED_SESSION_SIZE);
+    else if (practical) queue = pickStations(chosen ?? studied, options.stations ?? DEFAULT_STATIONS);
+    else if (missed) queue = troubleItems(studied, progress, MISSED_SESSION_SIZE);
     else if (chosen) queue = chosen;
-    else if (practice) queue = practiceQueue(items, progress);
-    else queue = buildQueue(items, progress, now, settings.newPerDay - usedToday);
+    else if (practice) queue = practiceQueue(studied, progress);
+    else queue = buildQueue(studied, progress, now, settings.newPerDay - usedToday);
     session = new Session(queue);
     if (session.remaining() === 0) {
       if (isDaily && settings.daily?.itemIds.length) complete();

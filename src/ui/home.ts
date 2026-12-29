@@ -1,6 +1,8 @@
+import { unitsAt } from '../content/levels.ts';
 import { upcomingReviews, backfillActivity, greeting, practicalGroups, type DayActivity } from '../quiz/activity.ts';
 import { DAILY_SIZE, todaysDaily } from '../quiz/daily.ts';
 import { MISSED_SESSION_SIZE, troubleItems, unitStats } from '../quiz/stats.ts';
+import type { Unit } from '../content/types.ts';
 import { isDue } from '../srs/scheduler.ts';
 import { backupOverdue } from '../storage/backup.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
@@ -9,7 +11,7 @@ import { dayKey, h } from './dom.ts';
 import { examCard } from './exams.ts';
 import './explore.css';
 import { downloadBackup } from './settings.ts';
-import { practicalBars, practiceCalendar, progressRing } from './widgets.ts';
+import { choice, practicalBars, practiceCalendar, progressRing } from './widgets.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 let lastHomeSync = 0;
@@ -95,7 +97,8 @@ export function renderHome(app: App): Cleanup {
     const known = new Set(app.units.map((u) => u.id));
     const selected = new Set((settings.unitSelection ?? app.units.map((u) => u.id)).filter((id) => known.has(id)));
 
-    const chosenItems = app.units.filter((u) => selected.has(u.id)).flatMap((u) => u.items);
+    const units = unitsAt(app.units, settings.level);
+    const chosenItems = units.filter((u) => selected.has(u.id)).flatMap((u) => u.items);
     const due = dueCount(chosenItems, progress, now);
     const usedToday = settings.newToday.date === dayKey(now) ? settings.newToday.count : 0;
     const fresh = Math.min(chosenItems.filter((i) => !progress.has(i.id)).length, Math.max(0, settings.newPerDay - usedToday));
@@ -153,9 +156,18 @@ export function renderHome(app: App): Cleanup {
       h('div', { className: 'muted', textContent: summary }),
       start,
       reviewMissed ? h('div', {}, reviewMissed) : '',
+      choice('How much to study', 'level', [{ value: 'core', label: 'Core' }, { value: 'detailed', label: 'Core + detailed' }], settings.level, (level) => void (async () => {
+        try {
+          await app.store.putSettings({ ...(await app.store.getSettings()), level });
+        } catch {
+          showNotice("Couldn't save that choice.");
+        }
+        await draw();
+      })()),
+      settings.level === 'core' ? h('div', { className: 'muted small', textContent: 'Detailed structures are paused. Their progress is kept.' }) : '',
       h('div', {}, chooserToggle),
     ));
-    if (chooserOpen) page.append(unitChooser(selected, progress, now));
+    if (chooserOpen) page.append(unitChooser(units, selected, progress, now));
 
     const unitIds = [...selected];
     const mode = (title: string, detail: string, open: () => void, needsUnits = false) =>
@@ -183,10 +195,10 @@ export function renderHome(app: App): Cleanup {
 
     page.append(
       h('div', { className: 'stats-row' },
-        progressRing(unitStats(app.units.flatMap((u) => u.items), progress)),
+        progressRing(unitStats(units.flatMap((u) => u.items), progress)),
         practiceCalendar(activity, upcomingReviews(chosenItems, progress, now), now)),
-      practicalBars(practicalGroups(app.units), progress),
-      examCard(practicalGroups(app.units), progress, settings, now, (examDates) => void (async () => {
+      practicalBars(practicalGroups(units), progress),
+      examCard(practicalGroups(units), progress, settings, now, (examDates) => void (async () => {
         try {
           await app.store.putSettings({ ...(await app.store.getSettings()), examDates });
           void draw();
@@ -229,7 +241,7 @@ export function renderHome(app: App): Cleanup {
     redraw = setTimeout(() => void draw(), 500);
   });
 
-  function unitChooser(selected: Set<string>, progress: Map<string, ItemProgress>, now: Date): HTMLElement {
+  function unitChooser(units: Unit[], selected: Set<string>, progress: Map<string, ItemProgress>, now: Date): HTMLElement {
     const persist = async () => {
       try {
         const everything = selected.size === app.units.length;
@@ -246,7 +258,7 @@ export function renderHome(app: App): Cleanup {
       void persist();
     };
     const list = h('div', { className: 'unit-list chooser' }, h('label', {}, all, h('span', { className: 'title', textContent: 'Everything' })));
-    for (const unit of app.units) {
+    for (const unit of units) {
       const stats = unitStats(unit.items, progress);
       const box = h('input', { type: 'checkbox', id: `unit-${unit.id}`, checked: selected.has(unit.id) });
       box.onchange = () => {

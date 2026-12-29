@@ -66,6 +66,7 @@ function sanitizeSettings(raw: unknown): Settings {
   if (!isObj(raw)) return s;
   if (isNum(raw.newPerDay) && raw.newPerDay >= 0) s.newPerDay = raw.newPerDay;
   if (raw.mode === 'lenient' || raw.mode === 'strict') s.mode = raw.mode;
+  if (raw.level === 'core' || raw.level === 'detailed') s.level = raw.level;
   if (typeof raw.lastExport === 'string' || raw.lastExport === null) s.lastExport = raw.lastExport;
   if (isObj(raw.newToday) && typeof raw.newToday.date === 'string' && isNum(raw.newToday.count)) {
     s.newToday = { date: raw.newToday.date, count: raw.newToday.count };

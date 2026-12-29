@@ -3,6 +3,7 @@ import { calendarWeeks, reviewsBetween, shadeLevel, streak, type DayActivity } f
 import { unitStats, type UnitStats } from '../quiz/stats.ts';
 import type { ItemProgress } from '../storage/store.ts';
 import { dayKey, h } from './dom.ts';
+import './widgets.css';
 
 const pct = (n: number, total: number) => (total === 0 ? 0 : Math.round((100 * n) / total));
 
@@ -95,4 +96,20 @@ export function practicalBars(groups: { name: string; items: Item[] }[], progres
       h('div', { className: 'pbar-track' }, fill)));
   }
   return list;
+}
+
+/** A labelled set of radio buttons. */
+export function choice<T extends string | number>(
+  legend: string,
+  name: string,
+  options: { value: T; label: string }[],
+  selected: T,
+  onChange: (value: T) => void,
+): HTMLElement {
+  const labels = options.map(({ value, label }) => {
+    const radio = h('input', { type: 'radio', id: `${name}-${value}`, name, value: String(value), checked: value === selected });
+    radio.onchange = () => onChange(value);
+    return h('label', {}, radio, label);
+  });
+  return h('fieldset', { className: 'choice' }, h('legend', { textContent: legend }), h('div', { className: 'choice-options' }, ...labels));
 }
