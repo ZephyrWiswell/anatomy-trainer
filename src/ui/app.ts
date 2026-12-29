@@ -33,6 +33,8 @@ export type Screen =
   | { name: 'explore' }
   /** Click the named structure. */
   | { name: 'find'; unitIds: string[]; challenge?: { id: string; itemIds: string[] } }
+  /** Put loose bones back in place. */
+  | { name: 'build' }
   | { name: 'practical-setup' }
   | { name: 'practical-results'; results: StationResult[]; options: StudyOptions }
   | { name: 'challenges' }

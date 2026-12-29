@@ -1,0 +1,19 @@
+/* Build the skeleton: loose bones in a tray, dragged onto the faint skeleton above. */
+.build-panel { width: min(640px, calc(100% - 24px)); }
+.build-tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.build-tray button {
+  display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 104px; padding: 8px 4px; font-size: 0.8rem; line-height: 1.2;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; overflow-wrap: anywhere;
+}
+.build-tray img { width: 64px; height: 64px; pointer-events: none; }
+.build-drag { position: fixed; z-index: 10; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; pointer-events: none; opacity: 0.9; }
+.build-tools { flex-wrap: wrap; gap: 6px; }
+.build-tools button { padding: 4px 10px; font-size: 0.85rem; }
+/* Bones can reach up behind the counter. */
+.explore:has(.build-panel) .explore-top > .muted { padding: 2px 8px; border-radius: 8px; background: color-mix(in srgb, var(--surface) 85%, transparent); }
+@media (max-width: 700px) {
+  .build-panel { bottom: 8px; padding: 8px; }
+  .build-tray { gap: 6px; }
+  .build-tray button { min-height: 122px; padding: 6px 2px; font-size: 0.72rem; }
+  .build-tray img { width: 52px; height: 52px; }
+}

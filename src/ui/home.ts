@@ -176,6 +176,8 @@ export function renderHome(app: App): Cleanup {
       mode('Find it', 'Get a name, click the part', () => app.go({ name: 'find', unitIds }), true),
       mode('Timed practical', 'A mock lab exam with a score', () => app.go({ name: 'practical-setup' }))));
 
+    page.append(h('button', { id: 'build', className: 'daily challenges', disabled: !app.viewer, onclick: () => app.go({ name: 'build' }) },
+      h('strong', { textContent: 'Build the skeleton' }), h('span', { textContent: 'A puzzle: put the loose bones back where they belong' })));
     page.append(h('button', { id: 'challenges', className: 'daily challenges', onclick: () => app.go({ name: 'challenges' }) },
       h('strong', { textContent: 'Challenges' }), h('span', { textContent: 'Play the same questions as your friends and compare scores' })));
 

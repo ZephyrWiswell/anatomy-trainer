@@ -3,6 +3,7 @@ import { loadUnits } from './content/load.ts';
 import { memoryStore, openStore, type Store } from './storage/store.ts';
 import { renderAbout } from './ui/about.ts';
 import type { App, Cleanup, Screen } from './ui/app.ts';
+import { renderBuild } from './ui/build.ts';
 import { renderChallenge, renderChallenges, renderNewChallenge } from './ui/challenges.ts';
 import { renderExplore } from './ui/explore.ts';
 import { renderFind } from './ui/find.ts';
@@ -28,7 +29,7 @@ const hashFor = (screen: Screen): string =>
   screen.name === 'challenge' ? challengeHash(screen.id) : LINKED.some((n) => n === screen.name) ? `#${screen.name}` : '';
 
 const TITLES: Partial<Record<Screen['name'], string>> = {
-  study: 'Study', explore: 'Explore', find: 'Find it', 'practical-setup': 'Timed practical', 'practical-results': 'Practical results', progress: 'Progress', settings: 'Settings', challenges: 'Challenges', 'challenge-new': 'Challenge a friend', challenge: 'Challenge', about: 'About & credits', privacy: 'Privacy policy', terms: 'Terms of use',
+  study: 'Study', explore: 'Explore', find: 'Find it', build: 'Build the skeleton', 'practical-setup': 'Timed practical', 'practical-results': 'Practical results', progress: 'Progress', settings: 'Settings', challenges: 'Challenges', 'challenge-new': 'Challenge a friend', challenge: 'Challenge', about: 'About & credits', privacy: 'Privacy policy', terms: 'Terms of use',
 };
 
 function initialScreen(): Screen {
@@ -95,6 +96,9 @@ async function start(): Promise<void> {
           break;
         case 'find':
           cleanup = renderFind(app, screen.unitIds, screen.challenge);
+          break;
+        case 'build':
+          cleanup = renderBuild(app);
           break;
         case 'practical-setup':
           cleanup = renderPracticalSetup(app);
