@@ -1,4 +1,5 @@
 import './explore.css';
+import { factsFor, type Facts } from '../content/facts.ts';
 import { targetNodes, type Item, type Target, type Unit } from '../content/types.ts';
 import { search, type SearchEntry } from '../quiz/search.ts';
 import { isMastered } from '../srs/scheduler.ts';
@@ -30,6 +31,15 @@ function savedLayers(): Map<string, LayerState> {
     // storage blocked or unreadable: start from the default
   }
   return states;
+}
+
+/** A muscle's origin, insertion, nerve and action, or a note on what a band or tendon does. */
+function factList(facts: Facts): HTMLElement {
+  if ('note' in facts) return h('p', { textContent: facts.note });
+  const rows: [string, string][] = [['Origin', facts.origin], ['Insertion', facts.insertion], ['Nerve', facts.nerve], ['Action', facts.action]];
+  return h('div', {},
+    h('dl', { className: 'facts' }, ...rows.flatMap(([name, text]) => [h('dt', { textContent: name }), h('dd', { textContent: text })])),
+    h('p', { className: 'muted small', textContent: 'Textbooks differ on some details. Go with your course if it says something else.' }));
 }
 
 /** Labels for the 3D view and keys to turn it. Returns nothing to clean up: the listener goes with the next assignment. */
@@ -202,6 +212,13 @@ export function renderExplore(app: App): Cleanup {
     ];
     if (main && main.aliases.length > 0) rows.push(h('p', { textContent: `Also accepted: ${main.aliases.join(', ')}` }));
     rows.push(h('p', { className: 'small', textContent: units.length > 0 ? `${units.join(' · ')}${main ? ` · ${standing(main)}` : ''}` : 'Not in your units' }));
+    const facts = h('div');
+    rows.push(facts);
+    if (main && model === 'muscular') {
+      factsFor(main).then((found) => {
+        if (found) facts.replaceChildren(factList(found)); // a card replaced meanwhile just isn't on the page
+      }).catch(() => facts.replaceChildren(h('p', { className: 'muted small', textContent: "Couldn't load this muscle's details." })));
+    }
     const only = h('button', { type: 'button', textContent: 'Show only this' });
     only.onclick = () => {
       alone = true;
