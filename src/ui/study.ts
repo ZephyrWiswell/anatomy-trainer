@@ -5,6 +5,7 @@ import { describeHint, hintSteps, maskHint } from '../quiz/hint.ts';
 import { checkAnswer, rivalNames, type Verdict } from '../quiz/match.ts';
 import { clock, pickStations, type StationResult } from '../quiz/practical.ts';
 import { buildQueue, practiceQueue, Session } from '../quiz/session.ts';
+import { SideSwipe } from '../quiz/swipe.ts';
 import { hasSideWord, splitSide, withSide, type SideSlot } from '../quiz/side.ts';
 import { MISSED_SESSION_SIZE, troubleItems } from '../quiz/stats.ts';
 import { gradeFor, newCard, review } from '../srs/scheduler.ts';
@@ -12,6 +13,7 @@ import type { ItemProgress, Settings } from '../storage/store.ts';
 import type { App, Cleanup, StudyOptions } from './app.ts';
 import { challengeButton, recordResult } from './challenges.ts';
 import { dayKey, h } from './dom.ts';
+import { playDing, playKey } from './sound.ts';
 import { LAYERS, type LayerId } from '../viewer/locator.ts';
 import { buildNameIndex } from '../viewer/labels.ts';
 import { prefersLessMotion, saveSpin, spinOn } from '../viewer/motion.ts';
@@ -24,12 +26,14 @@ const CLOSE_PAUSE_MS = 2200;
 const RETYPE_PAUSE_MS = 500;
 const TYPE_MS_PER_CHAR = 28;
 const DEFAULT_STATIONS = 25;
+const RANDOM_SIZE = 20;
 const LOW_TIME_S = 10; // the station clock turns to its warning color
 const CLOCK_TICK_MS = 200;
 const COMPACT_HEIGHT_PX = 520; // below this visible height (e.g. phone keyboard open), hide the locator
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'retype' | 'done';
 
+const FULL_KEY = 'anatomy-trainer.study-full';
 const SPLIT_KEY = 'anatomy-trainer.study-split';
 const SPLIT_DEFAULT = 0.5;
 const SPLIT_MIN = 0.2;
@@ -80,6 +84,31 @@ function setupSpread(bar: HTMLElement, viewer: Viewer): HTMLInputElement {
   bar.append(h('label', { className: 'spread' }, h('span', { textContent: 'Together' }), slider, h('span', { textContent: 'Spread' })));
   viewer.setSpread(start);
   return slider;
+}
+
+/** A button on each view that makes it fill the screen, with the other in a corner. The choice is remembered. */
+function setupFull(stage: HTMLElement, bone: HTMLElement, body: HTMLElement, done: () => void): void {
+  const views = [['bone', bone, 'bone view'], ['body', body, 'whole body']] as const;
+  const buttons = views.map(([id, box]) => {
+    const button = h('button', { className: 'full-btn', type: 'button' });
+    button.onclick = () => {
+      show(stage.dataset.full === id ? '' : id);
+      localStorage.setItem(FULL_KEY, stage.dataset.full ?? '');
+      done();
+    };
+    box.append(button);
+    return button;
+  });
+  const show = (full: string) => {
+    if (full) stage.dataset.full = full;
+    else delete stage.dataset.full;
+    for (const [i, [id, , name]] of views.entries()) {
+      buttons[i].textContent = full === id ? 'Split view' : 'Full screen';
+      buttons[i].ariaLabel = `${buttons[i].textContent}: ${name}`;
+    }
+  };
+  const saved = localStorage.getItem(FULL_KEY);
+  show(saved === 'bone' || saved === 'body' ? saved : '');
 }
 
 function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
@@ -162,7 +191,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   stationClock.setAttribute('aria-label', 'Time left');
   const warning = h('div', { className: 'banner error', role: 'alert', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
-  const locatorBox = h('div', { className: 'locator', title: 'Where this is in the body' });
+  const locatorBox = h('div', { className: 'locator' });
   const pieceName = h('span', { className: 'piece-name' });
   const modeBtn = h('button', { className: 'piece-mode', type: 'button', textContent: 'Move', title: 'Drag the piece to move it, or switch to Spin to turn it (spread the body first)' });
   const pieceLabel = h('div', { className: 'piece-label', hidden: true }, pieceName, modeBtn);
@@ -201,6 +230,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   layerBar.setAttribute('aria-label', 'Body systems to show');
   const stage = h('div', { className: 'stage' }, bonePane, divider, h('div', { className: 'body-pane' }, layerBar, locatorBox));
   setupSplit(stage, divider);
+  setupFull(stage, viewerBox, locatorBox, () => input.focus());
 
   const spinBtn = h('button', { type: 'button' });
   const setSpin = (on: boolean) => {
@@ -221,6 +251,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   const heading = {
     review: spelling,
     missed: `Missed most · ${spelling}`,
+    random: `Random mix · ${spelling}`,
     daily: `Daily 10 · ${spelling}`,
     practice: 'Practice with names',
     practical: options.title ?? 'Timed practical',
@@ -417,6 +448,18 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   pickLeft.onclick = () => pick('left');
   pickRight.onclick = () => pick('right');
 
+  // Swiping sideways on a trackpad over either view picks too. Macs report it the way the page would
+  // move, opposite to the fingers. shortcut: reversed if "natural scrolling" is off; browsers don't tell.
+  const swipe = new SideSwipe();
+  const fingers = navigator.platform.startsWith('Mac') ? -1 : 1;
+  stage.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // up and down still zooms
+    e.preventDefault(); // also keeps the browser from going back a page
+    e.stopPropagation();
+    const side = swipe.add(e.deltaX * fingers, e.timeStamp, phase === 'answer' && slot.side !== null);
+    if (side) pick(side);
+  }, { capture: true, passive: false });
+
   function finish(message = `Session complete: ${answered} answers.`, extra: HTMLButtonElement[] = []): void {
     phase = 'done';
     counter.textContent = '';
@@ -444,6 +487,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
       recordResult(challengeId, [...firstTries.values()].filter(Boolean).length, options.itemIds?.length ?? firstTries.size);
       app.go({ name: 'challenge', id: challengeId });
     }
+    else if (kind === 'random') finish(undefined, [h('button', { textContent: 'Another random mix', onclick: () => app.go({ name: 'study', ...options }) })]);
     else finish();
   }
 
@@ -629,6 +673,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
         spoken.textContent = dontKnow ? say : `Not quite. ${say}`; // the visible message relies on seeing the name
         return;
       }
+      playDing();
       if (verdict === 'correct') setFeedback('correct', '✓ Correct');
       else setFeedback('close', `≈ Close. It's spelled "${item.answer}".`);
       pending = setTimeout(() => next(false), verdict === 'correct' ? CORRECT_PAUSE_MS : CLOSE_PAUSE_MS);
@@ -637,6 +682,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
 
     if (phase === 'retype') {
       if (checkAnswer(withSide(input.value, slot.side, item.answer), item, 'strict') === 'correct') {
+        playDing();
         setFeedback('correct', '✓ Got it');
         phase = 'feedback';
         requeueOnAdvance = !practice;
@@ -666,7 +712,10 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
       if (!heldInPractical(e)) void submit();
     }
   });
-  input.addEventListener('input', renderLine);
+  input.addEventListener('input', () => {
+    playKey();
+    renderLine();
+  });
   input.addEventListener('focus', renderLine);
   input.addEventListener('blur', renderLine);
   entry.addEventListener('click', () => input.focus());
@@ -727,6 +776,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     } else if (challengeId) queue = chosen ?? [];
     else if (practical) queue = pickStations(chosen ?? studied, options.stations ?? DEFAULT_STATIONS);
     else if (missed) queue = troubleItems(studied, progress, MISSED_SESSION_SIZE);
+    else if (kind === 'random') queue = pickStations(studied, RANDOM_SIZE);
     else if (chosen) queue = chosen;
     else if (practice) queue = practiceQueue(studied, progress);
     else queue = buildQueue(studied, progress, now, settings.newPerDay - usedToday);
