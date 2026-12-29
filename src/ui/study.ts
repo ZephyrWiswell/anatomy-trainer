@@ -1,7 +1,7 @@
 import { targetNodes, type Item, type Side } from '../content/types.ts';
 import { answerDaily, pickDaily, todaysDaily } from '../quiz/daily.ts';
 import { describeHint, hintSteps, maskHint } from '../quiz/hint.ts';
-import { checkAnswer, type Verdict } from '../quiz/match.ts';
+import { checkAnswer, rivalNames, type Verdict } from '../quiz/match.ts';
 import { clock, pickStations, type StationResult } from '../quiz/practical.ts';
 import { buildQueue, practiceQueue, Session } from '../quiz/session.ts';
 import { hasSideWord, splitSide, withSide, type SideSlot } from '../quiz/side.ts';
@@ -154,6 +154,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
   const modelOf = new Map<string, string>();
   for (const u of units) for (const i of u.items) modelOf.set(i.id, u.model);
   const items = units.flatMap((u) => u.items);
+  const everyItem = app.units.flatMap((u) => u.items);
 
   const counter = h('span', { className: 'muted' });
   const stationClock = h('span', { className: 'station-clock', role: 'timer', hidden: true });
@@ -573,7 +574,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
     phase = 'loading';
     stopClock();
     const typed = input.value.trim() ? withSide(input.value, picked, item.answer) : '';
-    const verdict: Verdict = typed ? checkAnswer(typed, item, mode) : 'wrong';
+    const verdict: Verdict = typed ? checkAnswer(typed, item, mode, rivalNames(item, everyItem)) : 'wrong';
     results.push({ itemId: item.id, answer: item.answer, typed, verdict });
     void logActivity(verdict === 'correct');
     next(false);
@@ -603,7 +604,7 @@ export function renderStudy(app: App, options: StudyOptions): Cleanup {
         return;
       }
       if (practical) return gradeStation();
-      const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode);
+      const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode, rivalNames(item, everyItem));
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
       describeViews(item.answer);
       viewer.body?.setRevealed(item.answer); // the answer is on screen now, so names can't give it away

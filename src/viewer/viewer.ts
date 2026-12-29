@@ -12,6 +12,12 @@ import { createBoneMaterial, MIN_GLOW_FRACTION, setGlow, setLook, type BoneMesh 
 import { addStudioLight, DepthShading, highQualityShading } from './shading.ts';
 import { bestViewDirection, flatAxis, indexNodes, meshesBox, nodeName, ownMeshes, splitNestedMeshes, surfaceDirection, VIEW_FRONT } from './nodes.ts';
 
+// Cavities, regions and planes mean nothing on their own, so they're shown in a see-through skeleton.
+const REGIONS = 'regions';
+const REGION_VIEW = new THREE.Vector3(0.45, 0.15, 1).normalize();
+const PLANE_VIEW = new THREE.Vector3(0.75, 0.4, 1).normalize(); // from a corner, so every plane shows its slant
+const REGION_MIN_RADIUS = 0.28; // meters: enough of the body around it to see where it is
+
 const FLY_MS = 800;
 const FRONT = VIEW_FRONT;
 
@@ -62,6 +68,7 @@ export class Viewer {
   private raf = 0;
   private depth: DepthShading | null = null;
   private useDepth = false;
+  private skeleton: THREE.Object3D | null = null;
   private locator: Locator | null = null;
   private layers: LayerId[] | null = null;
   private spread = 0;
@@ -174,6 +181,8 @@ export class Viewer {
   async loadModel(name: string): Promise<void> {
     if (this.current?.name === name) return;
     const root = await this.getModel(name);
+    if (name === REGIONS) await this.loadSkeleton();
+    if (this.skeleton) this.skeleton.visible = name === REGIONS;
     this.applyGlow(null);
     if (this.current) this.scene.remove(this.current.root);
     this.scene.add(root);
@@ -182,6 +191,41 @@ export class Viewer {
     this.meshes = new Map([...this.nodes].map(([n, obj]): [string, BoneMesh[]] => [n, ownMeshes<BoneMesh>(obj)]));
     this.glowNode = null;
     this.locator?.setModel(name, root);
+  }
+
+  /** The skeleton drawn faintly around cavities and planes. */
+  private async loadSkeleton(): Promise<void> {
+    if (this.skeleton) return;
+    const root = (await this.getModel('skeletal')).clone(true);
+    const faint = new THREE.MeshStandardMaterial({ color: colorFor('skeletal'), roughness: 0.8, transparent: true, opacity: 0.3, depthWrite: false });
+    root.traverse((obj) => {
+      obj.visible = true; // the source's bones are hidden and shown by whatever was studied last
+      if (!(obj as THREE.Mesh).isMesh) return;
+      (obj as THREE.Mesh).material = faint;
+      obj.renderOrder = 1;
+    });
+    if (this.skeleton) return;
+    this.skeleton = root;
+    this.scene.add(root);
+  }
+
+  /** Shows a cavity, region or plane, with the rest of its grid (the other abdominal regions) barely visible around it. */
+  private showRegion(parts: string[]): void {
+    const groupOf = (name: string) => this.nodes.get(name)?.userData.group as string | undefined;
+    const group = groupOf(parts[0]);
+    const grid = group === 'line' ? 'region' : group === 'region' || group === 'quadrant' ? group : null;
+    const sheet = / plane$/.test(parts[0]); // clear enough to show which parts of the body it divides
+    for (const [name, meshes] of this.meshes) {
+      const asked = parts.includes(name);
+      for (const mesh of meshes) {
+        mesh.visible = asked || (grid !== null && groupOf(name) === grid);
+        mesh.renderOrder = asked ? 2 : 3;
+        mesh.material.transparent = true;
+        mesh.material.depthWrite = asked && !sheet;
+        mesh.material.side = THREE.DoubleSide;
+        mesh.material.opacity = asked ? (sheet ? 0.45 : 0.72) : 0.14;
+      }
+    }
   }
 
   hasNode(name: string): boolean {
@@ -196,11 +240,20 @@ export class Viewer {
         setLook(mesh.material, 'normal');
       }
     }
+    const region = this.current?.name === REGIONS;
+    if (region) this.showRegion(parts);
     this.applyGlow(target.kind === 'landmark' ? target : null);
     this.locator?.setVisible(true);
     this.locator?.show(this.current?.name ?? '', parts);
     this.controls.autoRotate = this.spin;
     const sphere = this.sphereOf(parts);
+    if (region) {
+      const group = this.nodes.get(parts[0])?.userData.group as string | undefined;
+      // A line lies in front of the body, so from any other side it would seem to cross somewhere else.
+      const upright = /^Midclavicular/.test(parts[0]);
+      const level = group === 'plane' && !/(Median|Parasagittal)/.test(parts[0]);
+      return this.flyTo(sphere.center, Math.max(sphere.radius, REGION_MIN_RADIUS), (upright ? new THREE.Vector3(0, 0, 1) : level ? PLANE_VIEW : REGION_VIEW).clone());
+    }
     return this.flyTo(sphere.center, sphere.radius, this.viewDirection(target, parts));
   }
 
@@ -374,7 +427,8 @@ export class Viewer {
     } else {
       this.controls.update();
     }
-    if (this.useDepth && this.depth) this.depth.render();
+    // The added shading treats see-through shapes as solid, so it's left off for cavities and planes.
+    if (this.useDepth && this.depth && this.current?.name !== REGIONS) this.depth.render();
     else this.renderer.render(this.scene, this.camera);
   }
 

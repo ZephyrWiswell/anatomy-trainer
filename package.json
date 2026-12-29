@@ -13,6 +13,7 @@
     "test": "vitest run",
     "check": "node scripts/check-content.ts",
     "smooth": "node scripts/smooth-models.ts",
+    "regions": "node scripts/make-regions.ts",
     "draft": "node scripts/draft-skeleton.ts",
     "app": "zsh scripts/make-mac-app.sh",
     "stop": "lsof -ti:5173 -sTCP:LISTEN | xargs kill 2>/dev/null; echo stopped"

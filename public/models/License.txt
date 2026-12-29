@@ -37,3 +37,7 @@ The license of 'Blender' is included inside 'Anatomy Blender'
 
 The definitions of the anatomical structures come mainly from Wikipedia with very few modifications.
 Its license is 'CC-BY-SA 3.0' and 'GFDL'; see this page for more information: https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+
+
+"regions.glb" (body cavities, abdominal regions and planes) was made for Anatomy Trainer from the shapes of Z-Anatomy's
+parts, and is shared under the same CC-BY-SA 4.0 license.

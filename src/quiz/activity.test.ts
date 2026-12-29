@@ -106,13 +106,13 @@ describe('practicalGroups', () => {
   const unit = (id: string, title: string, order: number): Unit => ({
     id, title, order, model: 'skeletal', items: [{ id: `${id}-x`, answer: 'X', aliases: [], target: { kind: 'mesh', node: 'X' } }],
   });
-  it('groups by practical, skeleton first, practicals in number order', () => {
+  it('groups by practical, skeleton and basics first, practicals in number order', () => {
     const groups = practicalGroups([
       unit('p2', 'Practical 2 · Heart', 10), unit('skull', 'Skull', 1), unit('p1a', 'Practical 1 · Nerves', 7),
-      unit('p1b', 'Practical 1 · Vessels', 8), unit('p10', 'Practical 10 · Test', 30),
+      unit('p1b', 'Practical 1 · Vessels', 8), unit('p10', 'Practical 10 · Test', 30), unit('b', 'Body Basics · Planes', -1),
     ]);
-    expect(groups.map((g) => g.name)).toEqual(['Skeleton', 'Practical 1', 'Practical 2', 'Practical 10']);
-    expect(groups[1].items.map((i) => i.id)).toEqual(['p1a-x', 'p1b-x']);
+    expect(groups.map((g) => g.name)).toEqual(['Skeleton', 'Body Basics', 'Practical 1', 'Practical 2', 'Practical 10']);
+    expect(groups[2].items.map((i) => i.id)).toEqual(['p1a-x', 'p1b-x']);
   });
 });
 

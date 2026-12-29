@@ -317,6 +317,7 @@ export class Locator {
     this.onMovedChange?.(false);
     this.quizModel = model;
     this.quizNodes = nodes;
+    this.highlight.opacity = model === 'regions' ? 0.55 : 1; // a whole cavity would otherwise blot out the body
     this.hidden = hiddenNodes(nodes);
     this.revealedAs = null;
     for (const mesh of this.highlighted) {

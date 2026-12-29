@@ -1,0 +1,148 @@
+{
+  "id": "body-cavities",
+  "title": "Body Basics · Body Cavities",
+  "order": -4,
+  "model": "regions",
+  "overlapping": true,
+  "items": [
+    {
+      "id": "dorsal-body-cavity",
+      "answer": "Dorsal body cavity",
+      "aliases": [
+        "dorsal cavity",
+        "posterior body cavity",
+        "posterior cavity"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Dorsal body cavity"
+      }
+    },
+    {
+      "id": "cranial-cavity",
+      "answer": "Cranial cavity",
+      "aliases": [
+        "cranial"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Cranial cavity"
+      }
+    },
+    {
+      "id": "vertebral-canal",
+      "answer": "Vertebral canal",
+      "aliases": [
+        "vertebral cavity",
+        "spinal canal",
+        "spinal cavity"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Vertebral canal"
+      }
+    },
+    {
+      "id": "ventral-body-cavity",
+      "answer": "Ventral body cavity",
+      "aliases": [
+        "ventral cavity",
+        "anterior body cavity",
+        "anterior cavity"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Ventral body cavity"
+      }
+    },
+    {
+      "id": "thoracic-cavity",
+      "answer": "Thoracic cavity",
+      "aliases": [
+        "thoracic",
+        "chest cavity"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Thoracic cavity"
+      }
+    },
+    {
+      "id": "pleural-cavity-r",
+      "answer": "Right pleural cavity",
+      "side": "right",
+      "aliases": [
+        "pleural"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pleural cavity.r"
+      }
+    },
+    {
+      "id": "pleural-cavity-l",
+      "answer": "Left pleural cavity",
+      "side": "left",
+      "aliases": [
+        "pleural"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pleural cavity.l"
+      }
+    },
+    {
+      "id": "mediastinum",
+      "answer": "Mediastinum",
+      "aliases": [],
+      "target": {
+        "kind": "mesh",
+        "node": "Mediastinum"
+      }
+    },
+    {
+      "id": "pericardial-cavity",
+      "answer": "Pericardial cavity",
+      "aliases": [
+        "pericardial"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pericardial cavity"
+      }
+    },
+    {
+      "id": "abdominopelvic-cavity",
+      "answer": "Abdominopelvic cavity",
+      "aliases": [
+        "abdominopelvic"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abdominopelvic cavity"
+      }
+    },
+    {
+      "id": "abdominal-cavity",
+      "answer": "Abdominal cavity",
+      "aliases": [
+        "abdominal"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Abdominal cavity"
+      }
+    },
+    {
+      "id": "pelvic-cavity",
+      "answer": "Pelvic cavity",
+      "aliases": [
+        "pelvic"
+      ],
+      "target": {
+        "kind": "mesh",
+        "node": "Pelvic cavity"
+      }
+    }
+  ]
+}

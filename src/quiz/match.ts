@@ -31,6 +31,28 @@ function numberTokens(s: string): string {
   return s.split(' ').filter((w) => /\d/.test(w)).join(' ');
 }
 
+type Named = Pick<Item, 'id' | 'answer' | 'side' | 'aliases' | 'target'>;
+
+/** An item's accepted names without the side, which is checked on its own. */
+const namesOf = (item: Pick<Item, 'answer' | 'side' | 'aliases'>): string[] =>
+  [item.side ? withoutSide(normalize(item.answer)) : normalize(item.answer), ...item.aliases.map(normalize)];
+
+/**
+ * Names that belong to other structures, so "superior vena cava" isn't taken for a misspelled "inferior vena cava".
+ * Leaves out other entries for the same structure (its other side, or a second unit that covers it).
+ */
+export function rivalNames(item: Named, all: Named[]): Set<string> {
+  const main = namesOf(item)[0];
+  const own = new Set(namesOf(item));
+  const rivals = new Set<string>();
+  for (const other of all) {
+    const names = namesOf(other);
+    const same = other.id === item.id || own.has(names[0]) || names.includes(main) || (other.target.kind === 'mesh' && item.target.kind === 'mesh' && other.target.node === item.target.node);
+    if (!same) for (const n of names) if (!own.has(n)) rivals.add(n); // both bellies may answer to "digastric"
+  }
+  return rivals;
+}
+
 function isCloseTo(rest: string, candidate: string): boolean {
   return (
     candidate.length >= MIN_FUZZY_LENGTH &&
@@ -55,7 +77,8 @@ export function editDistance(a: string, b: string): number {
   return d[a.length][b.length];
 }
 
-export function checkAnswer(input: string, item: Pick<Item, 'answer' | 'side' | 'aliases'>, mode: Mode): Verdict {
+/** `rivals`: other structures' names (see `rivalNames`); an answer nearer to one of those is wrong, not close. */
+export function checkAnswer(input: string, item: Pick<Item, 'answer' | 'side' | 'aliases'>, mode: Mode, rivals: Iterable<string> = []): Verdict {
   const typed = normalize(input);
   let rest = typed;
   const side = item.side;
@@ -68,10 +91,11 @@ export function checkAnswer(input: string, item: Pick<Item, 'answer' | 'side' | 
     rest = withoutSide(typed);
   }
   if (!rest) return 'wrong';
-  const base = side ? withoutSide(normalize(item.answer)) : normalize(item.answer);
-  const candidates = [base, ...item.aliases.map(normalize)];
+  const candidates = namesOf(item);
   if (candidates.includes(rest)) return 'correct';
   if (mode === 'lenient' && candidates.some((c) => isCloseTo(rest, c))) {
+    const distance = Math.min(...candidates.map((c) => editDistance(rest, c)));
+    for (const rival of rivals) if (Math.abs(rival.length - rest.length) < distance && editDistance(rest, rival) < distance) return 'wrong';
     return 'close';
   }
   return 'wrong';
