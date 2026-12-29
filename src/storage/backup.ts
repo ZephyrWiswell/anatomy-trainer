@@ -1,4 +1,5 @@
 import type { DayActivity } from '../quiz/activity.ts';
+import { isDayKey } from '../quiz/plan.ts';
 import { DEFAULT_SETTINGS, type ItemProgress, type Settings, type Store } from './store.ts';
 
 export const BACKUP_VERSION = 1;
@@ -71,6 +72,9 @@ function sanitizeSettings(raw: unknown): Settings {
   }
   if (Array.isArray(raw.unitSelection) && raw.unitSelection.every((u) => typeof u === 'string')) {
     s.unitSelection = raw.unitSelection as string[];
+  }
+  if (isObj(raw.examDates)) {
+    s.examDates = Object.fromEntries(Object.entries(raw.examDates).filter((e): e is [string, string] => isDayKey(e[1])));
   }
   if (typeof raw.activityBackfilled === 'boolean') s.activityBackfilled = raw.activityBackfilled;
   return s;

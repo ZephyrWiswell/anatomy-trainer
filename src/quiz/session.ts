@@ -22,6 +22,17 @@ export function buildQueue(
   return [...due, ...fresh];
 }
 
+/** How many structures one practice round (typing with the name shown) covers. */
+export const PRACTICE_SIZE = 10;
+
+/** What to practice with the name shown: structures not started yet, in unit order, or else the shakiest ones. */
+export function practiceQueue(items: Item[], progress: Map<string, ItemProgress>, size = PRACTICE_SIZE): Item[] {
+  const fresh = items.filter((i) => !progress.has(i.id));
+  if (fresh.length > 0) return fresh.slice(0, size);
+  const stability = (i: Item) => progress.get(i.id)!.card.stability;
+  return [...items].sort((a, b) => stability(a) - stability(b)).slice(0, size);
+}
+
 export class Session {
   private readonly queue: Item[];
 

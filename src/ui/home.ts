@@ -120,7 +120,7 @@ export function renderHome(app: App): Cleanup {
           className: 'link-btn',
           textContent: `Review missed (${missedCount})`,
           title: 'Practice the items you have missed most in the chosen units',
-          onclick: () => app.go({ name: 'study', unitIds: [...selected], mode: settings.mode, missed: true }),
+          onclick: () => app.go({ name: 'study', unitIds: [...selected], mode: settings.mode, kind: 'missed' }),
         })
       : null;
 
