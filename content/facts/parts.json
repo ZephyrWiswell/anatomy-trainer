@@ -1,0 +1,2394 @@
+{
+ "abdominal aorta": {
+  "from": "Thoracic aorta, at T12",
+  "branches": "Celiac, superior and inferior mesenteric, renal, gonadal",
+  "continues as": "Common iliac arteries, at L4"
+ },
+ "abdominal cavity": {
+  "note": "From the diaphragm to the pelvic inlet. Holds the stomach, intestines, liver, spleen, and pancreas, with the kidneys behind."
+ },
+ "abdominopelvic cavity": {
+  "note": "Everything below the diaphragm: the abdominal cavity above and the pelvic cavity below, with no wall between them."
+ },
+ "abducens nerve": {
+  "number": "CN VI",
+  "type": "Motor",
+  "does": "Lateral rectus, which turns the eye outward",
+  "opening": "Superior orbital fissure"
+ },
+ "accessory nerve": {
+  "number": "CN XI",
+  "type": "Motor",
+  "does": "Sternocleidomastoid and trapezius",
+  "opening": "Jugular foramen"
+ },
+ "accessory pancreatic duct": {
+  "note": "Smaller duct from the head of the pancreas. Opens at the minor duodenal papilla, above the major one."
+ },
+ "acetabulum": {
+  "note": "Socket for the head of the femur. The ilium, ischium, and pubis all help form it."
+ },
+ "acromial end of clavicle": {
+  "note": "The flat lateral end. Joins the acromion at the acromioclavicular joint."
+ },
+ "acromion": {
+  "note": "Flat outer end of the scapular spine and the point of the shoulder. Joins the clavicle; deltoid and trapezius attach here."
+ },
+ "adductor tubercle": {
+  "note": "Small bump above the medial epicondyle, where the hamstring part of adductor magnus attaches."
+ },
+ "ala of sacrum": {
+  "note": "The wing-like upper side of the sacrum, beside the body of S1."
+ },
+ "anatomical neck of humerus": {
+  "note": "Groove just below the head, where the shoulder joint capsule attaches."
+ },
+ "angle of mandible": {
+  "note": "Corner of the jaw, where the body meets the ramus."
+ },
+ "angle of rib": {
+  "note": "Where the shaft bends sharply forward. A weak point, where ribs often break."
+ },
+ "anterior arch of atlas": {
+  "note": "Short front arch of C1. The dens of the axis turns against its back surface."
+ },
+ "anterior border of tibia": {
+  "note": "The sharp shin, just under the skin."
+ },
+ "anterior cerebral artery": {
+  "from": "Internal carotid artery",
+  "supplies": "Medial side of the frontal and parietal lobes, including the leg area"
+ },
+ "anterior chamber": {
+  "note": "Space between the cornea and iris, filled with aqueous humor."
+ },
+ "anterior commissure": {
+  "note": "Small bundle in front of the fornix that links the two temporal lobes."
+ },
+ "anterior communicating artery": {
+  "course": "Links the two anterior cerebral arteries",
+  "also": "Part of the cerebral arterial circle; a common place for aneurysms"
+ },
+ "anterior cruciate ligament": {
+  "note": "Front of the tibia to the lateral condyle of the femur. Stops the tibia sliding forward; often torn in twisting injuries."
+ },
+ "anterior horn of lateral ventricle": {
+  "note": "Part of the lateral ventricle in the frontal lobe."
+ },
+ "anterior inferior cerebellar artery": {
+  "from": "Basilar artery, near its start",
+  "supplies": "Front of the lower cerebellum, part of the pons, usually the inner ear"
+ },
+ "anterior inferior iliac spine": {
+  "note": "Bump below the anterior superior spine. Rectus femoris arises here."
+ },
+ "anterior interventricular artery": {
+  "from": "Left coronary artery",
+  "supplies": "Front of both ventricles and most of the septum",
+  "also": "Also called the left anterior descending (LAD)"
+ },
+ "anterior segmental bronchus of left lung": {
+  "note": "Serves the anterior segment of the superior lobe."
+ },
+ "anterior segmental bronchus of right lung": {
+  "note": "Serves the anterior segment of the superior lobe."
+ },
+ "anterior superior iliac spine": {
+  "note": "Front end of the iliac crest. Sartorius and the inguinal ligament attach here."
+ },
+ "anterior tibial artery": {
+  "from": "Popliteal artery",
+  "supplies": "Anterior leg",
+  "continues as": "Dorsalis pedis artery, at the ankle"
+ },
+ "anterior tubercle of atlas": {
+  "note": "Midline bump on the front of the anterior arch, for longus colli and the anterior longitudinal ligament."
+ },
+ "aortic arch": {
+  "from": "Ascending aorta",
+  "branches": "Brachiocephalic trunk, left common carotid, left subclavian",
+  "continues as": "Thoracic aorta"
+ },
+ "aortic valve": {
+  "note": "Semilunar valve between the left ventricle and the aorta. The coronary arteries open just above its cusps."
+ },
+ "apex of left lung": {
+  "note": "Rounded top of the lung, rising above the first rib into the root of the neck."
+ },
+ "apex of patella": {
+  "note": "Pointed lower end, where the patellar ligament attaches."
+ },
+ "apex of right lung": {
+  "note": "Rounded top of the lung, rising above the first rib into the root of the neck."
+ },
+ "apical segmental bronchus of right lung": {
+  "note": "Serves the apical segment, at the top of the superior lobe."
+ },
+ "apicoposterior segmental bronchus of left lung": {
+  "note": "Serves the apical and posterior segments of the superior lobe, which share a bronchus on the left."
+ },
+ "appendix": {
+  "note": "Narrow, blind tube of lymphoid tissue on the cecum. Its base lies a third of the way from the right hip spine to the umbilicus."
+ },
+ "arytenoid cartilages": {
+  "note": "Pair on top of the back of the cricoid. They swing to open and close the vocal cords."
+ },
+ "ascending aorta": {
+  "from": "Left ventricle",
+  "branches": "Right and left coronary arteries",
+  "continues as": "Aortic arch, at the sternal angle"
+ },
+ "ascending colon": {
+  "note": "Runs up the right side from the cecum to the right colic flexure. Retroperitoneal."
+ },
+ "atlas c1": {
+  "note": "Ring-shaped first vertebra, with no body or spinous process. Holds up the skull; you nod \"yes\" at its upper joints."
+ },
+ "auricle": {
+  "note": "Ear-shaped pouch on the front of an atrium that gives it extra room. The left one is a common place for clots to form."
+ },
+ "auricular surface of ilium": {
+  "note": "Ear-shaped joint surface for the sacrum, forming the sacroiliac joint."
+ },
+ "auricular surface of sacrum": {
+  "note": "Ear-shaped joint surface for the ilium, forming the sacroiliac joint."
+ },
+ "axillary artery": {
+  "from": "Subclavian artery, at the first rib",
+  "supplies": "Shoulder, chest wall, and arm",
+  "continues as": "Brachial artery, at the lower border of teres major"
+ },
+ "axillary nerve": {
+  "from": "Posterior cord (C5–C6)",
+  "motor": "Deltoid and teres minor",
+  "sensory": "Skin over the lower deltoid",
+  "course": "Winds around the surgical neck of the humerus"
+ },
+ "axillary vein": {
+  "from": "Brachial and basilic veins",
+  "drains": "Upper limb and chest wall",
+  "continues as": "Subclavian vein, at the first rib"
+ },
+ "axis c2": {
+  "note": "Second vertebra. The atlas turns around its peg, the dens, when you shake your head \"no\"."
+ },
+ "azygos vein": {
+  "drains": "Back of the chest wall",
+  "joins": "Superior vena cava",
+  "course": "Up the right side of the thoracic vertebrae"
+ },
+ "basal segmental bronchi of left lung": {
+  "note": "Serve the basal segments of the inferior lobe, above the diaphragm."
+ },
+ "basal segmental bronchi of right lung": {
+  "note": "Serve the medial, anterior, lateral, and posterior basal segments, above the diaphragm."
+ },
+ "base of patella": {
+  "note": "Broad upper edge, where the quadriceps tendon attaches."
+ },
+ "basilar artery": {
+  "from": "The two vertebral arteries",
+  "supplies": "Pons, cerebellum, and back of the cerebrum",
+  "branches": "Ends as the posterior cerebral arteries"
+ },
+ "basilic vein": {
+  "drains": "Medial side of the hand and forearm (superficial)",
+  "joins": "Brachial veins, forming the axillary vein"
+ },
+ "body of c7": {
+  "note": "The weight-bearing front part of C7, resting on the disc above T1."
+ },
+ "body of hyoid": {
+  "note": "Middle part of the hyoid, at about C3."
+ },
+ "body of lumbar vertebra": {
+  "note": "Large, kidney-shaped body, built to carry the weight of the trunk."
+ },
+ "body of mandible": {
+  "note": "Horizontal part of the mandible. Holds the lower teeth."
+ },
+ "body of pubis": {
+  "note": "Flat medial part of the pubis. Meets the other side at the pubic symphysis."
+ },
+ "body of sternum": {
+  "note": "Middle and longest part of the sternum. The costal cartilages of ribs 2–7 join its sides."
+ },
+ "body of stomach": {
+  "note": "The main part, between the fundus and the pyloric region."
+ },
+ "body of thoracic vertebra": {
+  "note": "Heart-shaped, weight-bearing front part. Its sides carry facets for the heads of the ribs."
+ },
+ "brachial artery": {
+  "from": "Axillary artery",
+  "supplies": "Front of the arm and the elbow",
+  "branches": "Radial and ulnar arteries, at the elbow",
+  "also": "The pulse heard when taking blood pressure"
+ },
+ "brachial veins": {
+  "drains": "Forearm and arm; a pair beside the brachial artery",
+  "joins": "Basilic vein, forming the axillary vein"
+ },
+ "brachiocephalic trunk": {
+  "from": "Aortic arch (its first branch)",
+  "branches": "Right common carotid and right subclavian",
+  "also": "Found only on the right"
+ },
+ "calcaneal tuberosity": {
+  "note": "Back of the heel, where the calcaneal (Achilles) tendon attaches. Takes weight when you stand."
+ },
+ "calcaneus": {
+  "note": "Heel bone and largest tarsal. The calcaneal (Achilles) tendon pulls on its back end. Joins the talus and cuboid."
+ },
+ "calcarine sulcus": {
+  "note": "Groove on the medial side of the occipital lobe. The primary visual cortex lies along it."
+ },
+ "capitate bone": {
+  "note": "Largest carpal, in the center of the distal row. Joins the third metacarpal."
+ },
+ "capitulum": {
+  "note": "Rounded lateral knob at the lower end of the humerus. Meets the head of the radius."
+ },
+ "cardia of stomach": {
+  "note": "Where the esophagus opens into the stomach."
+ },
+ "cardiac notch": {
+  "note": "Dent in the front edge of the left lung that makes room for the heart."
+ },
+ "carotid canal": {
+  "note": "Carries the internal carotid artery into the skull."
+ },
+ "cauda equina": {
+  "note": "Bundle of lumbar and sacral nerve roots below the end of the spinal cord (about L1–L2). The name means \"horse's tail\"."
+ },
+ "cavernous sinus": {
+  "drains": "Eye and part of the brain",
+  "course": "Beside the sella turcica",
+  "also": "The internal carotid and CN VI run through it; CN III, IV, V1, V2 in its wall"
+ },
+ "cecum": {
+  "note": "Pouch at the start of the large intestine. The ileum opens into it, and the appendix hangs from it."
+ },
+ "celiac trunk": {
+  "from": "Abdominal aorta, at T12",
+  "branches": "Left gastric, splenic, and common hepatic",
+  "supplies": "Stomach, liver, spleen, upper duodenum, pancreas"
+ },
+ "central canal": {
+  "note": "Thin channel down the middle of the spinal cord, continuing from the fourth ventricle."
+ },
+ "central sulcus": {
+  "note": "Groove between the frontal and parietal lobes, with motor cortex in front and sensory cortex behind."
+ },
+ "cephalic vein": {
+  "drains": "Lateral side of the hand, forearm, and arm (superficial)",
+  "joins": "Axillary vein, below the clavicle"
+ },
+ "cerebellum": {
+  "note": "Behind the brainstem. Coordinates movement, balance, and posture on the same side of the body."
+ },
+ "cerebral aqueduct": {
+  "note": "Narrow channel through the midbrain that joins the third and fourth ventricles. A blockage causes hydrocephalus."
+ },
+ "cerebral peduncle": {
+  "note": "Front of the midbrain. Carries motor fibers down from the cortex."
+ },
+ "choroid plexus": {
+  "note": "Tufts of capillaries in the ventricles that make cerebrospinal fluid."
+ },
+ "cingulate gyrus": {
+  "note": "Curves over the corpus callosum on the medial side. Part of the limbic system: emotion and attention."
+ },
+ "circumflex artery": {
+  "from": "Left coronary artery",
+  "supplies": "Left atrium and the side and back of the left ventricle",
+  "course": "Around the left side of the heart in the coronary groove"
+ },
+ "clavicle": {
+  "note": "Collarbone. The only bony link between the upper limb and the trunk; breaks most often between its middle and lateral thirds."
+ },
+ "clavicular notch": {
+  "note": "Hollow at the upper corner of the manubrium that holds the sternal end of the clavicle."
+ },
+ "coccyx": {
+  "note": "Tailbone, usually four small fused vertebrae. Attaches part of the pelvic floor and gluteus maximus."
+ },
+ "cochlea": {
+  "note": "Spiral part of the inner ear. Turns vibrations into nerve signals for hearing."
+ },
+ "common bile duct": {
+  "note": "Formed by the common hepatic and cystic ducts. Carries bile to the duodenum, usually joining the pancreatic duct first."
+ },
+ "common carotid artery": {
+  "from": "Brachiocephalic trunk on the right; aortic arch on the left",
+  "branches": "Internal and external carotid, splitting at about C4",
+  "supplies": "Head and neck"
+ },
+ "common fibular nerve": {
+  "from": "Sciatic nerve",
+  "motor": "Short head of biceps femoris",
+  "branches": "Superficial and deep fibular nerves",
+  "course": "Around the neck of the fibula, where it is easily injured"
+ },
+ "common hepatic artery": {
+  "from": "Celiac trunk",
+  "branches": "Proper hepatic and gastroduodenal arteries"
+ },
+ "common iliac artery": {
+  "from": "Abdominal aorta, at L4",
+  "branches": "Internal and external iliac arteries"
+ },
+ "common iliac vein": {
+  "from": "Internal and external iliac veins",
+  "joins": "The other side's, forming the inferior vena cava at L5"
+ },
+ "common palmar digital arteries": {
+  "from": "Superficial palmar arch",
+  "branches": "Proper palmar digital arteries, at the webs of the fingers"
+ },
+ "conoid tubercle": {
+  "note": "Bump under the lateral part of the clavicle, where the conoid part of the coracoclavicular ligament attaches."
+ },
+ "conus arteriosus": {
+  "note": "Smooth, funnel-shaped upper part of the right ventricle, leading to the pulmonary trunk. Also called the infundibulum."
+ },
+ "coracoid process": {
+  "note": "Beak-like hook at the front of the scapula. Attaches pectoralis minor, coracobrachialis, and the short head of biceps brachii."
+ },
+ "cornea": {
+  "note": "Clear front window of the eye. Does most of the bending of light, and has no blood vessels."
+ },
+ "corona of glans": {
+  "note": "Rounded rim at the base of the glans penis."
+ },
+ "coronal suture": {
+  "note": "Joint between the frontal bone and the two parietal bones."
+ },
+ "coronary sinus": {
+  "drains": "Most of the heart wall",
+  "joins": "Right atrium",
+  "course": "In the coronary groove on the back of the heart"
+ },
+ "coronoid fossa": {
+  "note": "Hollow on the front of the humerus above the trochlea. Receives the coronoid process of the ulna when the elbow bends."
+ },
+ "coronoid process of mandible": {
+  "note": "Front point at the top of the ramus. Temporalis attaches here."
+ },
+ "coronoid process of ulna": {
+  "note": "Front lip of the trochlear notch. Fits the coronoid fossa when the elbow bends."
+ },
+ "corpora quadrigemina": {
+  "note": "The four bumps on the back of the midbrain: two superior and two inferior colliculi."
+ },
+ "corpus callosum": {
+  "note": "Largest bundle of white matter linking the two hemispheres."
+ },
+ "corpus cavernosum": {
+  "note": "One of the paired columns of erectile tissue along the top of the penis."
+ },
+ "corpus spongiosum": {
+  "note": "Single column of erectile tissue under the penis. Surrounds the urethra and ends as the glans."
+ },
+ "costal groove": {
+  "note": "Along the inner lower edge of the rib. Shelters the intercostal vein, artery, and nerve, in that order from the top."
+ },
+ "cranial cavity": {
+  "note": "The space inside the skull that holds the brain and its coverings. It joins the vertebral canal at the foramen magnum."
+ },
+ "cribriform plate": {
+  "note": "Sieve-like part of the ethmoid. The olfactory nerve (CN I) fibers pass through it."
+ },
+ "cricoid cartilage": {
+  "note": "Ring-shaped cartilage below the thyroid cartilage, at about C6. The only complete ring in the airway."
+ },
+ "crista galli": {
+  "note": "Ridge in the middle of the ethmoid where the falx cerebri attaches. The name means \"rooster's comb\"."
+ },
+ "cuboid bone": {
+  "note": "Lateral tarsal between the calcaneus and the fourth and fifth metatarsals. The fibularis longus tendon grooves its underside."
+ },
+ "deep brachial artery": {
+  "from": "Brachial artery",
+  "supplies": "Triceps brachii",
+  "course": "In the radial groove with the radial nerve"
+ },
+ "deep femoral artery": {
+  "from": "Femoral artery",
+  "supplies": "Deep thigh muscles",
+  "branches": "Circumflex femoral and perforating arteries"
+ },
+ "deep fibular nerve": {
+  "from": "Common fibular nerve",
+  "motor": "Anterior leg muscles, which lift the foot",
+  "sensory": "Web between the first and second toes"
+ },
+ "deltoid tuberosity": {
+  "note": "Rough patch halfway down the lateral shaft of the humerus, where the deltoid attaches."
+ },
+ "demifacet for head of rib": {
+  "note": "Half-facet on the side of the body. Together with the one on the next vertebra it holds the head of a rib."
+ },
+ "dens": {
+  "note": "Peg on the body of the axis (C2), also called the odontoid process. The atlas turns around it when you shake your head \"no\"."
+ },
+ "descending colon": {
+  "note": "Runs down the left side from the left colic flexure to the sigmoid colon. Retroperitoneal."
+ },
+ "distal phalanx of fifth finger of foot": {
+  "note": "Tip bone of the little toe, under the nail. Flexor digitorum longus bends it."
+ },
+ "distal phalanx of fifth finger of hand": {
+  "note": "Tip bone of the little finger, under the nail. Flexor digitorum profundus bends it."
+ },
+ "distal phalanx of first finger of foot": {
+  "note": "Tip bone of the big toe, under the nail. Flexor hallucis longus bends it."
+ },
+ "distal phalanx of first finger of hand": {
+  "note": "Tip bone of the thumb, under the nail. Flexor pollicis longus bends it."
+ },
+ "distal phalanx of fourth finger of foot": {
+  "note": "Tip bone of the fourth toe, under the nail. Flexor digitorum longus bends it."
+ },
+ "distal phalanx of fourth finger of hand": {
+  "note": "Tip bone of the ring finger, under the nail. Flexor digitorum profundus bends it."
+ },
+ "distal phalanx of second finger of foot": {
+  "note": "Tip bone of the second toe, under the nail. Flexor digitorum longus bends it."
+ },
+ "distal phalanx of second finger of hand": {
+  "note": "Tip bone of the index finger, under the nail. Flexor digitorum profundus bends it."
+ },
+ "distal phalanx of third finger of foot": {
+  "note": "Tip bone of the third toe, under the nail. Flexor digitorum longus bends it."
+ },
+ "distal phalanx of third finger of hand": {
+  "note": "Tip bone of the middle finger, under the nail. Flexor digitorum profundus bends it."
+ },
+ "dorsal body cavity": {
+  "note": "The space at the back of the body: the cranial cavity plus the vertebral canal. Holds the brain and spinal cord."
+ },
+ "dorsal horn": {
+  "note": "Back part of the spinal cord's gray matter. Receives sensory signals from the dorsal roots."
+ },
+ "dorsal median sulcus": {
+  "note": "Shallow groove down the midline of the back of the spinal cord."
+ },
+ "dorsal metacarpal arteries": {
+  "from": "Dorsal carpal arch",
+  "supplies": "Back of the hand and fingers"
+ },
+ "dorsal root ganglion": {
+  "note": "Swelling on the dorsal root that holds the cell bodies of sensory neurons."
+ },
+ "dorsalis pedis artery": {
+  "from": "Anterior tibial artery",
+  "supplies": "Top of the foot",
+  "also": "Pulse felt beside the tendon of extensor hallucis longus"
+ },
+ "ductus deferens": {
+  "note": "Carries sperm from the epididymis through the inguinal canal to the ejaculatory duct. Cut in a vasectomy."
+ },
+ "duodenum": {
+  "note": "First and shortest part of the small intestine, curving around the head of the pancreas. Receives bile and pancreatic juice."
+ },
+ "dura mater": {
+  "note": "Tough outer layer of the meninges. In the spine it forms a sac that ends at about S2."
+ },
+ "eighth rib": {
+  "note": "False rib: its cartilage joins the one above instead of the sternum. Joins the T7 and T8 vertebrae."
+ },
+ "ejaculatory duct": {
+  "note": "Formed by the ductus deferens and the duct of the seminal vesicle. Opens into the prostatic urethra."
+ },
+ "eleventh rib": {
+  "note": "Floating rib: short, with no joint in front. Its head meets only T11."
+ },
+ "epididymis": {
+  "note": "Coiled tube on the back of the testis, where sperm mature and are stored."
+ },
+ "epigastric region": {
+  "note": "Upper middle region, between the two hypochondriac regions. Holds much of the stomach, part of the liver, and the pancreas."
+ },
+ "epiglottis": {
+  "note": "Leaf-shaped cartilage that tips over the opening of the larynx when you swallow."
+ },
+ "esophagus": {
+  "note": "Muscular tube from the pharynx to the stomach. Lies behind the trachea and passes through the diaphragm at T10."
+ },
+ "ethmoid air cells": {
+  "note": "Many small air spaces between the nose and the orbit."
+ },
+ "ethmoid bone": {
+  "note": "Light, spongy bone between the orbits. Forms part of the nasal septum, the nasal roof, and the superior and middle conchae."
+ },
+ "external acoustic meatus": {
+  "note": "Ear canal, leading to the tympanic membrane."
+ },
+ "external carotid artery": {
+  "from": "Common carotid artery, at about C4",
+  "supplies": "Face, scalp, and neck",
+  "branches": "Ends as the maxillary and superficial temporal"
+ },
+ "external iliac artery": {
+  "from": "Common iliac artery",
+  "branches": "Inferior epigastric artery",
+  "continues as": "Femoral artery, at the inguinal ligament"
+ },
+ "external iliac vein": {
+  "from": "Femoral vein, at the inguinal ligament",
+  "joins": "Internal iliac vein, forming the common iliac vein"
+ },
+ "external jugular vein": {
+  "drains": "Scalp and side of the face",
+  "joins": "Subclavian vein",
+  "course": "Over the surface of sternocleidomastoid"
+ },
+ "external occipital protuberance": {
+  "note": "Bump in the middle of the back of the head. The nuchal ligament and trapezius attach here."
+ },
+ "facet for tubercle of rib": {
+  "note": "Smooth spot on the transverse process that meets the tubercle of the same-numbered rib."
+ },
+ "facial artery": {
+  "from": "External carotid artery",
+  "supplies": "Face",
+  "course": "Over the lower edge of the mandible, then up beside the nose"
+ },
+ "facial nerve": {
+  "number": "CN VII",
+  "type": "Sensory and motor",
+  "does": "Facial expression; taste on the front two-thirds of the tongue; tears and saliva",
+  "opening": "Internal acoustic meatus, then stylomastoid foramen"
+ },
+ "falx cerebri": {
+  "note": "Fold of dura between the two cerebral hemispheres. Holds the superior and inferior sagittal sinuses."
+ },
+ "femoral artery": {
+  "from": "External iliac artery, at the inguinal ligament",
+  "supplies": "Thigh",
+  "branches": "Deep femoral artery",
+  "continues as": "Popliteal artery, at the adductor hiatus"
+ },
+ "femoral branch of genitofemoral nerve": {
+  "from": "Genitofemoral nerve",
+  "sensory": "Skin of the upper front of the thigh"
+ },
+ "femoral nerve": {
+  "from": "Lumbar plexus (L2–L4)",
+  "motor": "Quadriceps femoris, sartorius, iliacus, pectineus",
+  "sensory": "Front of the thigh, medial leg",
+  "course": "Under the inguinal ligament, lateral to the artery"
+ },
+ "femoral vein": {
+  "from": "Popliteal vein",
+  "drains": "Thigh; receives the great saphenous vein",
+  "continues as": "External iliac vein",
+  "course": "Medial to the femoral artery at the groin"
+ },
+ "femur": {
+  "note": "Thigh bone, the longest and strongest bone in the body. Joins the hip bone at the hip, and the tibia and patella at the knee."
+ },
+ "fibula": {
+  "note": "Slender lateral bone of the leg. Bears little weight; mainly for muscle attachment, and its lower end is the lateral malleolus."
+ },
+ "fibular artery": {
+  "from": "Posterior tibial artery",
+  "supplies": "Lateral and deep posterior leg"
+ },
+ "fibular collateral ligament": {
+  "note": "Lateral (LCL): from the femur to the head of the fibula. Keeps the knee from bowing outward."
+ },
+ "fifth metacarpal bone": {
+  "note": "Behind the little finger. Joins the hamate; its neck often breaks when someone punches (boxer's fracture)."
+ },
+ "fifth metatarsal bone": {
+  "note": "Behind the little toe. Joins the cuboid; fibularis brevis attaches to the bump at its base, which often breaks in ankle twists."
+ },
+ "fifth rib": {
+  "note": "True rib: its own cartilage reaches the sternum. A typical rib, joining the T4 and T5 vertebrae."
+ },
+ "first metacarpal bone": {
+  "note": "Shortest and most mobile metacarpal, in the thumb. Its saddle joint with the trapezium lets the thumb cross the palm."
+ },
+ "first metatarsal bone": {
+  "note": "Behind the big toe. Shortest and thickest metatarsal; its head bears weight on two small sesamoid bones."
+ },
+ "first rib": {
+  "note": "True rib: broad, flat, tightly curved, and the shortest of the true ribs. The subclavian vessels cross its upper surface."
+ },
+ "foramen lacerum": {
+  "note": "Ragged gap beside the sphenoid body, closed by cartilage in life. The internal carotid artery passes over it."
+ },
+ "foramen magnum": {
+  "note": "Large opening in the occipital bone. The brainstem meets the spinal cord here; the vertebral arteries pass through."
+ },
+ "foramen ovale": {
+  "note": "Oval hole in the greater wing of the sphenoid for the mandibular nerve (V3)."
+ },
+ "foramen spinosum": {
+  "note": "Small hole behind the foramen ovale for the middle meningeal artery."
+ },
+ "fornix": {
+  "note": "Arched bundle from the hippocampus to the mammillary bodies. Part of the memory circuit."
+ },
+ "fourth metacarpal bone": {
+  "note": "Behind the ring finger. Joins the hamate and capitate."
+ },
+ "fourth metatarsal bone": {
+  "note": "Behind the fourth toe. Joins the cuboid."
+ },
+ "fourth rib": {
+  "note": "True rib: its own cartilage reaches the sternum. A typical rib, joining the T3 and T4 vertebrae."
+ },
+ "fourth ventricle": {
+  "note": "Space between the brainstem and cerebellum. Lets cerebrospinal fluid out around the brain."
+ },
+ "fovea capitis": {
+  "note": "Small pit in the head of the femur, where the ligament of the head attaches."
+ },
+ "frontal bone": {
+  "note": "Forehead and roof of the orbits. Holds the frontal sinuses."
+ },
+ "frontal lobe": {
+  "note": "In front of the central sulcus. Handles voluntary movement, planning, personality, and, usually on the left, speech production."
+ },
+ "frontal plane": {
+  "note": "Vertical plane that divides the body into front (anterior) and back (posterior) parts. Also called coronal."
+ },
+ "frontal sinus": {
+  "note": "Air space in the frontal bone, above the eyes. Drains into the middle meatus of the nose."
+ },
+ "fundus of stomach": {
+  "note": "Dome above the level of the cardia, under the left side of the diaphragm. Often holds swallowed air."
+ },
+ "gallbladder": {
+  "note": "Stores and concentrates bile under the right lobe of the liver. Empties through the cystic duct."
+ },
+ "gastroduodenal artery": {
+  "from": "Common hepatic artery",
+  "supplies": "Stomach, duodenum, head of pancreas",
+  "course": "Behind the first part of the duodenum"
+ },
+ "genital branch of genitofemoral nerve": {
+  "from": "Genitofemoral nerve",
+  "motor": "Cremaster",
+  "sensory": "Front of the scrotum or labium majus",
+  "course": "Through the inguinal canal"
+ },
+ "genitofemoral nerve": {
+  "from": "Lumbar plexus (L1–L2)",
+  "branches": "Genital and femoral branches",
+  "course": "Down the front of psoas major"
+ },
+ "glans penis": {
+  "note": "Expanded tip of the corpus spongiosum, with the opening of the urethra."
+ },
+ "glenoid cavity": {
+  "note": "Shallow socket for the head of the humerus. A rim of cartilage, the glenoid labrum, deepens it."
+ },
+ "glossopharyngeal nerve": {
+  "number": "CN IX",
+  "type": "Sensory and motor",
+  "does": "Taste and touch on the back third of the tongue; stylopharyngeus; parotid gland",
+  "opening": "Jugular foramen"
+ },
+ "gonadal artery": {
+  "from": "Abdominal aorta, at L2",
+  "supplies": "Testis or ovary"
+ },
+ "great cardiac vein": {
+  "drains": "Front of the heart",
+  "joins": "Coronary sinus",
+  "course": "Beside the anterior interventricular artery"
+ },
+ "great saphenous vein": {
+  "drains": "Medial foot, leg, and thigh",
+  "joins": "Femoral vein",
+  "course": "In front of the medial malleolus",
+  "also": "Longest vein in the body; used for heart bypass"
+ },
+ "greater curvature": {
+  "note": "Long, convex left border of the stomach. The greater omentum hangs from it."
+ },
+ "greater horn of hyoid": {
+  "note": "Long back projection on each side of the hyoid."
+ },
+ "greater omentum": {
+  "note": "Apron of peritoneum and fat hanging from the greater curvature of the stomach over the intestines."
+ },
+ "greater sciatic notch": {
+  "note": "Large notch in the back of the hip bone. The sciatic nerve and piriformis leave the pelvis through it."
+ },
+ "greater trochanter": {
+  "note": "Large lateral bump you can feel at the hip. Gluteus medius, gluteus minimus, and piriformis attach here."
+ },
+ "greater tubercle": {
+  "note": "Lateral bump beside the humeral head. Supraspinatus, infraspinatus, and teres minor attach here."
+ },
+ "greater wing of sphenoid": {
+  "note": "Forms part of the side of the skull and orbit. Holds the foramina rotundum, ovale, and spinosum."
+ },
+ "hamate bone": {
+  "note": "Distal row, on the little-finger side. Has a hook on the palm side and joins the fourth and fifth metacarpals."
+ },
+ "head of femur": {
+  "note": "Ball of the hip joint. Fits the acetabulum."
+ },
+ "head of fibula": {
+  "note": "Upper end, felt on the outside just below the knee. Biceps femoris attaches here; the common fibular nerve wraps just below."
+ },
+ "head of humerus": {
+  "note": "Smooth half-ball that faces medially and fits the glenoid cavity of the scapula at the shoulder joint."
+ },
+ "head of radius": {
+  "note": "Disc at the elbow end of the radius. Turns against the capitulum and the radial notch when the forearm rotates."
+ },
+ "head of rib": {
+  "note": "Back end of the rib. Meets the bodies of the vertebrae."
+ },
+ "head of ulna": {
+  "note": "The small rounded lower end, at the wrist. The ulna's head is distal; the radius's head is proximal."
+ },
+ "hemiazygos vein": {
+  "drains": "Lower left chest wall",
+  "joins": "Azygos vein, crossing at about T8–T9"
+ },
+ "hepatic portal vein": {
+  "from": "Splenic and superior mesenteric veins, behind the pancreas",
+  "drains": "Gut, spleen, and pancreas",
+  "joins": "Liver, where the blood is processed"
+ },
+ "hepatic veins": {
+  "drains": "Liver",
+  "joins": "Inferior vena cava, just below the diaphragm"
+ },
+ "hip bone": {
+  "note": "Formed by the ilium, ischium, and pubis, which fuse at the acetabulum. Joins the sacrum behind and the other hip bone in front."
+ },
+ "horizontal fissure": {
+  "note": "Separates the superior and middle lobes of the right lung. Follows the fourth rib in front."
+ },
+ "humerus": {
+  "note": "Arm bone. Joins the scapula at the shoulder, and the radius and ulna at the elbow."
+ },
+ "hyoid bone": {
+  "note": "U-shaped bone in the neck, at C3. The only bone that meets no other bone; it anchors the tongue."
+ },
+ "hypogastric region": {
+  "note": "Lower middle region, also called the pubic region. Holds coils of small intestine and the bladder when it is full."
+ },
+ "hypoglossal canal": {
+  "note": "Tunnel above the occipital condyle for CN XII."
+ },
+ "hypoglossal nerve": {
+  "number": "CN XII",
+  "type": "Motor",
+  "does": "Tongue muscles (all but palatoglossus)",
+  "opening": "Hypoglossal canal"
+ },
+ "hypothalamus": {
+  "note": "Below the thalamus. Controls hunger, thirst, temperature, the autonomic system, and the pituitary gland."
+ },
+ "iliac crest": {
+  "note": "Long upper edge of the ilium, felt at the waist. Its highest point is level with L4, a guide for spinal taps."
+ },
+ "iliac fossa": {
+  "note": "Broad hollow on the inner face of the ilium. Iliacus arises here."
+ },
+ "iliohypogastric nerve": {
+  "from": "Lumbar plexus (L1)",
+  "motor": "Internal oblique and transversus abdominis",
+  "sensory": "Skin above the pubis and over the side of the hip"
+ },
+ "ilioinguinal nerve": {
+  "from": "Lumbar plexus (L1)",
+  "motor": "Internal oblique and transversus abdominis",
+  "sensory": "Upper medial thigh and front of the genitals",
+  "course": "Through the inguinal canal"
+ },
+ "incisive fossa": {
+  "note": "Pit behind the upper front teeth. Its canals carry the nasopalatine nerves."
+ },
+ "incus": {
+  "note": "Anvil, the middle ear bone. Passes vibrations from the malleus to the stapes."
+ },
+ "inferior angle of scapula": {
+  "note": "Lowest corner, at about the level of T7 or the seventh rib. A handy landmark for counting ribs and vertebrae."
+ },
+ "inferior articular process of lumbar vertebra": {
+  "note": "Faces laterally and fits inside the superior processes of the vertebra below."
+ },
+ "inferior colliculus": {
+  "note": "Lower pair of bumps on the back of the midbrain. Relays hearing."
+ },
+ "inferior epigastric artery": {
+  "from": "External iliac artery",
+  "supplies": "Lower rectus abdominis",
+  "also": "Direct inguinal hernias pass medial to it, indirect ones lateral"
+ },
+ "inferior gluteal artery": {
+  "from": "Internal iliac artery",
+  "supplies": "Gluteus maximus and the upper back of the thigh",
+  "course": "Leaves the pelvis below piriformis"
+ },
+ "inferior horn of lateral ventricle": {
+  "note": "Part of the lateral ventricle in the temporal lobe, beside the hippocampus."
+ },
+ "inferior lateral genicular artery": {
+  "from": "Popliteal artery",
+  "supplies": "Network around the lateral side of the knee"
+ },
+ "inferior lobar bronchus": {
+  "note": "Carries air to the inferior lobe. Divides into superior and basal segmental bronchi."
+ },
+ "inferior lobe of left lung": {
+  "note": "Below and behind the oblique fissure, resting on the diaphragm."
+ },
+ "inferior lobe of right lung": {
+  "note": "Below and behind the oblique fissure, resting on the diaphragm. Has a superior and four basal segments."
+ },
+ "inferior medial genicular artery": {
+  "from": "Popliteal artery",
+  "supplies": "Network around the medial side of the knee"
+ },
+ "inferior mesenteric artery": {
+  "from": "Abdominal aorta, at L3",
+  "supplies": "Last third of the transverse colon through the upper rectum"
+ },
+ "inferior mesenteric vein": {
+  "drains": "Descending and sigmoid colon, upper rectum",
+  "joins": "Usually the splenic vein"
+ },
+ "inferior nasal concha bone": {
+  "note": "Separate scroll of bone low on the side wall of the nose. Warms, moistens, and filters air."
+ },
+ "inferior nuchal line": {
+  "note": "Ridge below the superior nuchal line. Deep neck muscles attach on and below it."
+ },
+ "inferior pancreaticoduodenal artery": {
+  "from": "Superior mesenteric artery",
+  "supplies": "Head of the pancreas and lower duodenum"
+ },
+ "inferior phrenic artery": {
+  "from": "Abdominal aorta, just below the diaphragm",
+  "supplies": "Underside of the diaphragm and the suprarenal gland"
+ },
+ "inferior sagittal sinus": {
+  "drains": "Medial side of the hemispheres",
+  "joins": "Straight sinus",
+  "course": "Along the lower edge of the falx cerebri"
+ },
+ "inferior ulnar collateral artery": {
+  "from": "Brachial artery, just above the elbow",
+  "supplies": "Network around the medial side of the elbow"
+ },
+ "inferior vena cava": {
+  "from": "Right and left common iliac veins, at L5",
+  "drains": "Everything below the diaphragm",
+  "joins": "Right atrium",
+  "course": "Through the diaphragm at T8"
+ },
+ "infraorbital foramen": {
+  "note": "Hole below the orbit for the infraorbital nerve (V2) and vessels."
+ },
+ "infraspinous fossa": {
+  "note": "Large hollow below the scapular spine, on the back. Infraspinatus arises here."
+ },
+ "insula": {
+  "note": "Hidden deep in the lateral sulcus. Involved in taste, pain, and signals from the internal organs."
+ },
+ "intercondylar eminence": {
+  "note": "Raised point between the condyles of the tibia. The cruciate ligaments attach in front of and behind it."
+ },
+ "intercostal nerves": {
+  "from": "Anterior rami of T1–T11",
+  "motor": "Intercostal muscles; the lower ones also reach the abdominal wall",
+  "sensory": "Skin of the chest and abdomen in bands",
+  "course": "In the costal groove, below the artery and vein"
+ },
+ "intermediate cuneiform bone": {
+  "note": "Smallest cuneiform, between the medial and lateral ones. Joins the navicular and the second metatarsal."
+ },
+ "internal carotid artery": {
+  "from": "Common carotid artery, at about C4",
+  "supplies": "Front of the brain and the eye",
+  "course": "Through the carotid canal; no branches in the neck"
+ },
+ "internal iliac artery": {
+  "from": "Common iliac artery",
+  "supplies": "Pelvic organs, buttock, and perineum"
+ },
+ "internal iliac vein": {
+  "drains": "Pelvic organs, buttock, and perineum",
+  "joins": "External iliac vein, forming the common iliac vein"
+ },
+ "internal jugular vein": {
+  "from": "Sigmoid sinus, at the jugular foramen",
+  "drains": "Brain, face, and neck",
+  "joins": "Subclavian vein, forming the brachiocephalic vein"
+ },
+ "internal thoracic artery": {
+  "from": "Subclavian artery",
+  "supplies": "Front of the chest wall and breast",
+  "branches": "Superior epigastric and musculophrenic",
+  "also": "Often used for heart bypass"
+ },
+ "internal thoracic veins": {
+  "drains": "Front of the chest wall",
+  "joins": "Brachiocephalic vein",
+  "course": "Beside the internal thoracic artery"
+ },
+ "interosseous border of radius": {
+  "note": "Sharp edge facing the ulna. The interosseous membrane attaches here."
+ },
+ "interosseous border of ulna": {
+  "note": "Sharp lateral edge facing the radius. The interosseous membrane attaches here."
+ },
+ "intertrochanteric crest": {
+  "note": "Thick ridge between the trochanters on the back. Quadratus femoris attaches here."
+ },
+ "intertrochanteric line": {
+  "note": "Ridge between the trochanters on the front. The hip joint capsule and iliofemoral ligament attach here."
+ },
+ "intertubercular groove": {
+  "note": "Bicipital groove between the greater and lesser tubercles. Holds the tendon of the long head of biceps brachii."
+ },
+ "iris": {
+  "note": "Colored ring that controls the size of the pupil."
+ },
+ "ischial spine": {
+  "note": "Sharp point between the two sciatic notches. The sacrospinous ligament attaches here."
+ },
+ "ischial tuberosity": {
+  "note": "The \"sit bone\". The hamstrings and sacrotuberous ligament attach here."
+ },
+ "ischiopubic ramus": {
+  "note": "Bar below the obturator foramen, made of the inferior pubic ramus and the ramus of the ischium."
+ },
+ "jejunum": {
+  "note": "Middle part of the small intestine, mostly in the upper left. Thick-walled, with tall folds; absorbs most nutrients."
+ },
+ "jugular foramen": {
+  "note": "Opening between the temporal and occipital bones for the internal jugular vein and CN IX, X, and XI."
+ },
+ "jugular notch": {
+  "note": "Dip at the top of the manubrium that you can feel between the clavicles. At about T2–T3."
+ },
+ "kidney": {
+  "note": "Filters blood to make urine. Retroperitoneal, at about T12–L3; the right one sits slightly lower because of the liver."
+ },
+ "lacrimal bone": {
+  "note": "Small, thin bone in the inner wall of the orbit. Has a groove for the lacrimal sac."
+ },
+ "lacrimal canaliculus": {
+  "note": "Small channel in the inner corner of each eyelid that carries tears to the lacrimal sac."
+ },
+ "lacrimal gland": {
+  "note": "Makes tears. Sits in the upper outer corner of the orbit; controlled by the facial nerve (CN VII)."
+ },
+ "lacrimal sac": {
+  "note": "Collects tears at the inner corner of the eye and passes them to the nasolacrimal duct."
+ },
+ "lambdoid suture": {
+  "note": "Joint between the occipital bone and the two parietal bones."
+ },
+ "lamina of lumbar vertebra": {
+  "note": "Short, thick plate that completes the arch. Removing it (laminectomy) relieves pressure on nerves."
+ },
+ "lamina of thoracic vertebra": {
+  "note": "Flat plate from the transverse process to the spinous process. It closes the back of the vertebral canal."
+ },
+ "laryngopharynx": {
+  "note": "Lowest part of the throat, behind the larynx. Leads to the esophagus."
+ },
+ "lateral angle of scapula": {
+  "note": "The thick outer corner, which carries the glenoid cavity."
+ },
+ "lateral articular facet of patella": {
+  "note": "The larger facet on the back, facing the lateral condyle of the femur."
+ },
+ "lateral border of scapula": {
+  "note": "The edge nearest the armpit. Teres minor and teres major arise along it."
+ },
+ "lateral circumflex femoral artery": {
+  "from": "Deep femoral artery",
+  "supplies": "Front and side of the thigh, around the hip"
+ },
+ "lateral condyle of femur": {
+  "note": "Rounded outer knuckle at the knee. Rolls on the lateral condyle of the tibia."
+ },
+ "lateral condyle of tibia": {
+  "note": "Outer half of the top of the tibia. Carries the lateral meniscus and meets the head of the fibula."
+ },
+ "lateral cuneiform bone": {
+  "note": "Between the intermediate cuneiform and the cuboid. Joins the navicular and the third metatarsal."
+ },
+ "lateral epicondyle": {
+  "note": "Bump on the outer side of the elbow. Common origin of the forearm extensors."
+ },
+ "lateral epicondyle of femur": {
+  "note": "Bump above the lateral condyle. The fibular collateral ligament attaches here."
+ },
+ "lateral femoral cutaneous nerve": {
+  "from": "Lumbar plexus (L2–L3)",
+  "sensory": "Lateral thigh",
+  "course": "Under the inguinal ligament near the anterior superior iliac spine"
+ },
+ "lateral malleolus": {
+  "note": "Outer ankle bump, the lower end of the fibula. It reaches lower than the medial malleolus."
+ },
+ "lateral meniscus": {
+  "note": "Nearly circular cartilage pad on the lateral tibia. Not joined to the fibular collateral ligament, so it moves more freely."
+ },
+ "lateral plantar artery": {
+  "from": "Posterior tibial artery",
+  "supplies": "Lateral side of the sole",
+  "continues as": "Plantar arch"
+ },
+ "lateral plantar nerve": {
+  "from": "Tibial nerve",
+  "motor": "Most other muscles of the sole, including the interossei",
+  "sensory": "Lateral 1½ toes"
+ },
+ "lateral segmental bronchus of right lung": {
+  "note": "Serves the lateral segment of the middle lobe."
+ },
+ "lateral sulcus": {
+  "note": "Deep groove that separates the temporal lobe from the frontal and parietal lobes. Also called the Sylvian fissure."
+ },
+ "lateral ventricle": {
+  "note": "C-shaped, fluid-filled space in each hemisphere. Opens into the third ventricle."
+ },
+ "left atrium": {
+  "note": "Receives oxygen-rich blood from the pulmonary veins. Forms most of the back of the heart."
+ },
+ "left brachiocephalic vein": {
+  "from": "Left subclavian and internal jugular veins",
+  "joins": "Right one, forming the superior vena cava",
+  "also": "Longer; crosses behind the manubrium"
+ },
+ "left colic flexure": {
+  "note": "Splenic flexure: the bend near the spleen where the transverse colon becomes the descending colon. Higher than the right one."
+ },
+ "left coronary artery": {
+  "from": "Ascending aorta",
+  "supplies": "Left atrium, left ventricle, most of the septum",
+  "branches": "Anterior interventricular and circumflex"
+ },
+ "left gastric artery": {
+  "from": "Celiac trunk (its smallest branch)",
+  "supplies": "Lesser curvature of the stomach and the lower esophagus"
+ },
+ "left gonadal vein": {
+  "drains": "Left testis or ovary",
+  "joins": "Left renal vein, not the inferior vena cava"
+ },
+ "left hypochondriac region": {
+  "note": "Under the lower left ribs, lateral to the epigastric region. Holds the spleen and part of the stomach."
+ },
+ "left iliac region": {
+  "note": "Lower outer region on the left, also called the left inguinal region. Holds the start of the sigmoid colon."
+ },
+ "left lower quadrant": {
+  "note": "Below the umbilicus on the left. Holds the end of the descending colon and most of the sigmoid colon."
+ },
+ "left lumbar region": {
+  "note": "Left flank, lateral to the umbilical region. Holds the descending colon and part of the left kidney."
+ },
+ "left main bronchus": {
+  "note": "Longer, narrower, and more horizontal than the right. Passes under the aortic arch."
+ },
+ "left posterior ventricular vein": {
+  "drains": "Back of the left ventricle",
+  "joins": "Coronary sinus"
+ },
+ "left renal vein": {
+  "drains": "Left kidney, suprarenal gland, and gonad",
+  "joins": "Inferior vena cava",
+  "course": "In front of the aorta, under the superior mesenteric artery"
+ },
+ "left superior lobar bronchus": {
+  "note": "Carries air to the superior lobe, including the lingula."
+ },
+ "left upper quadrant": {
+  "note": "Above the umbilicus on the left. Holds the stomach, spleen, tail of the pancreas, and left colic flexure."
+ },
+ "left ventricle": {
+  "note": "Pumps oxygen-rich blood to the body through the aortic valve. Its wall is the thickest of the four chambers."
+ },
+ "lens": {
+  "note": "Clear disc behind the iris that changes shape to focus. It clouds over in cataracts."
+ },
+ "lesser curvature": {
+  "note": "Short, concave right border of the stomach. The lesser omentum attaches here."
+ },
+ "lesser horn of hyoid": {
+  "note": "Small upward point where the body meets the greater horn. The stylohyoid ligament attaches here."
+ },
+ "lesser omentum": {
+  "note": "Fold of peritoneum from the liver to the lesser curvature of the stomach and the start of the duodenum."
+ },
+ "lesser sciatic notch": {
+  "note": "Below the ischial spine. The tendon of obturator internus passes through it, and the pudendal nerve re-enters here."
+ },
+ "lesser trochanter": {
+  "note": "Small bump on the back and medial side, below the neck. Iliopsoas attaches here."
+ },
+ "lesser tubercle": {
+  "note": "Anterior bump below the humeral head. Subscapularis attaches here."
+ },
+ "lesser wing of sphenoid": {
+  "note": "Upper, front wing of the sphenoid. The optic canal runs through its base."
+ },
+ "ligamentum arteriosum": {
+  "note": "Cord from the pulmonary trunk to the aortic arch. The remains of the fetal ductus arteriosus."
+ },
+ "linea aspera": {
+  "note": "Rough double ridge down the back of the femur. The adductors, vastus muscles, and short head of biceps femoris attach here."
+ },
+ "lingula": {
+  "note": "Tongue-like flap of the left superior lobe, just below the cardiac notch."
+ },
+ "lingular bronchi": {
+  "note": "Superior and inferior bronchi to the lingula, the left lung's counterpart of the middle lobe."
+ },
+ "liver": {
+  "note": "Largest gland in the body. Makes bile, processes nutrients from the portal vein, and removes toxins."
+ },
+ "lower subscapular nerve": {
+  "from": "Posterior cord (C5–C6)",
+  "motor": "Teres major and the lower part of subscapularis"
+ },
+ "lunate bone": {
+  "note": "Crescent-shaped, in the middle of the proximal row. The carpal most often dislocated."
+ },
+ "malleus": {
+  "note": "Hammer, the outermost ear bone. Attached to the tympanic membrane."
+ },
+ "mammillary bodies": {
+  "note": "Pair of small bumps under the hypothalamus. Relay signals from the fornix for memory."
+ },
+ "mandible": {
+  "note": "Lower jaw and the only movable bone of the skull apart from the ear bones. Joins the temporal bones."
+ },
+ "mandibular condyle": {
+  "note": "Rounded top at the back of the ramus. Forms the jaw joint with the temporal bone."
+ },
+ "mandibular nerve": {
+  "number": "CN V3",
+  "type": "Sensory and motor",
+  "does": "Lower lip, lower teeth, front of tongue (touch); muscles of chewing",
+  "opening": "Foramen ovale"
+ },
+ "manubrium of sternum": {
+  "note": "Top part of the sternum. Joins the clavicles and the first and second costal cartilages."
+ },
+ "marginal artery": {
+  "from": "Right coronary artery",
+  "supplies": "Right ventricle",
+  "course": "Along the lower right border of the heart toward the apex"
+ },
+ "mastoid process": {
+  "note": "Bump behind the ear, filled with air cells. Sternocleidomastoid attaches here."
+ },
+ "maxilla": {
+  "note": "Upper jaw. Holds the upper teeth and the largest air sinus, and forms the front of the hard palate."
+ },
+ "maxillary artery": {
+  "from": "External carotid artery",
+  "supplies": "Jaws, teeth, chewing muscles, and nasal cavity",
+  "branches": "Middle meningeal artery"
+ },
+ "maxillary nerve": {
+  "number": "CN V2",
+  "type": "Sensory",
+  "does": "Cheek, upper lip, upper teeth, and palate",
+  "opening": "Foramen rotundum"
+ },
+ "medial articular facet of patella": {
+  "note": "The smaller facet on the back, facing the medial condyle of the femur."
+ },
+ "medial border of scapula": {
+  "note": "The edge nearest the spine. Rhomboid major and minor and serratus anterior attach along it."
+ },
+ "medial circumflex femoral artery": {
+  "from": "Deep femoral artery",
+  "supplies": "Head and neck of the femur (main supply)"
+ },
+ "medial condyle of femur": {
+  "note": "Rounded inner knuckle at the knee. Rolls on the medial condyle of the tibia."
+ },
+ "medial condyle of tibia": {
+  "note": "Larger inner half of the top of the tibia. Carries the medial meniscus."
+ },
+ "medial cuneiform bone": {
+  "note": "Largest cuneiform, on the big-toe side. Joins the navicular and the first metatarsal."
+ },
+ "medial epicondyle": {
+  "note": "Bump on the inner side of the elbow. Common origin of the forearm flexors; the ulnar nerve runs behind it (the \"funny bone\")."
+ },
+ "medial epicondyle of femur": {
+  "note": "Bump above the medial condyle. The tibial collateral ligament attaches here."
+ },
+ "medial malleolus": {
+  "note": "Inner ankle bump, the lower end of the tibia. The great saphenous vein passes in front of it."
+ },
+ "medial meniscus": {
+  "note": "C-shaped cartilage pad on the medial tibia. Joined to the tibial collateral ligament, so it tears more often than the lateral one."
+ },
+ "medial plantar artery": {
+  "from": "Posterior tibial artery",
+  "supplies": "Medial side of the sole"
+ },
+ "medial plantar nerve": {
+  "from": "Tibial nerve",
+  "motor": "Abductor hallucis, flexor digitorum brevis, flexor hallucis brevis, first lumbrical",
+  "sensory": "Medial 3½ toes"
+ },
+ "medial segmental bronchus of right lung": {
+  "note": "Serves the medial segment of the middle lobe."
+ },
+ "median antebrachial vein": {
+  "drains": "Palm and front of the forearm",
+  "joins": "Median cubital or basilic vein"
+ },
+ "median cubital vein": {
+  "course": "Links the cephalic and basilic veins across the front of the elbow",
+  "also": "The usual vein for drawing blood"
+ },
+ "median nerve": {
+  "from": "Medial and lateral cords (C5–T1)",
+  "motor": "Most forearm flexors, thenar muscles, lateral two lumbricals",
+  "sensory": "Palm side of the lateral 3½ digits",
+  "course": "Through the carpal tunnel"
+ },
+ "median plane": {
+  "note": "Vertical plane down the midline that divides the body into equal right and left halves."
+ },
+ "median sacral crest": {
+  "note": "Midline ridge on the back of the sacrum, made of fused spinous processes."
+ },
+ "mediastinum": {
+  "note": "The middle of the thoracic cavity, between the lungs. Holds the heart, great vessels, trachea, esophagus, and thymus."
+ },
+ "medulla oblongata": {
+  "note": "Lowest part of the brainstem. Controls heart rate, breathing, and reflexes such as swallowing."
+ },
+ "mental foramen": {
+  "note": "Hole on the front of the mandible for the mental nerve (V3), which feels the chin and lower lip."
+ },
+ "midbrain": {
+  "note": "Top of the brainstem. Holds the cerebral peduncles in front and the colliculi behind; CN III and IV leave here."
+ },
+ "midclavicular line": {
+  "note": "Vertical line through the middle of the clavicle. The two lines are the sides of the nine-region grid of the abdomen."
+ },
+ "middle cardiac vein": {
+  "drains": "Back of both ventricles",
+  "joins": "Coronary sinus",
+  "course": "In the posterior interventricular groove"
+ },
+ "middle cerebral artery": {
+  "from": "Internal carotid artery",
+  "supplies": "Lateral side of the hemisphere, including the face and arm areas",
+  "also": "The artery most often blocked in strokes"
+ },
+ "middle lobar bronchus": {
+  "note": "Carries air to the middle lobe of the right lung. Divides into lateral and medial segmental bronchi."
+ },
+ "middle lobe of right lung": {
+  "note": "Wedge between the horizontal and oblique fissures. Only the right lung has one."
+ },
+ "middle nasal concha": {
+  "note": "Scroll of the ethmoid on the side wall of the nose. Warms and moistens air."
+ },
+ "middle phalanx of fifth finger of foot": {
+  "note": "Middle bone of the little toe, short. Flexor digitorum brevis attaches to its sides."
+ },
+ "middle phalanx of fifth finger of hand": {
+  "note": "Middle bone of the little finger. Flexor digitorum superficialis attaches to its sides."
+ },
+ "middle phalanx of fourth finger of foot": {
+  "note": "Middle bone of the fourth toe, short. Flexor digitorum brevis attaches to its sides."
+ },
+ "middle phalanx of fourth finger of hand": {
+  "note": "Middle bone of the ring finger. Flexor digitorum superficialis attaches to its sides."
+ },
+ "middle phalanx of second finger of foot": {
+  "note": "Middle bone of the second toe, short. Flexor digitorum brevis attaches to its sides."
+ },
+ "middle phalanx of second finger of hand": {
+  "note": "Middle bone of the index finger. Flexor digitorum superficialis attaches to its sides."
+ },
+ "middle phalanx of third finger of foot": {
+  "note": "Middle bone of the third toe, short. Flexor digitorum brevis attaches to its sides."
+ },
+ "middle phalanx of third finger of hand": {
+  "note": "Middle bone of the middle finger. Flexor digitorum superficialis attaches to its sides."
+ },
+ "mitral valve": {
+  "note": "Left atrioventricular valve, also called bicuspid, with two cusps. Stops blood flowing back into the left atrium."
+ },
+ "musculocutaneous nerve": {
+  "from": "Lateral cord (C5–C7)",
+  "motor": "Coracobrachialis, biceps brachii, brachialis",
+  "sensory": "Lateral forearm",
+  "course": "Pierces coracobrachialis"
+ },
+ "nasal bone": {
+  "note": "One of the pair that forms the bridge of the nose."
+ },
+ "nasal septal cartilage": {
+  "note": "Front part of the nasal septum, joining the ethmoid's perpendicular plate and the vomer."
+ },
+ "nasolacrimal duct": {
+  "note": "Drains tears from the lacrimal sac into the nose, under the inferior nasal concha."
+ },
+ "nasopharynx": {
+  "note": "Part of the throat behind the nose. Holds the pharyngeal tonsil and the opening of the auditory tube."
+ },
+ "navicular bone": {
+  "note": "Boat-shaped tarsal on the medial side, between the talus and the three cuneiforms. Its tuberosity anchors tibialis posterior."
+ },
+ "neck of femur": {
+  "note": "Joins the head to the shaft at an angle. A common fracture site in older people."
+ },
+ "neck of radius": {
+  "note": "Narrow part just below the head of the radius, above the radial tuberosity."
+ },
+ "neck of rib": {
+  "note": "Narrow part between the head and the tubercle."
+ },
+ "neck of ulna": {
+  "note": "The slight narrowing just above the head of the ulna."
+ },
+ "ninth rib": {
+  "note": "False rib: its cartilage joins the one above instead of the sternum. Joins the T8 and T9 vertebrae."
+ },
+ "oblique fissure of left lung": {
+  "note": "Separates the superior and inferior lobes. The left lung's only fissure."
+ },
+ "oblique fissure of right lung": {
+  "note": "Separates the inferior lobe from the superior and middle lobes."
+ },
+ "oblique plane": {
+  "note": "Any plane cut at an angle to the median, frontal, and transverse planes."
+ },
+ "obturator artery": {
+  "from": "Internal iliac artery",
+  "supplies": "Medial thigh and the head of the femur (a small branch)",
+  "course": "Through the obturator foramen"
+ },
+ "obturator foramen": {
+  "note": "Large opening ringed by the pubis and ischium. A membrane covers most of it; the obturator nerve and vessels pass through."
+ },
+ "obturator nerve": {
+  "from": "Lumbar plexus (L2–L4)",
+  "motor": "Medial thigh (adductor) muscles",
+  "sensory": "Medial thigh",
+  "course": "Through the obturator foramen"
+ },
+ "occipital artery": {
+  "from": "External carotid artery",
+  "supplies": "Back of the scalp"
+ },
+ "occipital bone": {
+  "note": "Back and base of the skull. Surrounds the foramen magnum and rests on the atlas."
+ },
+ "occipital condyle": {
+  "note": "Rounded surface beside the foramen magnum that rests on the atlas, for nodding."
+ },
+ "occipital lobe": {
+  "note": "Back of the brain. Handles vision."
+ },
+ "oculomotor nerve": {
+  "number": "CN III",
+  "type": "Motor",
+  "does": "Moves the eye (four of six muscles), lifts the upper lid, narrows the pupil",
+  "opening": "Superior orbital fissure"
+ },
+ "olecranon": {
+  "note": "The point of the elbow. Triceps brachii attaches here, and it locks into the olecranon fossa when the elbow is straight."
+ },
+ "olecranon fossa": {
+  "note": "Deep hollow on the back of the humerus. Receives the olecranon of the ulna when the elbow straightens."
+ },
+ "olfactory nerve": {
+  "number": "CN I",
+  "type": "Sensory",
+  "does": "Smell",
+  "opening": "Cribriform plate of the ethmoid"
+ },
+ "olive": {
+  "note": "Oval bump on the side of the medulla, lateral to the pyramid. Sends signals to the cerebellum."
+ },
+ "ophthalmic nerve": {
+  "number": "CN V1",
+  "type": "Sensory",
+  "does": "Forehead, scalp, upper eyelid, and cornea",
+  "opening": "Superior orbital fissure"
+ },
+ "optic canal": {
+  "note": "Passage into the orbit for the optic nerve (CN II) and ophthalmic artery."
+ },
+ "optic chiasm": {
+  "note": "Where fibers from the nasal half of each retina cross over. Just in front of the pituitary stalk."
+ },
+ "optic disc": {
+  "note": "Where the optic nerve leaves the eye. It has no rods or cones, so it is the blind spot."
+ },
+ "optic nerve": {
+  "number": "CN II",
+  "type": "Sensory",
+  "does": "Vision",
+  "opening": "Optic canal"
+ },
+ "optic tract": {
+  "note": "Carries signals about the opposite half of the visual field from the chiasm to the thalamus."
+ },
+ "oropharynx": {
+  "note": "Part of the throat behind the mouth, from the soft palate to the epiglottis. Holds the palatine tonsils."
+ },
+ "palatine bone": {
+  "note": "L-shaped bone that forms the back of the hard palate and part of the nose and orbit."
+ },
+ "pancreas": {
+  "note": "Lies behind the stomach, from the duodenum to the spleen. Makes digestive enzymes, and insulin and glucagon."
+ },
+ "pancreatic duct": {
+  "note": "Main duct of the pancreas. Usually joins the common bile duct and opens at the major duodenal papilla."
+ },
+ "papillary muscle of left ventricle": {
+  "note": "Pulls on the chordae tendineae to keep the mitral valve from turning inside out."
+ },
+ "papillary muscles of right ventricle": {
+  "note": "Pull on the chordae tendineae to keep the tricuspid valve from turning inside out."
+ },
+ "paracentral lobule": {
+  "note": "Medial continuation of the precentral and postcentral gyri. Controls and feels the opposite leg and foot."
+ },
+ "parasagittal plane": {
+  "note": "Any vertical plane parallel to the median plane but off to one side, so it makes unequal right and left parts."
+ },
+ "parathyroid glands": {
+  "note": "Usually four small glands on the back of the thyroid. Their hormone raises blood calcium."
+ },
+ "parietal bone": {
+  "note": "Forms most of the roof and side of the skull."
+ },
+ "parietal lobe": {
+  "note": "Behind the central sulcus. Handles touch, body position, and awareness of space."
+ },
+ "parieto-occipital sulcus": {
+  "note": "Groove on the medial side, between the parietal and occipital lobes."
+ },
+ "parotid duct": {
+  "note": "Crosses masseter and pierces buccinator to open beside the upper second molar."
+ },
+ "parotid gland": {
+  "note": "Largest salivary gland, in front of the ear. The facial nerve runs through it but does not control it (CN IX does)."
+ },
+ "patella": {
+  "note": "Kneecap, the largest sesamoid bone. It sits in the quadriceps tendon and improves that muscle's pull at the knee."
+ },
+ "patellar surface of femur": {
+  "note": "Smooth groove between the condyles in front, where the patella glides."
+ },
+ "pedicle of lumbar vertebra": {
+  "note": "Short, thick bar joining the body to the arch."
+ },
+ "pedicle of thoracic vertebra": {
+  "note": "Short bar from the body to the transverse process. Notches between pedicles form the intervertebral foramina."
+ },
+ "pelvic cavity": {
+  "note": "Below the pelvic inlet, inside the bony pelvis. Holds the bladder, rectum, and internal reproductive organs."
+ },
+ "pericardial cavity": {
+  "note": "The thin, fluid-filled space between the layers of serous pericardium around the heart. Shown here with the space the heart fills."
+ },
+ "perpendicular plate of ethmoid": {
+  "note": "Forms the upper part of the nasal septum."
+ },
+ "pes anserinus": {
+  "note": "Where sartorius, gracilis, and semitendinosus attach together on the upper medial tibia. The name means \"goose's foot\"."
+ },
+ "petrous part of temporal bone": {
+  "note": "Dense ridge in the floor of the skull. Holds the middle and inner ear."
+ },
+ "pharyngotympanic tube": {
+  "note": "Auditory (Eustachian) tube, from the middle ear to the nasopharynx. Opens when you swallow, to even out pressure."
+ },
+ "pineal gland": {
+  "note": "Small gland behind the third ventricle. Makes melatonin, which helps set the sleep cycle."
+ },
+ "pisiform bone": {
+  "note": "Pea-shaped sesamoid in the tendon of flexor carpi ulnaris. Sits on the front of the triquetrum."
+ },
+ "pituitary gland": {
+  "note": "Hangs under the hypothalamus in the sella turcica. Its hormones control many other glands."
+ },
+ "plantar arch": {
+  "from": "Lateral plantar artery, joined by the dorsalis pedis",
+  "branches": "Plantar metatarsal arteries, to the toes"
+ },
+ "pleura": {
+  "note": "Double membrane around each lung. The visceral layer covers the lung; the parietal layer lines the chest wall."
+ },
+ "pleural cavity": {
+  "note": "The thin, fluid-filled space between the two layers of pleura around a lung. Shown here with the space the lung fills."
+ },
+ "pons": {
+  "note": "Bulge in the middle of the brainstem. Links the cerebrum with the cerebellum and helps control breathing."
+ },
+ "popliteal artery": {
+  "from": "Femoral artery",
+  "supplies": "Knee",
+  "branches": "Genicular arteries; anterior and posterior tibial",
+  "course": "Deep behind the knee"
+ },
+ "popliteal vein": {
+  "from": "Anterior and posterior tibial veins",
+  "drains": "Leg; receives the small saphenous vein",
+  "continues as": "Femoral vein"
+ },
+ "postcentral gyrus": {
+  "note": "Primary somatosensory cortex, just behind the central sulcus. Feels the opposite side of the body."
+ },
+ "posterior arch of atlas": {
+  "note": "Long back arch of C1. The vertebral artery crosses a groove on its upper surface."
+ },
+ "posterior cerebral artery": {
+  "from": "Basilar artery",
+  "supplies": "Occipital lobe and lower temporal lobe"
+ },
+ "posterior circumflex humeral artery": {
+  "from": "Axillary artery",
+  "supplies": "Deltoid and shoulder joint",
+  "course": "Around the surgical neck of the humerus with the axillary nerve"
+ },
+ "posterior commissure": {
+  "note": "Small bundle above the cerebral aqueduct. Helps both pupils react when light shines in one eye."
+ },
+ "posterior communicating artery": {
+  "course": "Links the internal carotid and posterior cerebral arteries",
+  "also": "Part of the cerebral arterial circle"
+ },
+ "posterior cord of brachial plexus": {
+  "from": "Posterior divisions of all three trunks",
+  "branches": "Upper and lower subscapular, thoracodorsal, axillary, and radial nerves"
+ },
+ "posterior cruciate ligament": {
+  "note": "Back of the tibia to the medial condyle of the femur. Stops the tibia sliding backward."
+ },
+ "posterior femoral cutaneous nerve": {
+  "from": "Sacral plexus (S1–S3)",
+  "sensory": "Back of the thigh and lower buttock",
+  "course": "Below piriformis"
+ },
+ "posterior horn of lateral ventricle": {
+  "note": "Part of the lateral ventricle in the occipital lobe."
+ },
+ "posterior inferior cerebellar artery": {
+  "from": "Vertebral artery",
+  "supplies": "Back of the lower cerebellum and side of the medulla"
+ },
+ "posterior inferior iliac spine": {
+  "note": "Just below the posterior superior spine, at the top of the greater sciatic notch."
+ },
+ "posterior intercostal arteries": {
+  "from": "Thoracic aorta for most spaces",
+  "supplies": "Intercostal muscles, skin, and spinal cord",
+  "course": "In the costal groove"
+ },
+ "posterior segmental bronchus of right lung": {
+  "note": "Serves the posterior segment of the superior lobe."
+ },
+ "posterior superior iliac spine": {
+  "note": "Back end of the iliac crest, under the dimple in the lower back, at about S2."
+ },
+ "posterior tibial artery": {
+  "from": "Popliteal artery",
+  "supplies": "Posterior leg and sole",
+  "branches": "Fibular, medial and lateral plantar",
+  "also": "Pulse behind the medial malleolus"
+ },
+ "posterior tubercle of atlas": {
+  "note": "Midline bump at the back of C1, in place of a spinous process."
+ },
+ "precentral gyrus": {
+  "note": "Primary motor cortex, just in front of the central sulcus. Controls the opposite side of the body."
+ },
+ "proper hepatic artery": {
+  "from": "Common hepatic artery",
+  "supplies": "Liver and gallbladder",
+  "course": "In the lesser omentum with the bile duct and portal vein"
+ },
+ "proper palmar digital arteries": {
+  "from": "Common palmar digital arteries",
+  "supplies": "Facing sides of neighboring fingers"
+ },
+ "prostate": {
+  "note": "Gland below the bladder, around the first part of the urethra. Adds fluid to semen; often enlarges with age."
+ },
+ "prostatic urethra": {
+  "note": "Widest part of the male urethra, through the prostate. Receives the ejaculatory ducts."
+ },
+ "proximal phalanx of fifth finger of foot": {
+  "note": "First bone of the little toe, joined to the fifth metatarsal."
+ },
+ "proximal phalanx of fifth finger of hand": {
+  "note": "First bone of the little finger, joined to the fifth metacarpal at the knuckle."
+ },
+ "proximal phalanx of first finger of foot": {
+  "note": "First bone of the big toe, joined to the first metatarsal. The big toe has only two phalanges."
+ },
+ "proximal phalanx of first finger of hand": {
+  "note": "First bone of the thumb, joined to the first metacarpal at the knuckle. The thumb has only two phalanges."
+ },
+ "proximal phalanx of fourth finger of foot": {
+  "note": "First bone of the fourth toe, joined to the fourth metatarsal."
+ },
+ "proximal phalanx of fourth finger of hand": {
+  "note": "First bone of the ring finger, joined to the fourth metacarpal at the knuckle."
+ },
+ "proximal phalanx of second finger of foot": {
+  "note": "First bone of the second toe, joined to the second metatarsal."
+ },
+ "proximal phalanx of second finger of hand": {
+  "note": "First bone of the index finger, joined to the second metacarpal at the knuckle."
+ },
+ "proximal phalanx of third finger of foot": {
+  "note": "First bone of the third toe, joined to the third metatarsal."
+ },
+ "proximal phalanx of third finger of hand": {
+  "note": "First bone of the middle finger, joined to the third metacarpal at the knuckle."
+ },
+ "pterygoid process": {
+  "note": "Projection down from the sphenoid with medial and lateral plates. The pterygoid muscles attach here."
+ },
+ "pubic crest": {
+  "note": "Upper edge of the body of the pubis, medial to the pubic tubercle. Rectus abdominis attaches here."
+ },
+ "pubic symphysis": {
+  "note": "Fibrocartilage joint between the two pubic bones. Moves only slightly, and loosens in pregnancy."
+ },
+ "pubic tubercle": {
+  "note": "Bump at the outer end of the pubic crest. The inguinal ligament attaches here."
+ },
+ "pudendal nerve": {
+  "from": "Sacral plexus (S2–S4)",
+  "motor": "Perineal muscles, external anal and urethral sphincters",
+  "sensory": "Perineum and external genitals"
+ },
+ "pulmonary artery": {
+  "from": "Pulmonary trunk",
+  "supplies": "The lung on its side",
+  "also": "Carries oxygen-poor blood, unlike most arteries"
+ },
+ "pulmonary trunk": {
+  "from": "Right ventricle",
+  "branches": "Right and left pulmonary arteries",
+  "also": "Carries oxygen-poor blood"
+ },
+ "pulmonary valve": {
+  "note": "Semilunar valve between the right ventricle and the pulmonary trunk."
+ },
+ "pulmonary veins": {
+  "drains": "Lungs, usually two veins from each",
+  "joins": "Left atrium",
+  "also": "Carry oxygen-rich blood, unlike most veins"
+ },
+ "pupil": {
+  "note": "Opening in the iris that lets light in. Shrinks in bright light and widens in the dark."
+ },
+ "pyloric region": {
+  "note": "Funnel-shaped outlet: the antrum, canal, and pylorus. The pyloric sphincter controls emptying into the duodenum."
+ },
+ "pyramids": {
+  "note": "Two ridges on the front of the medulla. Carry the corticospinal tracts, most of which cross at their lower end."
+ },
+ "radial artery": {
+  "from": "Brachial artery",
+  "supplies": "Lateral forearm and hand",
+  "continues as": "Deep palmar arch",
+  "also": "The pulse felt at the wrist"
+ },
+ "radial collateral artery": {
+  "from": "Deep brachial artery",
+  "supplies": "Network around the elbow",
+  "course": "In front of the lateral epicondyle"
+ },
+ "radial fossa": {
+  "note": "Hollow on the front of the humerus above the capitulum. Receives the head of the radius when the elbow bends fully."
+ },
+ "radial groove": {
+  "note": "Spiral groove on the back of the humeral shaft for the radial nerve and deep brachial artery. A midshaft fracture can injure the nerve."
+ },
+ "radial nerve": {
+  "from": "Posterior cord (C5–T1)",
+  "motor": "Triceps brachii and the extensors of the wrist and fingers",
+  "sensory": "Back of arm and forearm, lateral back of hand",
+  "course": "Radial groove of the humerus"
+ },
+ "radial notch": {
+  "note": "Small hollow on the lateral side of the upper ulna, where the head of the radius turns."
+ },
+ "radial tuberosity": {
+  "note": "Medial bump below the neck of the radius, where biceps brachii attaches."
+ },
+ "radius": {
+  "note": "Lateral (thumb-side) bone of the forearm. Turns around the ulna when you rotate your palm; the main bone at the wrist joint."
+ },
+ "ramus of mandible": {
+  "note": "Upright back part of the mandible. Masseter covers its outer side."
+ },
+ "renal artery": {
+  "from": "Abdominal aorta, at L1–L2",
+  "supplies": "Kidney, suprarenal gland, and ureter",
+  "also": "The right one is longer and passes behind the inferior vena cava"
+ },
+ "retina": {
+  "note": "Inner layer at the back of the eye, with the rods and cones that sense light."
+ },
+ "right atrium": {
+  "note": "Receives oxygen-poor blood from the venae cavae and coronary sinus. Sends it through the tricuspid valve."
+ },
+ "right brachiocephalic vein": {
+  "from": "Right subclavian and internal jugular veins",
+  "joins": "Left one, forming the superior vena cava",
+  "also": "Short and nearly vertical"
+ },
+ "right colic flexure": {
+  "note": "Hepatic flexure: the bend under the liver where the ascending colon becomes the transverse colon."
+ },
+ "right coronary artery": {
+  "from": "Ascending aorta",
+  "supplies": "Right atrium, most of the right ventricle, usually the SA and AV nodes",
+  "course": "In the groove between right atrium and ventricle"
+ },
+ "right gastro-omental vein": {
+  "drains": "Greater curvature of the stomach and the greater omentum",
+  "joins": "Superior mesenteric vein"
+ },
+ "right gonadal vein": {
+  "drains": "Right testis or ovary",
+  "joins": "Inferior vena cava directly"
+ },
+ "right hypochondriac region": {
+  "note": "Under the lower right ribs, lateral to the epigastric region. Holds much of the liver and the gallbladder."
+ },
+ "right iliac region": {
+  "note": "Lower outer region on the right, also called the right inguinal region. Holds the cecum and appendix."
+ },
+ "right lower quadrant": {
+  "note": "Below the umbilicus on the right. Holds the cecum, appendix, and end of the ileum, so appendicitis pain settles here."
+ },
+ "right lumbar region": {
+  "note": "Right flank, lateral to the umbilical region. Holds the ascending colon and part of the right kidney."
+ },
+ "right main bronchus": {
+  "note": "Wider, shorter, and more vertical than the left, so inhaled objects usually lodge on this side."
+ },
+ "right renal vein": {
+  "drains": "Right kidney",
+  "joins": "Inferior vena cava",
+  "also": "Shorter than the left"
+ },
+ "right superior lobar bronchus": {
+  "note": "Carries air to the superior lobe. Divides into apical, posterior, and anterior segmental bronchi."
+ },
+ "right upper quadrant": {
+  "note": "Above the umbilicus on the right. Holds most of the liver, the gallbladder, the duodenum, and the right colic flexure."
+ },
+ "right ventricle": {
+  "note": "Pumps oxygen-poor blood to the lungs through the pulmonary valve. Forms most of the front of the heart."
+ },
+ "sacral hiatus": {
+  "note": "Opening at the lower end of the sacral canal, where the laminae of S5 do not meet. Used for caudal anesthesia."
+ },
+ "sacral promontory": {
+  "note": "Front upper edge of S1 that juts into the pelvis. It marks the back of the pelvic inlet."
+ },
+ "sacrum": {
+  "note": "Five fused vertebrae (S1–S5). Joins L5 above, the coccyx below, and the hip bones at the sides."
+ },
+ "sagittal suture": {
+  "note": "Midline joint between the two parietal bones."
+ },
+ "saphenous nerve": {
+  "from": "Femoral nerve",
+  "sensory": "Medial leg and foot",
+  "course": "Through the adductor canal, then beside the great saphenous vein"
+ },
+ "scaphoid bone": {
+  "note": "Boat-shaped, on the thumb side of the proximal row. The carpal most often broken; pain in the anatomical snuffbox is a clue."
+ },
+ "scapula": {
+  "note": "Shoulder blade, over ribs 2–7. Joins the humerus and clavicle, and is held to the trunk by muscles."
+ },
+ "scapular notch": {
+  "note": "Notch in the superior border beside the coracoid process. The suprascapular nerve passes through it, under a ligament."
+ },
+ "sciatic nerve": {
+  "from": "Sacral plexus (L4–S3)",
+  "motor": "Hamstrings, then all leg and foot muscles through its branches",
+  "branches": "Tibial and common fibular nerves",
+  "course": "Usually below piriformis"
+ },
+ "sclera": {
+  "note": "Tough white outer coat of the eye. The eye muscles attach to it."
+ },
+ "second metacarpal bone": {
+  "note": "Behind the index finger. The longest metacarpal, held firmly by the trapezoid."
+ },
+ "second metatarsal bone": {
+  "note": "Behind the second toe. Usually the longest metatarsal, held firmly by the cuneiforms; often gets stress fractures."
+ },
+ "second rib": {
+  "note": "True rib that joins the sternum at the sternal angle, so it is where you start counting ribs."
+ },
+ "sella turcica": {
+  "note": "Saddle-shaped hollow in the sphenoid that holds the pituitary gland."
+ },
+ "seminal vesicle": {
+  "note": "Gland behind the bladder. Makes most of the fluid in semen."
+ },
+ "septum pellucidum": {
+  "note": "Thin membrane between the anterior horns of the lateral ventricles."
+ },
+ "seventh rib": {
+  "note": "The last true rib: its own cartilage reaches the sternum. Joins the T6 and T7 vertebrae."
+ },
+ "shaft of rib": {
+  "note": "The long, curved body of the rib. Intercostal muscles attach to its edges."
+ },
+ "sigmoid colon": {
+  "note": "S-shaped last part of the colon, leading to the rectum. It has a mesentery, so it can move."
+ },
+ "sigmoid sinus": {
+  "from": "Transverse sinus",
+  "continues as": "Internal jugular vein, at the jugular foramen"
+ },
+ "sixth rib": {
+  "note": "True rib: its own cartilage reaches the sternum. A typical rib, joining the T5 and T6 vertebrae."
+ },
+ "small saphenous vein": {
+  "drains": "Lateral foot and back of the leg",
+  "joins": "Usually the popliteal vein",
+  "course": "Behind the lateral malleolus"
+ },
+ "soft palate": {
+  "note": "Muscular back of the roof of the mouth. Lifts to close off the nose when you swallow."
+ },
+ "soleal line": {
+  "note": "Diagonal ridge across the upper back of the tibia. Soleus arises here."
+ },
+ "sphenoid bone": {
+  "note": "Butterfly-shaped bone across the middle of the skull base. Touches all the other cranial bones and holds the pituitary gland."
+ },
+ "sphenoid sinus": {
+  "note": "Air space in the body of the sphenoid, under the pituitary gland. A route for pituitary surgery."
+ },
+ "spine of scapula": {
+  "note": "Ridge across the back of the scapula that ends in the acromion. Trapezius and deltoid attach to it."
+ },
+ "spinous process of axis": {
+  "note": "Large, forked (bifid) process of C2, usually the first one you can feel below the skull."
+ },
+ "spinous process of c7": {
+  "note": "Long, usually not forked, and easy to feel at the base of the neck. It gives C7 the name vertebra prominens."
+ },
+ "spinous process of lumbar vertebra": {
+  "note": "Short, broad, and hatchet-shaped, pointing straight back."
+ },
+ "spinous process of thoracic vertebra": {
+  "note": "Long, slender, and pointing downward, so that neighbors overlap like shingles."
+ },
+ "spleen": {
+  "note": "Lymphoid organ under left ribs 9–11. Filters blood, removes old red cells, and mounts immune responses."
+ },
+ "splenic artery": {
+  "from": "Celiac trunk",
+  "supplies": "Spleen, pancreas, and greater curvature of the stomach",
+  "course": "Winding along the top of the pancreas"
+ },
+ "splenic vein": {
+  "drains": "Spleen, pancreas, and part of the stomach",
+  "joins": "Superior mesenteric vein, forming the portal vein"
+ },
+ "spongy urethra": {
+  "note": "Longest part of the male urethra, through the corpus spongiosum."
+ },
+ "squamous suture": {
+  "note": "Joint between the temporal and parietal bones."
+ },
+ "stapes": {
+  "note": "Stirrup, the innermost ear bone and smallest bone in the body. Its base fits the oval window of the inner ear."
+ },
+ "sternal angle": {
+  "note": "Ridge where the manubrium meets the body of the sternum. Marks the second ribs, the T4–T5 disc, and the tracheal split."
+ },
+ "sternal end of clavicle": {
+  "note": "The thick medial end. Joins the manubrium at the sternoclavicular joint."
+ },
+ "stomach": {
+  "note": "J-shaped organ that churns food with acid and pepsin. Its parts are the cardia, fundus, body, and pylorus."
+ },
+ "straight sinus": {
+  "from": "Inferior sagittal sinus and great cerebral vein",
+  "joins": "Usually the left transverse sinus",
+  "course": "Where the falx meets the tentorium"
+ },
+ "styloid process": {
+  "note": "Thin spike below the ear. Attaches three muscles and the stylohyoid ligament."
+ },
+ "styloid process of radius": {
+  "note": "Pointed lateral tip at the wrist, reaching lower than the ulna's. Brachioradialis attaches at its base."
+ },
+ "styloid process of ulna": {
+  "note": "Small point at the lower, medial end of the ulna. The ulnar collateral ligament of the wrist attaches here."
+ },
+ "subclavian artery": {
+  "from": "Brachiocephalic trunk on the right; aortic arch on the left",
+  "branches": "Vertebral, internal thoracic, thyrocervical trunk",
+  "continues as": "Axillary artery, at the first rib"
+ },
+ "subclavian vein": {
+  "from": "Axillary vein, at the first rib",
+  "joins": "Internal jugular vein, forming the brachiocephalic vein",
+  "course": "In front of the anterior scalene"
+ },
+ "subcostal plane": {
+  "note": "Horizontal plane through the lowest edge of the rib cage (tenth costal cartilages), at about L3. The upper line of the nine-region grid."
+ },
+ "sublingual gland": {
+  "note": "Smallest of the three main salivary glands, under the tongue. Opens by many small ducts. Controlled by CN VII."
+ },
+ "submandibular gland": {
+  "note": "Under the jaw. Makes most resting saliva; its duct opens beside the frenulum of the tongue. Controlled by CN VII."
+ },
+ "subscapular fossa": {
+  "note": "Broad hollow on the front (rib side) of the scapula. Subscapularis arises here."
+ },
+ "superficial fibular nerve": {
+  "from": "Common fibular nerve",
+  "motor": "Fibularis longus and brevis",
+  "sensory": "Lower front of the leg and most of the top of the foot"
+ },
+ "superficial palmar arch": {
+  "from": "Mainly the ulnar artery, completed by the radial",
+  "branches": "Common palmar digital arteries"
+ },
+ "superficial temporal artery": {
+  "from": "External carotid artery",
+  "supplies": "Side of the scalp",
+  "also": "Pulse felt in front of the ear"
+ },
+ "superior angle of scapula": {
+  "note": "Upper medial corner, near the level of T2. Levator scapulae attaches here."
+ },
+ "superior articular facet of atlas": {
+  "note": "Cupped surface for the occipital condyle. This joint lets you nod \"yes\"."
+ },
+ "superior articular facet of thoracic vertebra": {
+  "note": "Faces backward to meet the vertebra above. This angle lets the thoracic spine rotate."
+ },
+ "superior articular process of lumbar vertebra": {
+  "note": "Faces medially to grip the vertebra above. Allows bending but limits rotation."
+ },
+ "superior border of scapula": {
+  "note": "The shortest and thinnest border. It holds the scapular notch."
+ },
+ "superior cerebellar artery": {
+  "from": "Basilar artery, near its top",
+  "supplies": "Upper cerebellum and part of the midbrain and pons"
+ },
+ "superior cerebellar peduncle": {
+  "note": "Joins the cerebellum to the midbrain. Carries most of the cerebellum's output."
+ },
+ "superior colliculus": {
+  "note": "Upper pair of bumps on the back of the midbrain. Visual reflexes, such as turning toward movement."
+ },
+ "superior epigastric artery": {
+  "from": "Internal thoracic artery",
+  "supplies": "Upper rectus abdominis",
+  "also": "Links with the inferior epigastric artery"
+ },
+ "superior gluteal artery": {
+  "from": "Internal iliac artery",
+  "supplies": "Gluteus maximus, medius, and minimus",
+  "course": "Leaves the pelvis above piriformis"
+ },
+ "superior gluteal nerve": {
+  "from": "Sacral plexus (L4–S1)",
+  "motor": "Gluteus medius, gluteus minimus, tensor fasciae latae",
+  "course": "Above piriformis"
+ },
+ "superior lobe of left lung": {
+  "note": "Above and in front of the oblique fissure. Carries the cardiac notch and the lingula."
+ },
+ "superior lobe of right lung": {
+  "note": "Upper lobe, above the horizontal fissure. Has apical, posterior, and anterior segments."
+ },
+ "superior mesenteric artery": {
+  "from": "Abdominal aorta, at L1",
+  "supplies": "Lower duodenum through the first two-thirds of the transverse colon"
+ },
+ "superior mesenteric vein": {
+  "drains": "Small intestine, cecum, ascending and transverse colon",
+  "joins": "Splenic vein, forming the portal vein"
+ },
+ "superior nuchal line": {
+  "note": "Ridge out from the external occipital protuberance. Trapezius and sternocleidomastoid attach here."
+ },
+ "superior orbital fissure": {
+  "note": "Slit between the wings of the sphenoid for CN III, IV, V1, and VI."
+ },
+ "superior pubic ramus": {
+  "note": "Bar from the body of the pubis to the acetabulum, above the obturator foramen."
+ },
+ "superior sagittal sinus": {
+  "drains": "Top of the brain, and cerebrospinal fluid",
+  "joins": "Usually the right transverse sinus",
+  "course": "Along the upper edge of the falx cerebri"
+ },
+ "superior segmental bronchus of left lung": {
+  "note": "Serves the top segment of the inferior lobe."
+ },
+ "superior segmental bronchus of right lung": {
+  "note": "Serves the top segment of the inferior lobe. It points backward, so fluid collects here when someone lies on their back."
+ },
+ "superior vena cava": {
+  "from": "Right and left brachiocephalic veins",
+  "drains": "Head, neck, upper limbs, and chest",
+  "joins": "Right atrium"
+ },
+ "supraorbital foramen": {
+  "note": "Notch or hole above the orbit for the supraorbital nerve (V1) and vessels."
+ },
+ "suprarenal gland": {
+  "note": "Adrenal gland, on top of the kidney. The cortex makes steroid hormones; the medulla makes epinephrine."
+ },
+ "suprascapular nerve": {
+  "from": "Upper trunk of brachial plexus (C5–C6)",
+  "motor": "Supraspinatus and infraspinatus",
+  "sensory": "Shoulder joint",
+  "course": "Passes through the scapular notch"
+ },
+ "supraspinous fossa": {
+  "note": "Small hollow above the scapular spine. Supraspinatus arises here."
+ },
+ "supratrochlear artery": {
+  "from": "Ophthalmic artery",
+  "supplies": "Middle of the forehead and scalp"
+ },
+ "sural nerve": {
+  "from": "Tibial and common fibular nerves",
+  "sensory": "Back and side of the lower leg, lateral foot",
+  "course": "Beside the small saphenous vein"
+ },
+ "surgical neck of humerus": {
+  "note": "Narrowing below the tubercles and a common fracture site. The axillary nerve and posterior circumflex humeral artery wrap around it."
+ },
+ "suspensory ligament of lens": {
+  "note": "Fine fibers from the ciliary body to the lens. They slacken when the ciliary muscle contracts, so the lens rounds up for near vision."
+ },
+ "sympathetic trunk": {
+  "note": "Chain of ganglia beside the vertebral column. Carries sympathetic (\"fight or flight\") signals to the whole body."
+ },
+ "symphyseal surface": {
+  "note": "Medial face of the pubis, joined to the other side by the fibrocartilage of the pubic symphysis."
+ },
+ "talus": {
+  "note": "Ankle bone. Fits between the malleoli of the tibia and fibula and passes body weight to the calcaneus. No muscles attach to it."
+ },
+ "temporal bone": {
+  "note": "Side and base of the skull around the ear. Forms the jaw joint with the mandible."
+ },
+ "temporal lobe": {
+  "note": "Below the lateral sulcus. Handles hearing, memory, and, usually on the left, understanding speech."
+ },
+ "tenth rib": {
+  "note": "The last rib joined to the one above by cartilage (a false rib). Its head usually meets only T10."
+ },
+ "tentorium cerebelli": {
+  "note": "Fold of dura between the occipital lobes and the cerebellum. Holds the transverse sinuses along its edge."
+ },
+ "testis": {
+  "note": "Makes sperm and testosterone. Hangs in the scrotum, where it is cooler than the body."
+ },
+ "thalamus": {
+  "note": "Relay station for almost all sensory signals on their way to the cortex (smell is the exception)."
+ },
+ "third metacarpal bone": {
+  "note": "Behind the middle finger. Joins the capitate."
+ },
+ "third metatarsal bone": {
+  "note": "Behind the third toe. Joins the lateral cuneiform."
+ },
+ "third rib": {
+  "note": "True rib: its own cartilage reaches the sternum. A typical rib, joining the T2 and T3 vertebrae."
+ },
+ "third ventricle": {
+  "note": "Narrow space between the two halves of the thalamus. Drains through the cerebral aqueduct."
+ },
+ "thoracic aorta": {
+  "from": "Aortic arch, at T4",
+  "branches": "Posterior intercostal, bronchial, and esophageal arteries",
+  "continues as": "Abdominal aorta, at T12"
+ },
+ "thoracic cavity": {
+  "note": "The space inside the rib cage, above the diaphragm. Contains the two pleural cavities with the mediastinum between them."
+ },
+ "thymus": {
+  "note": "Behind the manubrium. T cells mature here; it is large in children and turns mostly to fat in adults."
+ },
+ "thyroid cartilage": {
+  "note": "Largest cartilage of the larynx. Its front ridge is the Adam's apple."
+ },
+ "thyroid gland": {
+  "note": "Butterfly-shaped gland in front of the trachea. Makes thyroid hormone (sets metabolism) and calcitonin."
+ },
+ "tibia": {
+  "note": "Shin bone, the medial, weight-bearing bone of the leg. Joins the femur at the knee and the talus at the ankle."
+ },
+ "tibial collateral ligament": {
+  "note": "Medial (MCL): from the femur to the tibia. Keeps the knee from bending inward."
+ },
+ "tibial nerve": {
+  "from": "Sciatic nerve",
+  "motor": "Most hamstrings, posterior leg, sole of the foot",
+  "branches": "Medial and lateral plantar nerves",
+  "course": "Behind the medial malleolus"
+ },
+ "tibial tuberosity": {
+  "note": "Bump on the front below the knee, where the patellar ligament attaches."
+ },
+ "tongue": {
+  "note": "Muscle for speech, chewing, and swallowing, moved by CN XII. Taste: CN VII on the front two-thirds, CN IX behind."
+ },
+ "trachea": {
+  "note": "Windpipe, held open by C-shaped rings of cartilage. Divides into the main bronchi at the level of the sternal angle."
+ },
+ "transtubercular plane": {
+  "note": "Horizontal plane through the tubercles of the iliac crests, at about L5. The lower line of the nine-region grid."
+ },
+ "transverse colon": {
+  "note": "Crosses the abdomen from the right to the left colic flexure, hanging from its own mesentery."
+ },
+ "transverse ligament of knee": {
+  "note": "Links the front edges of the two menisci."
+ },
+ "transverse plane": {
+  "note": "Horizontal plane that divides the body into upper (superior) and lower (inferior) parts. A cross-section."
+ },
+ "transverse process of atlas": {
+  "note": "Wide side projection of C1, with a transverse foramen for the vertebral artery."
+ },
+ "transverse process of c7": {
+  "note": "Large side projection of C7. Its transverse foramen is small and usually does not carry the vertebral artery."
+ },
+ "transverse process of lumbar vertebra": {
+  "note": "Long, thin side projection with no rib facet. Quadratus lumborum and psoas major attach to it."
+ },
+ "transverse process of thoracic vertebra": {
+  "note": "Side projection. On T1 to T10 it has a facet for the tubercle of a rib."
+ },
+ "transverse sinus": {
+  "drains": "Superior sagittal and straight sinuses",
+  "continues as": "Sigmoid sinus",
+  "course": "Around the edge of the tentorium cerebelli"
+ },
+ "trapezium bone": {
+  "note": "Distal row, at the base of the thumb. Its saddle joint with the first metacarpal lets the thumb cross the palm."
+ },
+ "trapezoid bone": {
+  "note": "Small, wedge-shaped, between the trapezium and capitate. Joins the second metacarpal."
+ },
+ "tricuspid valve": {
+  "note": "Right atrioventricular valve, with three cusps. Stops blood flowing back into the right atrium."
+ },
+ "trigeminal nerve": {
+  "number": "CN V",
+  "type": "Sensory and motor",
+  "does": "Feeling in the face; muscles of chewing",
+  "branches": "Ophthalmic (V1), maxillary (V2), mandibular (V3)"
+ },
+ "triquetrum bone": {
+  "note": "Proximal row, on the little-finger side, behind the pisiform."
+ },
+ "trochlea": {
+  "note": "Spool-shaped medial surface at the lower end of the humerus. Fits the trochlear notch of the ulna."
+ },
+ "trochlear nerve": {
+  "number": "CN IV",
+  "type": "Motor",
+  "does": "Superior oblique muscle of the eye",
+  "opening": "Superior orbital fissure"
+ },
+ "trochlear notch": {
+  "note": "C-shaped notch at the top of the ulna that grips the trochlea of the humerus."
+ },
+ "tubercle of rib": {
+  "note": "Bump on the back that meets the transverse process of the same-numbered vertebra."
+ },
+ "twelfth rib": {
+  "note": "Floating rib: usually the shortest of all, with no joint in front. Its head meets only T12, and it lies behind the kidney."
+ },
+ "tympanic membrane": {
+  "note": "Eardrum, between the outer and middle ear. Passes vibrations to the malleus."
+ },
+ "ulna": {
+  "note": "Medial (little-finger-side) bone of the forearm. Forms most of the elbow joint with the humerus."
+ },
+ "ulnar artery": {
+  "from": "Brachial artery",
+  "supplies": "Medial forearm and hand",
+  "continues as": "Superficial palmar arch"
+ },
+ "ulnar nerve": {
+  "from": "Medial cord (C8–T1)",
+  "motor": "Flexor carpi ulnaris, medial half of flexor digitorum profundus, most hand muscles",
+  "sensory": "Medial 1½ digits",
+  "course": "Behind the medial epicondyle"
+ },
+ "ulnar tuberosity": {
+  "note": "Rough area just below the coronoid process, where brachialis attaches."
+ },
+ "umbilical region": {
+  "note": "The middle region, around the navel. Holds much of the small intestine and part of the transverse colon."
+ },
+ "ureter": {
+  "note": "Muscular tube that carries urine from the kidney to the bladder. Runs down the front of psoas major."
+ },
+ "urethra": {
+  "note": "Carries urine out of the bladder. In males it also carries semen and has prostatic, membranous, and spongy parts."
+ },
+ "urinary bladder": {
+  "note": "Muscular bag behind the pubic symphysis that stores urine. The detrusor muscle in its wall empties it."
+ },
+ "uvula": {
+  "note": "Small, soft projection hanging from the middle of the soft palate."
+ },
+ "vagus nerve": {
+  "number": "CN X",
+  "type": "Sensory and motor",
+  "does": "Pharynx and larynx; parasympathetic to the heart, lungs, and gut",
+  "opening": "Jugular foramen"
+ },
+ "ventral body cavity": {
+  "note": "The large space at the front of the trunk. The diaphragm divides it into the thoracic and abdominopelvic cavities."
+ },
+ "ventral horn": {
+  "note": "Front part of the spinal cord's gray matter. Holds the motor neurons for skeletal muscle."
+ },
+ "ventral median fissure": {
+  "note": "Deep groove down the midline of the front of the spinal cord. Holds the anterior spinal artery at its opening."
+ },
+ "vermis": {
+  "note": "Middle strip of the cerebellum, between the two hemispheres. Coordinates the trunk."
+ },
+ "vertebra c3": {
+  "note": "Typical cervical vertebra: small body, forked spinous process, and transverse foramina. Level with the hyoid bone."
+ },
+ "vertebra c4": {
+  "note": "Typical cervical vertebra. The common carotid artery usually divides at about this level."
+ },
+ "vertebra c5": {
+  "note": "Typical cervical vertebra. Transverse foramina on each side carry the vertebral arteries."
+ },
+ "vertebra c6": {
+  "note": "Its large front (carotid) tubercle can be felt beside the cricoid cartilage. The larynx becomes the trachea at this level."
+ },
+ "vertebra c7": {
+  "note": "Vertebra prominens. Its long, usually unforked spinous process is easy to feel at the base of the neck."
+ },
+ "vertebra l1": {
+  "note": "Level with the pylorus. The spinal cord usually ends at the disc between L1 and L2."
+ },
+ "vertebra l2": {
+  "note": "Just below the usual end of the spinal cord. The right crus of the diaphragm reaches down to about L3."
+ },
+ "vertebra l3": {
+  "note": "Typical lumbar vertebra: large body, no rib facets. Near the level of the lowest part of the rib cage."
+ },
+ "vertebra l4": {
+  "note": "Level with the top of the iliac crests, a guide for spinal taps. The aorta divides here."
+ },
+ "vertebra l5": {
+  "note": "Largest vertebral body, wedge-shaped where it meets the sacrum. The inferior vena cava begins here."
+ },
+ "vertebra t1": {
+  "note": "First thoracic vertebra. Has a whole facet for the first rib and a half-facet for the second."
+ },
+ "vertebra t10": {
+  "note": "Usually has a single whole facet on each side for the tenth rib. The esophagus passes through the diaphragm at this level."
+ },
+ "vertebra t11": {
+  "note": "Single whole facet on each side for the eleventh rib, and none on the transverse processes."
+ },
+ "vertebra t12": {
+  "note": "Thoracic above and lumbar-like below. The aorta passes behind the diaphragm at this level."
+ },
+ "vertebra t2": {
+  "note": "Typical thoracic vertebra, near the level of the superior angle of the scapula."
+ },
+ "vertebra t3": {
+  "note": "Typical thoracic vertebra, near the level of the root of the scapular spine."
+ },
+ "vertebra t4": {
+  "note": "Typical thoracic vertebra. The disc below it is level with the sternal angle, where the trachea divides."
+ },
+ "vertebra t5": {
+  "note": "Typical thoracic vertebra: heart-shaped body, rib facets, and a long, downward-pointing spinous process."
+ },
+ "vertebra t6": {
+  "note": "Typical thoracic vertebra: heart-shaped body, rib facets, and a long, downward-pointing spinous process."
+ },
+ "vertebra t7": {
+  "note": "Typical thoracic vertebra, near the level of the inferior angle of the scapula."
+ },
+ "vertebra t8": {
+  "note": "Typical thoracic vertebra. The inferior vena cava passes through the diaphragm at this level."
+ },
+ "vertebra t9": {
+  "note": "Near the level of the joint between the body of the sternum and the xiphoid process."
+ },
+ "vertebral artery": {
+  "from": "Subclavian artery",
+  "supplies": "Spinal cord, brainstem, cerebellum",
+  "course": "Up the transverse foramina of C6–C1, then through the foramen magnum",
+  "continues as": "Basilar artery, once joined"
+ },
+ "vertebral canal": {
+  "note": "The tunnel through the stacked vertebrae. Holds the spinal cord, its coverings, and the roots of the spinal nerves."
+ },
+ "vestibule": {
+  "note": "Middle part of the inner ear. Senses gravity and straight-line movement."
+ },
+ "vestibulocochlear nerve": {
+  "number": "CN VIII",
+  "type": "Sensory",
+  "does": "Hearing and balance",
+  "opening": "Internal acoustic meatus"
+ },
+ "vitreous body": {
+  "note": "Clear gel that fills the eye behind the lens."
+ },
+ "vomer": {
+  "note": "Thin, plow-shaped bone that forms the lower back part of the nasal septum."
+ },
+ "xiphisternal joint": {
+  "note": "Where the body of the sternum meets the xiphoid process, at about T9."
+ },
+ "xiphoid process": {
+  "note": "Small lower tip of the sternum, cartilage in youth and bone later. A landmark in CPR: keep your hands above it."
+ },
+ "zygomatic bone": {
+  "note": "Cheekbone. Forms the outer wall of the orbit and part of the zygomatic arch."
+ },
+ "zygomatic process of temporal bone": {
+  "note": "Bar that meets the zygomatic bone to form the zygomatic arch (cheekbone)."
+ }
+}
