@@ -22,6 +22,8 @@ export interface Settings {
   deviceId: string | null;
   /** When progress last synced successfully (ISO time). */
   lastSync: string | null;
+  /** Exam day (`YYYY-MM-DD`) by practical name ("Practical 1"). */
+  examDates: Record<string, string>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -33,6 +35,7 @@ export const DEFAULT_SETTINGS: Settings = {
   activityBackfilled: false,
   deviceId: null,
   lastSync: null,
+  examDates: {},
 };
 
 export interface Store {

@@ -1,12 +1,13 @@
 import { targetNodes, type Item, type Side } from '../content/types.ts';
 import { describeHint, hintSteps, maskHint } from '../quiz/hint.ts';
-import { checkAnswer, type Mode, type Verdict } from '../quiz/match.ts';
-import { buildQueue, Session } from '../quiz/session.ts';
+import { checkAnswer, type Verdict } from '../quiz/match.ts';
+import { clock, pickStations, type StationResult } from '../quiz/practical.ts';
+import { buildQueue, practiceQueue, Session } from '../quiz/session.ts';
 import { hasSideWord, splitSide, withSide, type SideSlot } from '../quiz/side.ts';
 import { MISSED_SESSION_SIZE, troubleItems } from '../quiz/stats.ts';
 import { gradeFor, newCard, review } from '../srs/scheduler.ts';
 import type { ItemProgress, Settings } from '../storage/store.ts';
-import type { App, Cleanup } from './app.ts';
+import type { App, Cleanup, StudyOptions } from './app.ts';
 import { dayKey, h } from './dom.ts';
 import { LAYERS, type LayerId } from '../viewer/locator.ts';
 import { buildNameIndex } from '../viewer/labels.ts';
@@ -19,6 +20,9 @@ const CORRECT_PAUSE_MS = 900;
 const CLOSE_PAUSE_MS = 2200;
 const RETYPE_PAUSE_MS = 500;
 const TYPE_MS_PER_CHAR = 28;
+const DEFAULT_STATIONS = 25;
+const LOW_TIME_S = 10; // the station clock turns to its warning color
+const CLOCK_TICK_MS = 200;
 const COMPACT_HEIGHT_PX = 520; // below this visible height (e.g. phone keyboard open), hide the locator
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'retype' | 'done';
@@ -114,7 +118,11 @@ function setupSplit(stage: HTMLElement, divider: HTMLElement): void {
   });
 }
 
-export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = false): Cleanup {
+export function renderStudy(app: App, options: StudyOptions): Cleanup {
+  const { unitIds, mode, kind = 'review' } = options;
+  const missed = kind === 'missed';
+  const practice = kind === 'practice';
+  const practical = kind === 'practical';
   const maybeViewer = app.viewer;
   if (!maybeViewer) {
     queueMicrotask(() => app.go({ name: 'home' }));
@@ -133,6 +141,9 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   let requeueOnAdvance = false;
   let slot: SideSlot = splitSide('');
   let picked: Side | null = null;
+  const practiced: string[] = [];
+  const results: StationResult[] = [];
+  let ticker: ReturnType<typeof setInterval> | undefined;
 
   const units = app.units.filter((u) => unitIds.includes(u.id));
   const modelOf = new Map<string, string>();
@@ -140,6 +151,8 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const items = units.flatMap((u) => u.items);
 
   const counter = h('span', { className: 'muted' });
+  const stationClock = h('span', { className: 'station-clock', role: 'timer', hidden: true });
+  stationClock.setAttribute('aria-label', 'Time left');
   const warning = h('div', { className: 'banner error', role: 'alert', hidden: true });
   const viewerBox = h('div', { className: 'viewer' });
   const locatorBox = h('div', { className: 'locator', title: 'Where this is in the body' });
@@ -158,9 +171,10 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   const input = h('input', { type: 'text', className: 'type-input', autocomplete: 'off', spellcheck: false, disabled: true });
   input.setAttribute('autocapitalize', 'off');
   input.setAttribute('aria-label', 'Your answer');
-  const entry = h('div', { className: 'type-entry' }, line, input);
-  const check = h('button', { textContent: 'Check ↵', ariaLabel: 'Check answer', disabled: true });
-  const moreHint = h('button', { textContent: 'More hint', disabled: true });
+  // A practical shows no blanks, so the line itself is marked as the place to type.
+  const entry = h('div', { className: practical ? 'type-entry open' : 'type-entry' }, line, input);
+  const check = h('button', { textContent: practical ? 'Next ↵' : 'Check ↵', ariaLabel: practical ? 'Next station' : 'Check answer', disabled: true });
+  const moreHint = h('button', { textContent: 'More hint', disabled: true, hidden: practice || practical });
   // The side is picked here rather than typed into the blanks, whose length would give it away (Right/Left).
   const pickLeft = h('button', { className: 'side-btn', textContent: '← Left', title: 'Left (← key)' });
   const pickRight = h('button', { className: 'side-btn', textContent: 'Right →', title: 'Right (→ key)' });
@@ -196,13 +210,20 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     saveSpin(spinning);
   };
 
+  const spelling = mode === 'strict' ? 'Strict spelling' : 'Lenient spelling';
+  const heading = {
+    review: spelling,
+    missed: `Missed most · ${spelling}`,
+    practice: 'Practice with names',
+    practical: options.title ?? 'Timed practical',
+  }[kind];
   const studyEl = h('main', { className: 'study' },
-    h('h1', { className: 'sr-only', textContent: 'Study' }),
+    h('h1', { className: 'sr-only', textContent: practical ? 'Timed practical' : practice ? 'Practice with names' : 'Study' }),
     spoken,
     stage,
     h('div', { className: 'study-top' },
-      h('strong', { textContent: `${missed ? 'Missed most · ' : ''}${mode === 'strict' ? 'Strict spelling' : 'Lenient spelling'}` }),
-      counter,
+      h('strong', { textContent: heading }),
+      h('span', { className: 'station-count' }, counter, stationClock),
       h('div', { className: 'row' }, spinBtn, h('button', { textContent: 'Exit', onclick: () => app.go({ name: 'home' }) })),
     ),
     warning,
@@ -234,6 +255,11 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   };
   describeViews(null);
   if (body) {
+    resetPieces.onclick = () => body.resetPieces();
+    body.onMovedChange = (moved) => (resetPieces.hidden = !moved);
+    body.setDragMode(dragMode);
+  }
+  if (body && !practical) { // tapping a piece names it, which would give away answers in a practical
     body.setNames(buildNameIndex(app.units));
     const setMode = (mode: 'move' | 'spin') => {
       dragMode = mode;
@@ -242,8 +268,6 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
       body.setDragMode(mode);
     };
     modeBtn.onclick = () => setMode(dragMode === 'move' ? 'spin' : 'move');
-    resetPieces.onclick = () => body.resetPieces();
-    body.onMovedChange = (moved) => (resetPieces.hidden = !moved);
     let selectedKey: string | null = null;
     let movable = false;
     // Move/Spin only does anything while the body is spread and the piece can be moved.
@@ -387,18 +411,57 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
   function finish(message = `Session complete: ${answered} answers.`): void {
     phase = 'done';
     counter.textContent = '';
-    const home = h('button', { className: 'primary', textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) });
-    panel.replaceChildren(h('p', { textContent: message }), home);
+    const home = h('button', { textContent: 'Back to home', onclick: () => app.go({ name: 'home' }) });
+    const buttons = [home];
+    if (practiced.length > 0) {
+      const test = () => app.go({ name: 'study', unitIds, mode, kind: 'review', itemIds: practiced });
+      buttons.unshift(h('button', { textContent: 'Now test me on these', onclick: test }));
+    }
+    buttons[0].className = 'primary';
+    panel.replaceChildren(h('p', { textContent: message }), ...buttons);
     spoken.textContent = message;
-    home.focus();
+    buttons[0].focus();
+  }
+
+  /** Every item has been shown (or skipped). */
+  function complete(): void {
+    if (practical && results.length > 0) app.go({ name: 'practical-results', results, options });
+    else if (practical || (practice && practiced.length === 0)) finish('None of these structures could be shown.');
+    else if (practice) finish(`Practice complete: ${practiced.length} name${practiced.length === 1 ? '' : 's'} typed.`);
+    else finish();
+  }
+
+  function stopClock(): void {
+    clearInterval(ticker);
+    stationClock.hidden = true;
+    stationClock.classList.remove('low');
+  }
+
+  /** Counts down this station's time, then grades whatever has been typed. */
+  function startClock(seconds: number): void {
+    const end = performance.now() + seconds * 1000;
+    const tick = () => {
+      const left = (end - performance.now()) / 1000;
+      stationClock.textContent = clock(left);
+      if (left <= LOW_TIME_S && !stationClock.classList.contains('low')) {
+        stationClock.classList.add('low');
+        spoken.textContent = `${LOW_TIME_S} seconds left.`;
+      }
+      if (left <= 0) gradeStation();
+    };
+    stationClock.hidden = false;
+    ticker = setInterval(tick, CLOCK_TICK_MS);
+    tick();
   }
 
   async function showItem(): Promise<void> {
     if (!alive) return;
     clearTimeout(pending);
     const item = session.current();
-    counter.textContent = `${session.remaining()} left`;
-    if (!item) return finish();
+    // Skipped items leave the queue without a result, so the total shrinks and the numbers stay in step.
+    const station = `Station ${results.length + 1} of ${results.length + session.remaining()}`;
+    counter.textContent = practical ? station : `${session.remaining()} left`;
+    if (!item) return complete();
 
     phase = 'loading';
     setInputs(false);
@@ -428,14 +491,25 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     revealed = 1;
     slot = splitSide(item.answer);
     sidePick.hidden = slot.side === null;
-    setPicked(null);
-    setGuide(maskHint(slot.name, revealed), true);
-    describeViews(null);
-    spoken.textContent = `Name this structure. ${describeHint(guide)}.${slot.side === null ? '' : ' Pick Left or Right too.'}`;
-    phase = 'answer';
+    if (practice) {
+      setPicked(slot.side);
+      setGuide(slot.name, true);
+      describeViews(item.answer);
+      viewer.body?.setRevealed(item.answer);
+      spoken.textContent = `This is ${item.answer}. Type ${slot.name}.`;
+      phase = 'retype';
+    } else {
+      setPicked(null);
+      setGuide(practical ? '' : maskHint(slot.name, revealed), true);
+      describeViews(null);
+      const ask = practical ? `${station}. Name this structure.` : `Name this structure. ${describeHint(guide)}.`;
+      spoken.textContent = `${ask}${slot.side === null ? '' : ' Pick Left or Right too.'}`;
+      phase = 'answer';
+    }
     setInputs(true);
     input.focus();
     renderLine();
+    if (practical && options.seconds) startClock(options.seconds);
   }
 
   async function record(item: Item, verdict: Verdict): Promise<void> {
@@ -463,6 +537,30 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     }
   }
 
+  /** Counts an answer in the practice log only, leaving the review schedule alone. */
+  async function logActivity(correct: boolean): Promise<void> {
+    answered += 1;
+    if (answered % 20 === 0) void app.sync.request();
+    try {
+      await app.store.addActivity(dayKey(new Date()), correct);
+    } catch {
+      showWarning('Your practice could not be saved on this device.');
+    }
+  }
+
+  /** Records a practical station as it stands (blank counts as wrong) and moves on. */
+  function gradeStation(): void {
+    const item = session.current();
+    if (!item || phase !== 'answer') return;
+    phase = 'loading';
+    stopClock();
+    const typed = input.value.trim() ? withSide(input.value, picked, item.answer) : '';
+    const verdict: Verdict = typed ? checkAnswer(typed, item, mode) : 'wrong';
+    results.push({ itemId: item.id, answer: item.answer, typed, verdict });
+    void logActivity(verdict === 'correct');
+    next(false);
+  }
+
   function next(requeue: boolean): void {
     if (!alive) return;
     clearTimeout(pending);
@@ -486,6 +584,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
         setFeedback('close', 'Pick Left or Right (← →), then press Enter.');
         return;
       }
+      if (practical) return gradeStation();
       const verdict: Verdict = dontKnow ? 'wrong' : checkAnswer(withSide(input.value, picked, item.answer), item, mode);
       phase = verdict === 'wrong' ? 'retype' : 'feedback';
       describeViews(item.answer);
@@ -517,7 +616,11 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
       if (checkAnswer(withSide(input.value, slot.side, item.answer), item, 'strict') === 'correct') {
         setFeedback('correct', '✓ Got it');
         phase = 'feedback';
-        requeueOnAdvance = true;
+        requeueOnAdvance = !practice;
+        if (practice) {
+          practiced.push(item.id);
+          void logActivity(true);
+        }
         pending = setTimeout(() => next(requeueOnAdvance), RETYPE_PAUSE_MS);
       } else {
         input.classList.remove('shake');
@@ -528,13 +631,16 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     }
   }
 
+  // Holding Enter down would otherwise run through several stations as blanks.
+  const heldInPractical = (e: KeyboardEvent) => practical && e.repeat;
+
   input.addEventListener('keydown', (e) => {
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && phase === 'answer' && slot.side !== null) {
       e.preventDefault(); // the caret isn't shown moving anyway; the arrows pick the side
       pick(e.key === 'ArrowLeft' ? 'left' : 'right');
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      void submit();
+      if (!heldInPractical(e)) void submit();
     }
   });
   input.addEventListener('input', renderLine);
@@ -550,7 +656,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     if (target && !slider && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
     if (e.key === 'Enter') {
       e.preventDefault();
-      void submit();
+      if (!heldInPractical(e)) void submit();
     } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && phase === 'answer' && slot.side !== null) {
       e.preventDefault();
       pick(e.key === 'ArrowLeft' ? 'left' : 'right');
@@ -576,15 +682,18 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     if (!alive) return;
     const now = new Date();
     const usedToday = settings.newToday.date === dayKey(now) ? settings.newToday.count : 0;
-    session = new Session(
-      missed
-        ? troubleItems(items, progress, MISSED_SESSION_SIZE)
-        : buildQueue(items, progress, now, settings.newPerDay - usedToday),
-    );
+    const chosen = options.itemIds?.flatMap((id) => items.find((i) => i.id === id) ?? []);
+    let queue: Item[];
+    if (practical) queue = pickStations(chosen ?? items, options.stations ?? DEFAULT_STATIONS);
+    else if (missed) queue = troubleItems(items, progress, MISSED_SESSION_SIZE);
+    else if (chosen) queue = chosen;
+    else if (practice) queue = practiceQueue(items, progress);
+    else queue = buildQueue(items, progress, now, settings.newPerDay - usedToday);
+    session = new Session(queue);
     if (session.remaining() === 0) {
-      finish(missed
-        ? 'No missed items in these units yet.'
-        : 'Nothing is due right now. Come back later, or raise "New items per day" in Settings.');
+      if (missed) finish('No missed items in these units yet.');
+      else if (practice || practical || chosen) finish('There are no structures to show here.');
+      else finish('Nothing is due right now. Come back later, or raise "New items per day" in Settings.');
       return;
     }
     await showItem();
@@ -594,6 +703,7 @@ export function renderStudy(app: App, unitIds: string[], mode: Mode, missed = fa
     alive = false;
     if (answered > 0) void app.sync.request();
     clearTimeout(pending);
+    clearInterval(ticker);
     visible?.removeEventListener('resize', fitToVisibleArea);
     visible?.removeEventListener('scroll', fitToVisibleArea);
     document.removeEventListener('keydown', typeAnywhere);

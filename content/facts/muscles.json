@@ -1,0 +1,1013 @@
+{
+  "trapezius": {
+    "origin": "Superior nuchal line, external occipital protuberance, nuchal ligament, spinous processes of C7–T12",
+    "insertion": "Lateral third of clavicle, acromion, and spine of scapula",
+    "nerve": "Accessory nerve (CN XI), motor; C3–C4, sensory",
+    "action": "Upper fibers elevate, middle retract, and lower depress the scapula; upper and lower together rotate it upward"
+  },
+  "latissimus dorsi": {
+    "origin": "Spinous processes of T7–T12, thoracolumbar fascia, iliac crest, and lower 3–4 ribs",
+    "insertion": "Floor of intertubercular groove of humerus",
+    "nerve": "Thoracodorsal nerve (C6–C8)",
+    "action": "Extends, adducts, and medially rotates the arm"
+  },
+  "levator scapulae": {
+    "origin": "Transverse processes of C1–C4",
+    "insertion": "Medial border of scapula, above the spine",
+    "nerve": "Dorsal scapular nerve (C5) and branches of C3–C4",
+    "action": "Elevates the scapula and tilts the glenoid cavity downward"
+  },
+  "rhomboid major": {
+    "origin": "Spinous processes of T2–T5",
+    "insertion": "Medial border of scapula, from the spine to the inferior angle",
+    "nerve": "Dorsal scapular nerve",
+    "action": "Retracts the scapula, rotates it downward, and holds it to the thoracic wall"
+  },
+  "rhomboid minor": {
+    "origin": "Nuchal ligament and spinous processes of C7–T1",
+    "insertion": "Medial border of scapula, at the level of the spine",
+    "nerve": "Dorsal scapular nerve",
+    "action": "Retracts the scapula, rotates it downward, and holds it to the thoracic wall"
+  },
+  "deltoid": {
+    "origin": "Lateral third of clavicle, acromion, and spine of scapula",
+    "insertion": "Deltoid tuberosity of humerus",
+    "nerve": "Axillary nerve (C5–C6)",
+    "action": "Middle fibers abduct the arm; anterior flex and medially rotate; posterior extend and laterally rotate"
+  },
+  "supraspinatus": {
+    "origin": "Supraspinous fossa of scapula",
+    "insertion": "Greater tubercle of humerus (superior facet)",
+    "nerve": "Suprascapular nerve",
+    "action": "Starts abduction of the arm (about the first 15°), then assists the deltoid; rotator cuff stabilizer"
+  },
+  "infraspinatus": {
+    "origin": "Infraspinous fossa of scapula",
+    "insertion": "Greater tubercle of humerus (middle facet)",
+    "nerve": "Suprascapular nerve (C5–C6)",
+    "action": "Laterally rotates the arm; rotator cuff stabilizer"
+  },
+  "teres minor": {
+    "origin": "Upper part of lateral border of scapula (posterior surface)",
+    "insertion": "Greater tubercle of humerus (inferior facet)",
+    "nerve": "Axillary nerve (C5–C6)",
+    "action": "Laterally rotates the arm; rotator cuff stabilizer"
+  },
+  "teres major": {
+    "origin": "Posterior surface of inferior angle of scapula",
+    "insertion": "Medial lip of intertubercular groove of humerus",
+    "nerve": "Lower subscapular nerve",
+    "action": "Adducts, medially rotates, and helps extend the arm"
+  },
+  "subscapularis": {
+    "origin": "Subscapular fossa of scapula",
+    "insertion": "Lesser tubercle of humerus",
+    "nerve": "Upper and lower subscapular nerves",
+    "action": "Medially rotates and adducts the arm; rotator cuff stabilizer"
+  },
+  "serratus anterior": {
+    "origin": "Outer surfaces of the upper 8–9 ribs",
+    "insertion": "Medial border of scapula (costal surface)",
+    "nerve": "Long thoracic nerve (C5–C7)",
+    "action": "Protracts the scapula, rotates it upward, and holds it against the thoracic wall"
+  },
+  "serratus posterior superior": {
+    "origin": "Nuchal ligament and spinous processes of C7–T3",
+    "insertion": "Upper borders of ribs 2–5",
+    "nerve": "Intercostal nerves (T2–T5)",
+    "action": "Elevates ribs 2–5"
+  },
+  "serratus posterior inferior": {
+    "origin": "Spinous processes of T11–L2",
+    "insertion": "Lower borders of ribs 9–12",
+    "nerve": "Anterior rami of T9–T12 (lower intercostal and subcostal nerves)",
+    "action": "Depresses ribs 9–12"
+  },
+  "pectoralis major": {
+    "origin": "Medial half of clavicle, sternum, upper 6 costal cartilages, and external oblique aponeurosis",
+    "insertion": "Lateral lip of intertubercular groove of humerus",
+    "nerve": "Lateral and medial pectoral nerves",
+    "action": "Adducts and medially rotates the arm; clavicular head flexes it, sternocostal head extends the flexed arm"
+  },
+  "pectoralis minor": {
+    "origin": "Ribs 3–5, near their costal cartilages",
+    "insertion": "Coracoid process of scapula",
+    "nerve": "Medial pectoral nerve",
+    "action": "Stabilizes the scapula by pulling it forward and down against the thoracic wall"
+  },
+  "subclavius": {
+    "origin": "Junction of rib 1 and its costal cartilage",
+    "insertion": "Inferior surface of middle third of clavicle",
+    "nerve": "Nerve to subclavius",
+    "action": "Anchors and depresses the clavicle"
+  },
+  "splenius capitis": {
+    "origin": "Lower nuchal ligament and spinous processes of C7–T3",
+    "insertion": "Mastoid process and occipital bone",
+    "nerve": "Posterior rami of C3–C4",
+    "action": "Together extend the head; one side laterally flexes and rotates it to the same side"
+  },
+  "splenius cervicis": {
+    "origin": "Spinous processes of T3–T6",
+    "insertion": "Transverse processes of C1–C3",
+    "nerve": "Posterior rami of lower cervical spinal nerves",
+    "action": "Together extend the neck; one side laterally flexes and rotates it to the same side"
+  },
+  "spinalis": {
+    "origin": "Spinous processes of upper lumbar, lower thoracic, and C7 vertebrae; nuchal ligament",
+    "insertion": "Spinous processes of upper thoracic and cervical vertebrae",
+    "nerve": "Posterior rami of spinal nerves",
+    "action": "Together extend the vertebral column; one side laterally flexes it"
+  },
+  "longissimus": {
+    "origin": "Common erector spinae tendon (sacrum, iliac crest, lumbar spines); transverse processes higher up",
+    "insertion": "Lower ribs, thoracic and cervical transverse processes, and mastoid process",
+    "nerve": "Posterior rami of spinal nerves",
+    "action": "Together extend the vertebral column and head; one side laterally flexes them"
+  },
+  "iliocostalis": {
+    "origin": "Common erector spinae tendon (sacrum, iliac crest, lumbar spines); ribs higher up",
+    "insertion": "Angles of ribs and cervical transverse processes",
+    "nerve": "Posterior rami of spinal nerves",
+    "action": "Together extend the vertebral column; one side laterally flexes it"
+  },
+  "semispinalis": {
+    "origin": "Transverse processes of cervical and thoracic vertebrae (about C4–T10)",
+    "insertion": "Spinous processes 4–6 segments above (C2–T4) and occipital bone",
+    "nerve": "Posterior rami of spinal nerves",
+    "action": "Extends the head and vertebral column and rotates them to the opposite side"
+  },
+  "multifidus": {
+    "origin": "Sacrum, posterior ilium, lumbar mammillary, thoracic transverse, and C4–C7 articular processes",
+    "insertion": "Spinous processes 2–4 segments above",
+    "nerve": "Posterior rami of spinal nerves",
+    "action": "Stabilizes the vertebral column; helps extend it and rotate it to the opposite side"
+  },
+  "rotatores": {
+    "origin": "Transverse processes of vertebrae (best developed in the thoracic region)",
+    "insertion": "Lamina and spinous process of the vertebrae just above",
+    "nerve": "Posterior rami of spinal nerves",
+    "action": "Stabilize the vertebrae; help extend and rotate the column; sense position (proprioception)"
+  },
+  "levatores costarum": {
+    "origin": "Transverse processes of C7–T11",
+    "insertion": "The rib just below",
+    "nerve": "Posterior rami of C8–T11",
+    "action": "Elevate the ribs"
+  },
+  "interspinales": {
+    "origin": "Spinous process of one vertebra",
+    "insertion": "Spinous process of the next vertebra",
+    "nerve": "Posterior rami of spinal nerves",
+    "action": "Stabilize the vertebral column; help extend it"
+  },
+  "intertransversarii": {
+    "origin": "Transverse process of one vertebra",
+    "insertion": "Transverse process of the next vertebra",
+    "nerve": "Anterior and posterior rami of spinal nerves",
+    "action": "Laterally flex and stabilize the vertebral column"
+  },
+  "long head of biceps brachii": {
+    "origin": "Supraglenoid tubercle of scapula",
+    "insertion": "Radial tuberosity, and forearm fascia via the bicipital aponeurosis",
+    "nerve": "Musculocutaneous nerve (C5–C6)",
+    "action": "Supinates the forearm and flexes the elbow; weakly flexes the shoulder"
+  },
+  "short head of biceps brachii": {
+    "origin": "Tip of coracoid process of scapula",
+    "insertion": "Radial tuberosity, and forearm fascia via the bicipital aponeurosis",
+    "nerve": "Musculocutaneous nerve (C5–C6)",
+    "action": "Supinates the forearm and flexes the elbow; weakly flexes the shoulder"
+  },
+  "long head of triceps brachii": {
+    "origin": "Infraglenoid tubercle of scapula",
+    "insertion": "Olecranon of ulna",
+    "nerve": "Radial nerve (C6–C8)",
+    "action": "Extends the elbow; also helps extend and adduct the arm at the shoulder"
+  },
+  "lateral head of triceps brachii": {
+    "origin": "Posterior humerus, above the radial groove",
+    "insertion": "Olecranon of ulna",
+    "nerve": "Radial nerve (C6–C8)",
+    "action": "Extends the elbow"
+  },
+  "medial head of triceps brachii": {
+    "origin": "Posterior humerus, below the radial groove",
+    "insertion": "Olecranon of ulna",
+    "nerve": "Radial nerve (C6–C8)",
+    "action": "Extends the elbow"
+  },
+  "coracobrachialis": {
+    "origin": "Tip of coracoid process of scapula",
+    "insertion": "Middle third of medial surface of humerus",
+    "nerve": "Musculocutaneous nerve (C5–C7)",
+    "action": "Flexes and adducts the arm"
+  },
+  "brachialis": {
+    "origin": "Distal half of anterior surface of humerus",
+    "insertion": "Coronoid process and tuberosity of ulna",
+    "nerve": "Musculocutaneous nerve (small part often from the radial nerve)",
+    "action": "Main flexor of the elbow, in every forearm position"
+  },
+  "anconeus": {
+    "origin": "Lateral epicondyle of humerus",
+    "insertion": "Lateral olecranon and upper posterior ulna",
+    "nerve": "Radial nerve",
+    "action": "Helps the triceps extend the elbow; stabilizes the elbow joint"
+  },
+  "pronator teres": {
+    "origin": "Medial epicondyle of humerus and coronoid process of ulna",
+    "insertion": "Middle of lateral surface of radius",
+    "nerve": "Median nerve (C6–C7)",
+    "action": "Pronates the forearm and helps flex the elbow"
+  },
+  "flexor carpi radialis": {
+    "origin": "Medial epicondyle of humerus",
+    "insertion": "Base of 2nd metacarpal (often also 3rd)",
+    "nerve": "Median nerve (C6–C7)",
+    "action": "Flexes and abducts the wrist"
+  },
+  "palmaris longus": {
+    "origin": "Medial epicondyle of humerus",
+    "insertion": "Flexor retinaculum and palmar aponeurosis",
+    "nerve": "Median nerve",
+    "action": "Flexes the wrist and tightens the palmar aponeurosis"
+  },
+  "flexor carpi ulnaris": {
+    "origin": "Medial epicondyle of humerus; olecranon and posterior border of ulna",
+    "insertion": "Pisiform, hook of hamate, and base of 5th metacarpal",
+    "nerve": "Ulnar nerve",
+    "action": "Flexes and adducts the wrist"
+  },
+  "flexor digitorum superficialis": {
+    "origin": "Medial epicondyle of humerus, coronoid process of ulna, and anterior border of radius",
+    "insertion": "Middle phalanges of digits 2–5",
+    "nerve": "Median nerve",
+    "action": "Flexes the PIP joints of digits 2–5; also flexes the MCP joints and wrist"
+  },
+  "flexor digitorum profundus": {
+    "origin": "Upper three-quarters of medial and anterior ulna, and interosseous membrane",
+    "insertion": "Bases of distal phalanges of digits 2–5",
+    "nerve": "Lateral half: anterior interosseous (median) nerve; medial half: ulnar nerve (C8–T1)",
+    "action": "Flexes the DIP joints of digits 2–5; helps flex the MCP joints and wrist"
+  },
+  "flexor pollicis longus": {
+    "origin": "Anterior surface of radius and interosseous membrane",
+    "insertion": "Base of distal phalanx of thumb",
+    "nerve": "Anterior interosseous nerve, from the median nerve (C8–T1)",
+    "action": "Flexes the interphalangeal and MCP joints of the thumb"
+  },
+  "brachioradialis": {
+    "origin": "Upper part of lateral supracondylar ridge of humerus",
+    "insertion": "Lateral side of distal radius, just above the styloid process",
+    "nerve": "Radial nerve",
+    "action": "Flexes the elbow, strongest with the forearm midway between pronation and supination"
+  },
+  "extensor carpi radialis longus": {
+    "origin": "Lateral supracondylar ridge of humerus",
+    "insertion": "Base of 2nd metacarpal",
+    "nerve": "Radial nerve (C6–C7)",
+    "action": "Extends and abducts the wrist"
+  },
+  "extensor carpi radialis brevis": {
+    "origin": "Lateral epicondyle of humerus",
+    "insertion": "Base of 3rd metacarpal",
+    "nerve": "Deep branch of radial nerve (C7–C8)",
+    "action": "Extends and abducts the wrist"
+  },
+  "extensor digitorum": {
+    "origin": "Lateral epicondyle of humerus",
+    "insertion": "Extensor expansions of digits 2–5",
+    "nerve": "Posterior interosseous nerve, from the radial nerve (C7–C8)",
+    "action": "Extends digits 2–5, mainly at the MCP joints; helps extend the wrist"
+  },
+  "extensor digiti minimi": {
+    "origin": "Lateral epicondyle of humerus",
+    "insertion": "Extensor expansion of 5th digit",
+    "nerve": "Posterior interosseous nerve, from the radial nerve (C7–C8)",
+    "action": "Extends the little finger; helps extend the wrist"
+  },
+  "extensor carpi ulnaris": {
+    "origin": "Lateral epicondyle of humerus and posterior border of ulna",
+    "insertion": "Base of 5th metacarpal",
+    "nerve": "Posterior interosseous nerve, from the radial nerve (C7–C8)",
+    "action": "Extends and adducts the wrist"
+  },
+  "supinator": {
+    "origin": "Lateral epicondyle of humerus, elbow ligaments, and supinator fossa and crest of ulna",
+    "insertion": "Proximal third of radius (lateral, posterior, and anterior surfaces)",
+    "nerve": "Deep branch of radial nerve",
+    "action": "Supinates the forearm"
+  },
+  "abductor pollicis longus": {
+    "origin": "Posterior surfaces of ulna, radius, and interosseous membrane",
+    "insertion": "Base of 1st metacarpal",
+    "nerve": "Posterior interosseous nerve, from the radial nerve (C7–C8)",
+    "action": "Abducts the thumb and extends it at the carpometacarpal joint"
+  },
+  "extensor pollicis brevis": {
+    "origin": "Posterior surfaces of radius and interosseous membrane",
+    "insertion": "Base of proximal phalanx of thumb",
+    "nerve": "Posterior interosseous nerve, from the radial nerve (C7–C8)",
+    "action": "Extends the thumb at the MCP and carpometacarpal joints"
+  },
+  "extensor pollicis longus": {
+    "origin": "Posterior surfaces of middle third of ulna and interosseous membrane",
+    "insertion": "Base of distal phalanx of thumb",
+    "nerve": "Posterior interosseous nerve, from the radial nerve (C7–C8)",
+    "action": "Extends every thumb joint, including the interphalangeal joint"
+  },
+  "extensor indicis": {
+    "origin": "Posterior surfaces of distal ulna and interosseous membrane",
+    "insertion": "Extensor expansion of 2nd digit",
+    "nerve": "Posterior interosseous nerve, from the radial nerve (C7–C8)",
+    "action": "Extends the index finger; helps extend the wrist"
+  },
+  "abductor pollicis brevis": {
+    "origin": "Flexor retinaculum and tubercles of scaphoid and trapezium",
+    "insertion": "Lateral side of base of proximal phalanx of thumb",
+    "nerve": "Recurrent branch of median nerve (C8–T1)",
+    "action": "Abducts the thumb and helps with opposition"
+  },
+  "flexor pollicis brevis": {
+    "origin": "Flexor retinaculum and tubercle of trapezium",
+    "insertion": "Lateral side of base of proximal phalanx of thumb",
+    "nerve": "Recurrent branch of median nerve (C8–T1); deep head usually by deep branch of ulnar nerve",
+    "action": "Flexes the thumb at the MCP joint"
+  },
+  "opponens pollicis": {
+    "origin": "Flexor retinaculum and tubercle of trapezium",
+    "insertion": "Lateral side of 1st metacarpal",
+    "nerve": "Recurrent branch of median nerve (C8–T1)",
+    "action": "Opposes the thumb by flexing and medially rotating the 1st metacarpal"
+  },
+  "adductor pollicis": {
+    "origin": "Oblique head: capitate and bases of metacarpals 2–3; transverse head: shaft of 3rd metacarpal",
+    "insertion": "Medial side of base of proximal phalanx of thumb",
+    "nerve": "Deep branch of ulnar nerve (C8–T1)",
+    "action": "Adducts the thumb toward the palm"
+  },
+  "hypothenar muscles": {
+    "origin": "Abductor: pisiform; flexor and opponens digiti minimi: hook of hamate and flexor retinaculum",
+    "insertion": "Abductor and flexor: base of 5th proximal phalanx; opponens: medial side of 5th metacarpal",
+    "nerve": "Deep branch of ulnar nerve (C8–T1)",
+    "action": "Abduct, flex, and oppose the little finger, each as its name says"
+  },
+  "lumbricals": {
+    "origin": "Tendons of flexor digitorum profundus",
+    "insertion": "Lateral sides of extensor expansions of digits 2–5",
+    "nerve": "Lateral two: median nerve; medial two: deep branch of ulnar nerve",
+    "action": "Flex the MCP joints and extend the interphalangeal joints of digits 2–5"
+  },
+  "palmar interossei": {
+    "origin": "Palmar surfaces of metacarpals 2, 4, and 5",
+    "insertion": "Extensor expansions and proximal phalanges of digits 2, 4, and 5",
+    "nerve": "Deep branch of ulnar nerve (C8–T1)",
+    "action": "Adduct the digits (PAD); help flex the MCP joints and extend the interphalangeal joints"
+  },
+  "dorsal interossei": {
+    "origin": "Adjacent sides of two metacarpals (two heads each)",
+    "insertion": "Extensor expansions and proximal phalanges of digits 2–4",
+    "nerve": "Deep branch of ulnar nerve (C8–T1)",
+    "action": "Abduct the digits (DAB); help flex the MCP joints and extend the interphalangeal joints"
+  },
+  "flexor retinaculum": {
+    "note": "Fibrous band across the front of the wrist; roofs the carpal tunnel over the median nerve and long flexor tendons."
+  },
+  "extensor retinaculum": {
+    "note": "Fibrous band across the back of the wrist; holds the extensor tendons down so they don't bowstring."
+  },
+  "diaphragm": {
+    "origin": "Xiphoid process, lower 6 ribs and costal cartilages, and lumbar vertebrae (crura, L1–L3)",
+    "insertion": "Central tendon",
+    "nerve": "Phrenic nerve (C3–C5)",
+    "action": "Main muscle of inspiration: contracts and flattens, enlarging the thoracic cavity"
+  },
+  "external intercostal muscles": {
+    "origin": "Lower border of the rib above",
+    "insertion": "Upper border of the rib below",
+    "nerve": "Intercostal nerves",
+    "action": "Elevate the ribs during inspiration"
+  },
+  "internal intercostal muscles": {
+    "origin": "Costal groove of the rib above",
+    "insertion": "Upper border of the rib below",
+    "nerve": "Intercostal nerves",
+    "action": "Depress the ribs during forced expiration"
+  },
+  "innermost intercostal muscles": {
+    "origin": "Medial edge of the costal groove of the rib above",
+    "insertion": "Upper border of the rib below",
+    "nerve": "Intercostal nerves",
+    "action": "Depress the ribs during forced expiration, with the internal intercostals"
+  },
+  "transversus thoracis": {
+    "origin": "Posterior surface of lower sternum and xiphoid process, and nearby costal cartilages",
+    "insertion": "Internal surfaces of costal cartilages 2–6",
+    "nerve": "Intercostal nerves",
+    "action": "Weakly depresses the ribs during expiration"
+  },
+  "rectus abdominis": {
+    "origin": "Pubic crest and pubic symphysis",
+    "insertion": "Xiphoid process and costal cartilages 5–7",
+    "nerve": "Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)",
+    "action": "Flexes the trunk, compresses the abdomen, and stabilizes the pelvis"
+  },
+  "external abdominal oblique": {
+    "origin": "External surfaces of ribs 5–12",
+    "insertion": "Linea alba, pubic tubercle, and anterior iliac crest",
+    "nerve": "Thoracoabdominal nerves (T7–T11) and subcostal nerve (T12)",
+    "action": "Together flex the trunk and compress the abdomen; one side rotates the trunk to the opposite side"
+  },
+  "internal abdominal oblique": {
+    "origin": "Thoracolumbar fascia, iliac crest, and inguinal ligament",
+    "insertion": "Ribs 10–12, linea alba, and pubis (via conjoint tendon)",
+    "nerve": "Thoracoabdominal (T7–T11), subcostal (T12), iliohypogastric and ilioinguinal (L1) nerves",
+    "action": "Together compress the abdomen and flex the trunk; one side rotates the trunk to the same side"
+  },
+  "transversus abdominis": {
+    "origin": "Costal cartilages 7–12, thoracolumbar fascia, iliac crest, and inguinal ligament",
+    "insertion": "Linea alba, xiphoid process, and pubic crest (via conjoint tendon)",
+    "nerve": "Thoracoabdominal (T7–T11), subcostal (T12), iliohypogastric and ilioinguinal (L1) nerves",
+    "action": "Compresses and supports the abdominal contents"
+  },
+  "quadratus lumborum": {
+    "origin": "Iliac crest and iliolumbar ligament",
+    "insertion": "Rib 12 and transverse processes of L1–L4",
+    "nerve": "Anterior rami of T12–L4",
+    "action": "Laterally flexes and extends the vertebral column; fixes rib 12 during inspiration"
+  },
+  "psoas major": {
+    "origin": "Transverse processes, bodies, and discs of T12–L5",
+    "insertion": "Lesser trochanter of femur",
+    "nerve": "Anterior rami of L1–L3",
+    "action": "Flexes the thigh at the hip; helps flex the trunk"
+  },
+  "iliacus": {
+    "origin": "Iliac fossa",
+    "insertion": "Lesser trochanter of femur",
+    "nerve": "Femoral nerve",
+    "action": "Flexes the thigh at the hip, with the psoas major"
+  },
+  "gluteus maximus": {
+    "origin": "Ilium behind the posterior gluteal line, sacrum, coccyx, and sacrotuberous ligament",
+    "insertion": "Iliotibial tract and gluteal tuberosity of femur",
+    "nerve": "Inferior gluteal nerve (L5–S2)",
+    "action": "Main extensor of the hip, especially in climbing and rising; also laterally rotates the thigh"
+  },
+  "gluteus medius": {
+    "origin": "Outer ilium, between the anterior and posterior gluteal lines",
+    "insertion": "Lateral surface of greater trochanter",
+    "nerve": "Superior gluteal nerve (L4–S1)",
+    "action": "Abducts and medially rotates the thigh; keeps the pelvis level when walking"
+  },
+  "gluteus minimus": {
+    "origin": "Outer ilium, between the anterior and inferior gluteal lines",
+    "insertion": "Anterior surface of greater trochanter",
+    "nerve": "Superior gluteal nerve (L4–S1)",
+    "action": "Abducts and medially rotates the thigh; keeps the pelvis level when walking"
+  },
+  "piriformis": {
+    "origin": "Anterior surface of sacrum",
+    "insertion": "Superior border of greater trochanter",
+    "nerve": "Nerve to piriformis (L5–S2)",
+    "action": "Laterally rotates the extended thigh; abducts the flexed thigh"
+  },
+  "superior gemellus": {
+    "origin": "Ischial spine",
+    "insertion": "Medial surface of greater trochanter, with the obturator internus tendon",
+    "nerve": "Nerve to obturator internus",
+    "action": "Laterally rotates the extended thigh; abducts the flexed thigh"
+  },
+  "inferior gemellus": {
+    "origin": "Ischial tuberosity",
+    "insertion": "Medial surface of greater trochanter, with the obturator internus tendon",
+    "nerve": "Nerve to quadratus femoris",
+    "action": "Laterally rotates the extended thigh; abducts the flexed thigh"
+  },
+  "obturator internus": {
+    "origin": "Pelvic surface of obturator membrane and surrounding bone",
+    "insertion": "Medial surface of greater trochanter",
+    "nerve": "Nerve to obturator internus",
+    "action": "Laterally rotates the extended thigh; abducts the flexed thigh"
+  },
+  "obturator externus": {
+    "origin": "External surface of obturator membrane and surrounding bone",
+    "insertion": "Trochanteric fossa of femur",
+    "nerve": "Obturator nerve",
+    "action": "Laterally rotates the thigh and helps adduct it"
+  },
+  "quadratus femoris": {
+    "origin": "Lateral border of ischial tuberosity",
+    "insertion": "Quadrate tubercle on intertrochanteric crest of femur",
+    "nerve": "Nerve to quadratus femoris",
+    "action": "Laterally rotates the thigh and helps adduct it"
+  },
+  "tensor fasciae latae": {
+    "origin": "Anterior superior iliac spine and anterior iliac crest",
+    "insertion": "Iliotibial tract",
+    "nerve": "Superior gluteal nerve (L4–S1)",
+    "action": "Abducts, medially rotates, and flexes the thigh; tightens the iliotibial tract to steady the knee"
+  },
+  "iliotibial tract": {
+    "note": "Thick lateral band of the fascia lata, iliac crest to lateral tibial condyle; receives gluteus maximus and TFL."
+  },
+  "iliopsoas": {
+    "origin": "Psoas major: T12–L5 vertebrae; iliacus: iliac fossa",
+    "insertion": "Lesser trochanter of femur",
+    "nerve": "Psoas major: anterior rami of L1–L3; iliacus: femoral nerve",
+    "action": "Main flexor of the thigh at the hip; flexes the trunk when the thigh is fixed"
+  },
+  "sartorius": {
+    "origin": "Anterior superior iliac spine",
+    "insertion": "Upper medial surface of tibia (pes anserinus)",
+    "nerve": "Femoral nerve",
+    "action": "Flexes, abducts, and laterally rotates the thigh; flexes the knee"
+  },
+  "rectus femoris": {
+    "origin": "Anterior inferior iliac spine and ilium just above the acetabulum",
+    "insertion": "Patella, then tibial tuberosity via the patellar ligament",
+    "nerve": "Femoral nerve",
+    "action": "Extends the knee and flexes the hip (the only quadriceps muscle to cross both)"
+  },
+  "vastus lateralis": {
+    "origin": "Greater trochanter and lateral lip of linea aspera of femur",
+    "insertion": "Patella, then tibial tuberosity via the patellar ligament",
+    "nerve": "Femoral nerve",
+    "action": "Extends the knee"
+  },
+  "vastus medialis": {
+    "origin": "Intertrochanteric line and medial lip of linea aspera of femur",
+    "insertion": "Patella, then tibial tuberosity via the patellar ligament",
+    "nerve": "Femoral nerve",
+    "action": "Extends the knee and helps keep the patella in line"
+  },
+  "vastus intermedius": {
+    "origin": "Anterior and lateral surfaces of shaft of femur",
+    "insertion": "Patella, then tibial tuberosity via the patellar ligament",
+    "nerve": "Femoral nerve",
+    "action": "Extends the knee"
+  },
+  "pectineus": {
+    "origin": "Pectineal line (pecten) of pubis",
+    "insertion": "Pectineal line of femur",
+    "nerve": "Femoral nerve (sometimes also a branch of the obturator nerve)",
+    "action": "Adducts and flexes the thigh"
+  },
+  "adductor longus": {
+    "origin": "Body of pubis, just below the pubic crest",
+    "insertion": "Middle third of linea aspera of femur",
+    "nerve": "Obturator nerve (L2–L4)",
+    "action": "Adducts the thigh and helps flex it"
+  },
+  "adductor brevis": {
+    "origin": "Body and inferior ramus of pubis",
+    "insertion": "Pectineal line and upper linea aspera of femur",
+    "nerve": "Obturator nerve (L2–L4)",
+    "action": "Adducts the thigh and helps flex it"
+  },
+  "adductor magnus": {
+    "origin": "Adductor part: inferior pubic and ischial rami; hamstring part: ischial tuberosity",
+    "insertion": "Adductor part: gluteal tuberosity, linea aspera, supracondylar line; hamstring part: adductor tubercle",
+    "nerve": "Adductor part: obturator nerve (L2–L4); hamstring part: tibial division of sciatic nerve",
+    "action": "Adducts the thigh; adductor part helps flex it, hamstring part extends it"
+  },
+  "gracilis": {
+    "origin": "Body and inferior ramus of pubis",
+    "insertion": "Upper medial surface of tibia (pes anserinus)",
+    "nerve": "Obturator nerve",
+    "action": "Adducts the thigh; flexes the knee and helps medially rotate the leg"
+  },
+  "long head of biceps femoris": {
+    "origin": "Ischial tuberosity",
+    "insertion": "Head of fibula",
+    "nerve": "Tibial division of sciatic nerve",
+    "action": "Flexes the knee, extends the hip, and laterally rotates the flexed leg"
+  },
+  "short head of biceps femoris": {
+    "origin": "Linea aspera and lateral supracondylar line of femur",
+    "insertion": "Head of fibula",
+    "nerve": "Common fibular division of sciatic nerve",
+    "action": "Flexes the knee and laterally rotates the flexed leg (does not cross the hip)"
+  },
+  "semitendinosus": {
+    "origin": "Ischial tuberosity",
+    "insertion": "Upper medial surface of tibia (pes anserinus)",
+    "nerve": "Tibial division of sciatic nerve (L5–S2)",
+    "action": "Extends the hip, flexes the knee, and medially rotates the flexed leg"
+  },
+  "semimembranosus": {
+    "origin": "Ischial tuberosity",
+    "insertion": "Posterior surface of medial condyle of tibia",
+    "nerve": "Tibial division of sciatic nerve (L5–S2)",
+    "action": "Extends the hip, flexes the knee, and medially rotates the flexed leg"
+  },
+  "medial head of gastrocnemius": {
+    "origin": "Posterior femur, just above the medial condyle",
+    "insertion": "Calcaneus via the calcaneal tendon",
+    "nerve": "Tibial nerve (S1–S2)",
+    "action": "Plantarflexes the ankle and flexes the knee"
+  },
+  "lateral head of gastrocnemius": {
+    "origin": "Lateral surface of lateral condyle of femur",
+    "insertion": "Calcaneus via the calcaneal tendon",
+    "nerve": "Tibial nerve (S1–S2)",
+    "action": "Plantarflexes the ankle and flexes the knee"
+  },
+  "soleus": {
+    "origin": "Head and upper posterior fibula; soleal line and medial border of tibia",
+    "insertion": "Calcaneus via the calcaneal tendon",
+    "nerve": "Tibial nerve",
+    "action": "Plantarflexes the ankle (does not cross the knee)"
+  },
+  "plantaris": {
+    "origin": "Lateral supracondylar line of femur",
+    "insertion": "Calcaneus, medial to or blended with the calcaneal tendon",
+    "nerve": "Tibial nerve",
+    "action": "Weakly plantarflexes the ankle and flexes the knee"
+  },
+  "calcaneal tendon": {
+    "note": "Achilles tendon: shared tendon of gastrocnemius and soleus on the posterior calcaneus; thickest tendon in the body."
+  },
+  "popliteus": {
+    "origin": "Lateral condyle of femur and lateral meniscus",
+    "insertion": "Posterior tibia, above the soleal line",
+    "nerve": "Tibial nerve (L4–S1)",
+    "action": "Unlocks the extended knee by laterally rotating the femur on the fixed tibia; weakly flexes the knee"
+  },
+  "tibialis anterior": {
+    "origin": "Lateral condyle and upper lateral surface of tibia, and interosseous membrane",
+    "insertion": "Medial cuneiform and base of 1st metatarsal",
+    "nerve": "Deep fibular nerve",
+    "action": "Dorsiflexes the ankle and inverts the foot"
+  },
+  "extensor digitorum longus": {
+    "origin": "Lateral condyle of tibia, upper medial surface of fibula, and interosseous membrane",
+    "insertion": "Middle and distal phalanges of toes 2–5",
+    "nerve": "Deep fibular nerve",
+    "action": "Extends toes 2–5 and dorsiflexes the ankle"
+  },
+  "extensor hallucis longus": {
+    "origin": "Middle of anterior fibula and interosseous membrane",
+    "insertion": "Base of distal phalanx of great toe",
+    "nerve": "Deep fibular nerve",
+    "action": "Extends the great toe and dorsiflexes the ankle"
+  },
+  "fibularis longus": {
+    "origin": "Head and upper lateral surface of fibula",
+    "insertion": "Plantar side of medial cuneiform and base of 1st metatarsal",
+    "nerve": "Superficial fibular nerve (L5–S2)",
+    "action": "Everts the foot and plantarflexes the ankle; supports the transverse arch"
+  },
+  "fibularis brevis": {
+    "origin": "Lower two-thirds of lateral surface of fibula",
+    "insertion": "Tuberosity at base of 5th metatarsal",
+    "nerve": "Superficial fibular nerve (L5–S2)",
+    "action": "Everts the foot and weakly plantarflexes the ankle"
+  },
+  "fibularis tertius": {
+    "origin": "Lower anterior fibula and interosseous membrane",
+    "insertion": "Dorsal surface of base of 5th metatarsal",
+    "nerve": "Deep fibular nerve",
+    "action": "Dorsiflexes the ankle and helps evert the foot"
+  },
+  "tibialis posterior": {
+    "origin": "Interosseous membrane and posterior surfaces of tibia and fibula",
+    "insertion": "Navicular tuberosity and medial cuneiform; also other cuneiforms and metatarsals 2–4",
+    "nerve": "Tibial nerve (L4–L5)",
+    "action": "Main invertor of the foot; plantarflexes the ankle and supports the medial arch"
+  },
+  "flexor digitorum longus": {
+    "origin": "Posterior surface of tibia, below the soleal line",
+    "insertion": "Bases of distal phalanges of toes 2–5",
+    "nerve": "Tibial nerve (S2–S3)",
+    "action": "Flexes toes 2–5 and helps plantarflex the ankle"
+  },
+  "flexor hallucis longus": {
+    "origin": "Lower two-thirds of posterior fibula and interosseous membrane",
+    "insertion": "Base of distal phalanx of great toe",
+    "nerve": "Tibial nerve (S2–S3)",
+    "action": "Flexes the great toe and weakly plantarflexes the ankle"
+  },
+  "superior extensor retinaculum": {
+    "note": "Band from fibula to tibia just above the ankle; holds down the tendons of the anterior leg muscles."
+  },
+  "inferior extensor retinaculum": {
+    "note": "Y-shaped band across the front of the ankle, from the calcaneus; keeps the extensor tendons in place."
+  },
+  "flexor retinaculum of ankle": {
+    "note": "Band from medial malleolus to calcaneus; roofs the tarsal tunnel (deep flexor tendons, tibial nerve and vessels)."
+  },
+  "extensor digitorum brevis": {
+    "origin": "Dorsal surface of calcaneus and inferior extensor retinaculum",
+    "insertion": "Long extensor tendons of toes 2–4",
+    "nerve": "Deep fibular nerve",
+    "action": "Helps extend toes 2–4"
+  },
+  "extensor hallucis brevis": {
+    "origin": "Dorsal surface of calcaneus and inferior extensor retinaculum",
+    "insertion": "Base of proximal phalanx of great toe",
+    "nerve": "Deep fibular nerve",
+    "action": "Helps extend the great toe at the MTP joint"
+  },
+  "abductor hallucis": {
+    "origin": "Medial process of calcaneal tuberosity, flexor retinaculum, and plantar aponeurosis",
+    "insertion": "Medial side of base of proximal phalanx of great toe",
+    "nerve": "Medial plantar nerve",
+    "action": "Abducts and flexes the great toe"
+  },
+  "flexor hallucis brevis": {
+    "origin": "Cuboid, lateral cuneiform, and tibialis posterior tendon",
+    "insertion": "Both sides of base of proximal phalanx of great toe (tendons contain the sesamoids)",
+    "nerve": "Medial plantar nerve",
+    "action": "Flexes the great toe at the MTP joint"
+  },
+  "flexor digitorum brevis": {
+    "origin": "Medial process of calcaneal tuberosity and plantar aponeurosis",
+    "insertion": "Middle phalanges of toes 2–5",
+    "nerve": "Medial plantar nerve",
+    "action": "Flexes toes 2–5 at the PIP joints"
+  },
+  "abductor digiti minimi of foot": {
+    "origin": "Medial and lateral processes of calcaneal tuberosity and plantar aponeurosis",
+    "insertion": "Lateral side of base of 5th proximal phalanx",
+    "nerve": "Lateral plantar nerve",
+    "action": "Abducts and flexes the little toe"
+  },
+  "flexor digiti minimi of foot": {
+    "origin": "Base of 5th metatarsal",
+    "insertion": "Base of proximal phalanx of 5th toe",
+    "nerve": "Superficial branch of lateral plantar nerve",
+    "action": "Flexes the little toe at the MTP joint"
+  },
+  "lumbricals of foot": {
+    "origin": "Tendons of flexor digitorum longus",
+    "insertion": "Medial sides of extensor expansions of toes 2–5",
+    "nerve": "Medial one: medial plantar nerve; lateral three: lateral plantar nerve",
+    "action": "Flex the MTP joints and extend the interphalangeal joints of toes 2–5"
+  },
+  "plantar aponeurosis": {
+    "note": "Thick central band of the plantar fascia, from the calcaneal tuberosity toward the toes; supports the longitudinal arch."
+  },
+  "frontalis": {
+    "origin": "Epicranial aponeurosis",
+    "insertion": "Skin of eyebrows and forehead, blending with orbicularis oculi",
+    "nerve": "Temporal branch of facial nerve (CN VII)",
+    "action": "Raises the eyebrows and wrinkles the forehead"
+  },
+  "occipitalis": {
+    "origin": "Superior nuchal line of occipital bone and mastoid process",
+    "insertion": "Epicranial aponeurosis",
+    "nerve": "Posterior auricular branch of facial nerve (CN VII)",
+    "action": "Pulls the scalp back"
+  },
+  "epicranial aponeurosis": {
+    "note": "Tough fibrous sheet over the top of the skull (galea aponeurotica); joins the frontalis and occipitalis bellies."
+  },
+  "orbicularis oculi": {
+    "origin": "Medial orbital margin, medial palpebral ligament, and lacrimal bone",
+    "insertion": "Skin around the orbit and tarsal plates of eyelids",
+    "nerve": "Temporal and zygomatic branches of facial nerve (CN VII)",
+    "action": "Closes the eyelids: gently (palpebral part) or tightly (orbital part)"
+  },
+  "corrugator supercilii": {
+    "origin": "Medial end of superciliary arch",
+    "insertion": "Skin of eyebrow",
+    "nerve": "Temporal branch of facial nerve (CN VII)",
+    "action": "Draws the eyebrows together, making vertical frown lines"
+  },
+  "procerus": {
+    "origin": "Nasal bone",
+    "insertion": "Skin of lower forehead, between the eyebrows",
+    "nerve": "Facial nerve (CN VII)",
+    "action": "Pulls the medial eyebrows down, wrinkling the skin across the bridge of the nose"
+  },
+  "nasalis": {
+    "origin": "Maxilla, beside the nose",
+    "insertion": "Bridge of nose (transverse part) and alar cartilage (alar part)",
+    "nerve": "Buccal branch of facial nerve (CN VII)",
+    "action": "Transverse part compresses the nostril; alar part widens it"
+  },
+  "levator labii superioris": {
+    "origin": "Infraorbital margin of maxilla",
+    "insertion": "Skin and muscle of upper lip",
+    "nerve": "Buccal branch of facial nerve (CN VII)",
+    "action": "Raises the upper lip"
+  },
+  "levator anguli oris": {
+    "origin": "Maxilla, below the infraorbital foramen (canine fossa)",
+    "insertion": "Corner of the mouth (modiolus)",
+    "nerve": "Buccal branch of facial nerve (CN VII)",
+    "action": "Raises the corner of the mouth, as in smiling"
+  },
+  "zygomaticus major": {
+    "origin": "Zygomatic bone",
+    "insertion": "Corner of the mouth (modiolus)",
+    "nerve": "Zygomatic and buccal branches of facial nerve (CN VII)",
+    "action": "Pulls the corner of the mouth up and laterally, as in smiling"
+  },
+  "zygomaticus minor": {
+    "origin": "Zygomatic bone",
+    "insertion": "Skin of upper lip",
+    "nerve": "Facial nerve (CN VII)",
+    "action": "Raises the upper lip"
+  },
+  "risorius": {
+    "origin": "Fascia over the parotid gland",
+    "insertion": "Corner of the mouth (modiolus)",
+    "nerve": "Buccal branch of facial nerve (CN VII)",
+    "action": "Pulls the corner of the mouth laterally"
+  },
+  "orbicularis oris": {
+    "origin": "Maxilla, mandible, and neighboring cheek muscles",
+    "insertion": "Skin and mucous membrane of lips",
+    "nerve": "Buccal branch of facial nerve (CN VII)",
+    "action": "Closes and puckers the lips"
+  },
+  "depressor anguli oris": {
+    "origin": "Lower anterolateral mandible (oblique line)",
+    "insertion": "Corner of the mouth (modiolus)",
+    "nerve": "Marginal mandibular branch of facial nerve (CN VII)",
+    "action": "Pulls the corner of the mouth down, as in frowning"
+  },
+  "depressor labii inferioris": {
+    "origin": "Oblique line of mandible, between the symphysis and mental foramen",
+    "insertion": "Skin of lower lip",
+    "nerve": "Marginal mandibular branch of facial nerve (CN VII)",
+    "action": "Pulls the lower lip down"
+  },
+  "mentalis": {
+    "origin": "Anterior mandible, below the incisors",
+    "insertion": "Skin of chin",
+    "nerve": "Marginal mandibular branch of facial nerve (CN VII)",
+    "action": "Wrinkles the chin and pushes the lower lip up and out, as in pouting"
+  },
+  "masseter": {
+    "origin": "Zygomatic arch and zygomatic bone",
+    "insertion": "Lateral surface of ramus and angle of mandible",
+    "nerve": "Mandibular nerve (CN V3)",
+    "action": "Elevates the mandible (closes the jaw) and helps protrude it"
+  },
+  "temporalis": {
+    "origin": "Temporal fossa of skull",
+    "insertion": "Coronoid process of mandible",
+    "nerve": "Deep temporal nerves, from the mandibular nerve (CN V3)",
+    "action": "Elevates the mandible (closes the jaw) and retracts it"
+  },
+  "medial pterygoid": {
+    "origin": "Medial side of lateral pterygoid plate, palatine bone, and maxillary tuberosity",
+    "insertion": "Medial surface of ramus and angle of mandible",
+    "nerve": "Mandibular nerve (CN V3)",
+    "action": "Elevates the mandible (closes the jaw) and helps move it side to side"
+  },
+  "lateral pterygoid": {
+    "origin": "Greater wing of sphenoid (superior head) and lateral pterygoid plate (inferior head)",
+    "insertion": "Neck and condyle of mandible (pterygoid fovea)",
+    "nerve": "Mandibular nerve (CN V3)",
+    "action": "Protrudes the mandible and helps open the jaw; one side moves it side to side"
+  },
+  "platysma": {
+    "origin": "Fascia and skin over the upper chest and clavicle",
+    "insertion": "Lower border of mandible, and skin of lower face and corner of mouth",
+    "nerve": "Cervical branch of facial nerve (CN VII)",
+    "action": "Pulls the corners of the mouth down and tenses the skin of the neck"
+  },
+  "superior rectus": {
+    "origin": "Common tendinous ring",
+    "insertion": "Superior sclera, anterior half of eyeball",
+    "nerve": "Oculomotor nerve (CN III)",
+    "action": "Elevates the eye; also adducts and medially rotates (intorts) it"
+  },
+  "inferior rectus": {
+    "origin": "Common tendinous ring",
+    "insertion": "Inferior sclera, anterior half of eyeball",
+    "nerve": "Oculomotor nerve (CN III)",
+    "action": "Depresses the eye; also adducts and laterally rotates (extorts) it"
+  },
+  "medial rectus": {
+    "origin": "Common tendinous ring",
+    "insertion": "Medial sclera, anterior half of eyeball",
+    "nerve": "Oculomotor nerve (CN III)",
+    "action": "Adducts the eye"
+  },
+  "lateral rectus": {
+    "origin": "Common tendinous ring",
+    "insertion": "Lateral sclera, anterior half of eyeball",
+    "nerve": "Abducens nerve (CN VI)",
+    "action": "Abducts the eye"
+  },
+  "superior oblique": {
+    "origin": "Body of sphenoid; its tendon turns through the trochlea",
+    "insertion": "Posterolateral sclera, deep to superior rectus",
+    "nerve": "Trochlear nerve (CN IV)",
+    "action": "Medially rotates (intorts), depresses, and abducts the eye"
+  },
+  "inferior oblique": {
+    "origin": "Anterior floor of orbit (maxilla)",
+    "insertion": "Posterolateral sclera, deep to lateral rectus",
+    "nerve": "Oculomotor nerve (CN III)",
+    "action": "Laterally rotates (extorts), elevates, and abducts the eye"
+  },
+  "levator palpebrae superioris": {
+    "origin": "Lesser wing of sphenoid, above the optic canal",
+    "insertion": "Superior tarsal plate and skin of upper eyelid",
+    "nerve": "Oculomotor nerve (CN III); its smooth muscle part (superior tarsal) is sympathetic",
+    "action": "Raises the upper eyelid"
+  },
+  "sternocleidomastoid": {
+    "origin": "Manubrium of sternum and medial clavicle",
+    "insertion": "Mastoid process and superior nuchal line",
+    "nerve": "Accessory nerve (CN XI), motor; C2–C3, sensory",
+    "action": "One side tilts the head to the same side and turns the face to the opposite side; together flex the neck"
+  },
+  "anterior belly of digastric": {
+    "origin": "Digastric fossa of mandible",
+    "insertion": "Intermediate tendon, held to the hyoid bone by a fibrous sling",
+    "nerve": "Nerve to mylohyoid, from the mandibular nerve (CN V3)",
+    "action": "Depresses the mandible (opens the jaw) and elevates the hyoid"
+  },
+  "posterior belly of digastric": {
+    "origin": "Mastoid notch of temporal bone",
+    "insertion": "Intermediate tendon, held to the hyoid bone by a fibrous sling",
+    "nerve": "Digastric branch of facial nerve (CN VII)",
+    "action": "Depresses the mandible (opens the jaw) and elevates the hyoid"
+  },
+  "stylohyoid": {
+    "origin": "Styloid process of temporal bone",
+    "insertion": "Hyoid bone, near the greater horn",
+    "nerve": "Stylohyoid branch of facial nerve (CN VII)",
+    "action": "Pulls the hyoid up and back during swallowing"
+  },
+  "mylohyoid": {
+    "origin": "Mylohyoid line of mandible",
+    "insertion": "Body of hyoid bone and midline raphe",
+    "nerve": "Nerve to mylohyoid, from the mandibular nerve (CN V3)",
+    "action": "Elevates the hyoid and floor of the mouth; helps depress the mandible"
+  },
+  "geniohyoid": {
+    "origin": "Inferior mental spine of mandible",
+    "insertion": "Body of hyoid bone",
+    "nerve": "C1, traveling with the hypoglossal nerve",
+    "action": "Pulls the hyoid up and forward; helps depress the mandible"
+  },
+  "genioglossus": {
+    "origin": "Superior mental spine of mandible",
+    "insertion": "Tongue and body of hyoid bone",
+    "nerve": "Hypoglossal nerve (CN XII)",
+    "action": "Protrudes and depresses the tongue"
+  },
+  "hyoglossus": {
+    "origin": "Hyoid bone",
+    "insertion": "Side of tongue",
+    "nerve": "Hypoglossal nerve (CN XII)",
+    "action": "Depresses and retracts the tongue"
+  },
+  "sternohyoid": {
+    "origin": "Manubrium of sternum and medial end of clavicle",
+    "insertion": "Hyoid bone",
+    "nerve": "Ansa cervicalis (C1–C3)",
+    "action": "Depresses the hyoid"
+  },
+  "sternothyroid": {
+    "origin": "Manubrium of sternum",
+    "insertion": "Thyroid cartilage",
+    "nerve": "Ansa cervicalis (C1–C3)",
+    "action": "Depresses the larynx (thyroid cartilage)"
+  },
+  "thyrohyoid": {
+    "origin": "Thyroid cartilage",
+    "insertion": "Hyoid bone",
+    "nerve": "C1, traveling with the hypoglossal nerve",
+    "action": "Depresses the hyoid, or elevates the larynx when the hyoid is fixed"
+  },
+  "omohyoid": {
+    "origin": "Upper border of scapula, near the scapular notch",
+    "insertion": "Hyoid bone (two bellies joined by an intermediate tendon)",
+    "nerve": "Ansa cervicalis (C1–C3)",
+    "action": "Depresses the hyoid"
+  },
+  "cricothyroid": {
+    "origin": "Anterolateral cricoid cartilage",
+    "insertion": "Inferior border and inferior horn of thyroid cartilage",
+    "nerve": "External laryngeal nerve, from the vagus nerve (CN X)",
+    "action": "Stretches and tenses the vocal ligaments, raising the pitch of the voice"
+  },
+  "anterior scalene": {
+    "origin": "Transverse processes of C3–C6",
+    "insertion": "Rib 1 (scalene tubercle)",
+    "nerve": "Anterior rami of cervical spinal nerves",
+    "action": "Elevates rib 1; laterally flexes the neck to the same side and helps flex it forward"
+  },
+  "middle scalene": {
+    "origin": "Transverse processes of C2–C7",
+    "insertion": "Upper surface of rib 1",
+    "nerve": "Anterior rami of C3–C8",
+    "action": "Elevates rib 1; laterally flexes the neck to the same side"
+  },
+  "posterior scalene": {
+    "origin": "Transverse processes of C5–C7",
+    "insertion": "Rib 2",
+    "nerve": "Anterior rami of C6–C8",
+    "action": "Elevates rib 2; laterally flexes the neck to the same side"
+  }
+}
