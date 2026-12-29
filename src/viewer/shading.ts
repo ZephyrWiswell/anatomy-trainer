@@ -29,13 +29,13 @@ export function addStudioLight(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   const pmrem = new THREE.PMREMGenerator(renderer);
   const room = new RoomEnvironment();
   scene.environment = pmrem.fromScene(room, 0.04).texture;
-  scene.environmentIntensity = 0.32;
+  scene.environmentIntensity = 0.4;
   room.dispose();
   pmrem.dispose();
-  const key = new THREE.DirectionalLight(0xfff6ea, 1.9);
+  const key = new THREE.DirectionalLight(0xfff6ea, 1.7);
   key.position.set(-0.9, 1.5, 1.5);
   // A weaker light from the other side keeps shape visible in the parts the key light misses.
-  const fill = new THREE.DirectionalLight(0xeaf1ff, 0.5);
+  const fill = new THREE.DirectionalLight(0xeaf1ff, 0.65);
   fill.position.set(2, -0.3, 0.8);
   camera.add(key, fill);
   scene.add(camera);
@@ -67,7 +67,7 @@ export class DepthShading {
     const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
     this.composer = new EffectComposer(renderer, target);
     this.ao = new GTAOPass(scene, camera, 1, 1);
-    this.ao.blendIntensity = 1;
+    this.ao.blendIntensity = 0.65;
     this.composer.addPass(new RenderPass(scene, camera));
     this.composer.addPass(this.ao);
     this.composer.addPass(transparentOutput());
@@ -75,7 +75,7 @@ export class DepthShading {
 
   /** Sizes the shadows to what's on screen, so a wrist bone and a femur get the same look. */
   setScale(radius: number): void {
-    this.ao.updateGtaoMaterial({ radius: radius * 0.25, thickness: radius * 0.5, distanceExponent: 1, distanceFallOff: 1, scale: 2.2, samples: 16 });
+    this.ao.updateGtaoMaterial({ radius: radius * 0.25, thickness: radius * 0.5, distanceExponent: 1, distanceFallOff: 1, scale: 1.5, samples: 16 });
   }
 
   setSize(width: number, height: number, pixelRatio: number): void {
