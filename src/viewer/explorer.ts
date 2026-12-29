@@ -23,7 +23,7 @@ export const systemLabel = (model: string): string => SYSTEMS.find((s) => s.mode
 
 export type LayerState = 'off' | 'faint' | 'solid';
 export type Mark = 'select' | 'good' | 'bad';
-export type ViewSide = 'front' | 'back' | 'left' | 'right';
+export type ViewSide = 'front' | 'back' | 'left' | 'right' | 'top';
 
 export interface ExplorerPiece {
   key: string;
@@ -55,6 +55,8 @@ interface Piece extends ExplorerPiece {
 const MARK_COLORS: Record<Mark, number> = { select: 0xd23cd2, good: 0x1fd65f, bad: 0xe5484d };
 const FAINT_OPACITY = 0.14;
 const MAX_PIXEL_RATIO = 2;
+const NEAR_PX = 9; // how far off a drop or tap on a small bone may be
+const SNAPSHOT_VIEW = new THREE.Vector3(0.35, 0.2, 1).normalize();
 const FLY_MS = 600;
 const PADDING = 1.12;
 // The body faces +Z, so its left side is toward +X.
@@ -63,6 +65,7 @@ const VIEWS: Record<ViewSide, THREE.Vector3> = {
   back: new THREE.Vector3(0, 0.15, -1).normalize(),
   left: new THREE.Vector3(1, 0.15, 0).normalize(),
   right: new THREE.Vector3(-1, 0.15, 0).normalize(),
+  top: new THREE.Vector3(0, 0.85, 0.5).normalize(), // from above and in front; the controls can't turn at the pole
 };
 
 /**
@@ -90,6 +93,9 @@ export class Explorer {
   private marking: { key: string; target: Extract<Target, { kind: 'landmark' }> } | null = null;
   private only: Set<string> | null = null;
   private ghost = false;
+  /** Draws faint pieces as a tinted outline that's easier to aim at (Build the skeleton). */
+  private readonly outline = new THREE.MeshStandardMaterial({ color: 0x6f86b3, roughness: 0.9, transparent: true, opacity: 0.3, depthWrite: false });
+  private outlined = false;
   private spread = 0;
   private flight: { fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3; start: number } | null = null;
   private container: HTMLElement | null = null;
@@ -100,6 +106,8 @@ export class Explorer {
   /** Pixels at the top and bottom covered by controls; pieces are centered in what's left. */
   private inset = { top: 0, bottom: 0 };
   onTap: ((hit: ExplorerHit | null) => void) | null = null;
+  /** Gets the place that was tapped instead of `onTap` (see `keysAt`). */
+  onPoint: ((clientX: number, clientY: number) => void) | null = null;
 
   constructor(load: (model: string) => Promise<THREE.Object3D>) {
     this.load = load;
@@ -128,6 +136,7 @@ export class Explorer {
     this.only = null;
     this.leftOut = null;
     this.ghost = false;
+    this.outlined = false;
     this.spread = 0;
     this.refresh();
     container.append(this.renderer.domElement);
@@ -154,6 +163,7 @@ export class Explorer {
     this.drag?.dispose();
     this.drag = null;
     this.onTap = null;
+    this.onPoint = null;
     this.renderer.domElement.remove();
     this.container = null;
   }
@@ -196,6 +206,11 @@ export class Explorer {
   /** Leaves these pieces out of their layers; they still show when marked or shown on their own. */
   leaveOut(skip: ((piece: ExplorerPiece) => boolean) | null): void {
     this.leftOut = skip;
+    this.refresh();
+  }
+
+  outlineFaint(on: boolean): void {
+    this.outlined = on;
     this.refresh();
   }
 
@@ -372,6 +387,7 @@ export class Explorer {
           this.glow.color.setHex(color);
           mesh.material = this.glow;
         } else if (mark) mesh.material = this.marked[mark];
+        else if (this.outlined && state === 'faint') mesh.material = this.outline;
         else mesh.material = this.material(state === 'faint' || this.ghost ? this.faint : this.solid, color);
       }
     }
@@ -412,7 +428,58 @@ export class Explorer {
     setGlow(this.glow, center, radius, facing);
   }
 
+  /** Every piece on screen at or right beside a point, nearest first, including faint pieces and ones behind others. */
+  keysAt(clientX: number, clientY: number): string[] {
+    const rect = this.canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return [];
+    const meshes = [...this.pieces.values()].filter((p) => this.stateOf(p) !== 'off').flatMap((p) => p.parts.map((part) => part.mesh));
+    const keys = new Set<string>();
+    const offsets = [[0, 0], ...Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4) * NEAR_PX, Math.sin((i * Math.PI) / 4) * NEAR_PX])];
+    for (const [dx, dy] of offsets) {
+      const at = new THREE.Vector2(((clientX + dx - rect.left) / rect.width) * 2 - 1, -((clientY + dy - rect.top) / rect.height) * 2 + 1);
+      this.raycaster.setFromCamera(at, this.camera);
+      for (const hit of this.raycaster.intersectObjects(meshes, false)) keys.add(this.pieceOf.get(hit.object)!.key);
+    }
+    return [...keys];
+  }
+
+  /** A picture of just these pieces on a clear background, as an image address. */
+  snapshot(keys: Iterable<string>, size: number): string {
+    const parts = [...keys].flatMap((k) => this.pieces.get(k)?.parts ?? []);
+    if (parts.length === 0) return '';
+    for (const piece of this.pieces.values()) for (const { mesh } of piece.parts) mesh.visible = false;
+    for (const { mesh, color } of parts) {
+      mesh.visible = true;
+      mesh.material = this.material(this.solid, color);
+    }
+    const box = meshesBox(parts.map((p) => p.mesh));
+    const center = box.getCenter(new THREE.Vector3());
+    const reach = box.getSize(new THREE.Vector3()).length();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, reach * 0.1, reach * 4);
+    camera.position.copy(center).addScaledVector(SNAPSHOT_VIEW, reach * 2);
+    camera.lookAt(center);
+    camera.updateMatrixWorld(true);
+    // Fit what the camera sees of the box.
+    let half = 0;
+    for (let i = 0; i < 8; i++) {
+      const corner = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).applyMatrix4(camera.matrixWorldInverse);
+      half = Math.max(half, Math.abs(corner.x), Math.abs(corner.y));
+    }
+    camera.left = camera.bottom = -half;
+    camera.right = camera.top = half;
+    camera.updateProjectionMatrix();
+    this.renderer.setSize(size, size, false);
+    this.renderer.render(this.scene, camera);
+    const picture = this.canvas.toDataURL();
+    // Put the main view back before the browser draws the page, so nothing flickers.
+    this.refresh();
+    this.resize();
+    this.renderer.render(this.scene, this.camera);
+    return picture;
+  }
+
   private tapAt(clientX: number, clientY: number): void {
+    if (this.onPoint) return this.onPoint(clientX, clientY);
     const rect = this.canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const at = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
@@ -439,7 +506,8 @@ export class Explorer {
     // Seen from the side, the body's depth is its width on screen.
     const width = Math.abs(direction.z) * size.x + Math.abs(direction.x) * size.z;
     const depth = Math.abs(direction.x) * size.x + Math.abs(direction.z) * size.z;
-    const height = size.y + Math.abs(direction.y) * depth;
+    // Seen from above, that depth (along the ground) is height on screen.
+    const height = size.y + (Math.abs(direction.y) * depth) / (Math.hypot(direction.x, direction.z) || 1);
     const full = this.container?.clientHeight || 1;
     const clear = Math.max(0.3, 1 - (this.inset.top + this.inset.bottom) / full);
     const distance = Math.max(height / clear / 2 / Math.tan(vfov / 2), width / 2 / Math.tan(hfov / 2)) * PADDING + depth / 2;
